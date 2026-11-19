@@ -56,3 +56,7 @@ python3 tools/search_sources.py 'evaluasi pelatihan behaviour' --track sdm
 ```
 
 Konten utama ada di `data/content.json`. Setelah mengubah JSON, sinkronkan `data/content.js` sebagai `window.K5_DATA = <JSON>;`. Materi baru perlu memiliki rujukan halaman yang telah diperiksa.
+
+## Pratinjau
+
+![K5 Study Desk](docs/preview.jpg)
