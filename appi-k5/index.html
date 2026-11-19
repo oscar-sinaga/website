@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="Pusat belajar Kualifikasi 5 bidang pembiayaan: materi Teknologi Informasi dan SDM, latihan terarah, serta rujukan halaman modul LSPPI.">
+  <title>K5 Study Desk — Persiapan Sertifikasi Pembiayaan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101c32'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='29' font-weight='700' text-anchor='middle' fill='%237de1c4'%3EK5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke materi</a>
+  <aside class="sidebar" aria-label="Navigasi utama">
+    <a class="brand" href="#overview" data-nav="overview"><span class="brand-mark">K5</span><span>Study Desk<small>Persiapan sertifikasi</small></span></a>
+    <div class="side-label">RUANG BELAJAR</div>
+    <nav id="navigation"></nav>
+    <div class="side-progress" id="side-progress"></div>
+    <div class="sidebar-bottom"><span class="source-dot"></span> Berdasarkan dua modul LSPPI<small>Teknologi Informasi &amp; Sumber Daya Manusia</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-title"><span class="mobile-brand">K5</span><span>Persiapan sertifikasi pembiayaan<small>Jenjang Kualifikasi 5</small></span></div>
+      <div class="topbar-actions">
+        <label class="track-label" for="track-select">Bidang belajar</label>
+        <select id="track-select" aria-label="Pilih subbidang"><option value="ti">Teknologi Informasi</option><option value="sdm">Sumber Daya Manusia</option><option value="all">TI &amp; SDM</option></select>
+        <button class="button button-outline compact" data-action="open-sources" id="source-manager-button">PDF sumber</button>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1"><div class="loading-state"><div class="brand-mark">K5</div><h1>Menyiapkan ruang belajar…</h1><p>Memuat materi dan rujukan halaman.</p></div></main>
+    <footer class="page-footer"><span>Materi belajar mandiri berbasis modul LSPPI. Latihan disusun untuk belajar.</span><button class="text-button" data-action="print">Cetak tampilan</button></footer>
+  </div>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-dialog-title"><div id="source-dialog-content"></div></dialog>
+  <dialog id="manage-dialog" class="manage-dialog" aria-labelledby="manage-dialog-title"><div id="manage-dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="pdf-input-ti" accept="application/pdf,.pdf" class="visually-hidden" aria-label="Pilih PDF Teknologi Informasi">
+  <input type="file" id="pdf-input-sdm" accept="application/pdf,.pdf" class="visually-hidden" aria-label="Pilih PDF Sumber Daya Manusia">
+  <noscript><div class="noscript">Aktifkan JavaScript untuk menggunakan pencarian, latihan, dan rujukan. Ringkasan juga tersedia dalam dokumen Markdown di repository.</div></noscript>
+</body>
+</html>
