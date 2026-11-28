@@ -58,12 +58,12 @@
       "make_id": "aion",
       "make_name": "Aion",
       "market_code": "GLOBAL",
-      "official_url": "https://aionindonesia.com/aion-series-dan-hyptec-hadir-di-indonesia-membawa-inovasi-premium-serta-teknologi-terkini/",
+      "official_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0927/2024092701099.pdf",
       "publication_year": 2024,
-      "publisher": "AION Indonesia",
+      "publisher": "Guangzhou Automobile Group Co., Ltd.",
       "role": "holding_company",
-      "role_reason": "Rilis Indonesia menempatkan GAC AION sebagai bagian dari Guangzhou Automobile Group Co., Ltd.",
-      "source_id": "aion-hyptec-indonesia-2024"
+      "role_reason": "Bab definisi laporan interim GAC Group 2024 mencantumkan GAC AION sebagai anak perusahaan.",
+      "source_id": "gac-interim-report-2024"
     },
     {
       "checked_on": "2026-11-28",
@@ -858,12 +858,12 @@
       "make_id": "hyptec",
       "make_name": "Hyptec",
       "market_code": "GLOBAL",
-      "official_url": "https://aionindonesia.com/wp-content/uploads/2025/01/User-Manual-Hyptec-HT.pdf",
+      "official_url": "https://sg-www-resouce-cdn.gacgroup.com/static/TH/platform/language/common/202510/1760688596608-A19-G1_HyptecHT_Emergency-Rescue-Man.pdf",
       "publication_year": 2024,
       "publisher": "GAC AION New Energy Automobile Co., Ltd.",
       "role": "manufacturing",
-      "role_reason": "Pendahuluan manual Indonesia HT mencantumkan GAC AION New Energy Automobile Co., Ltd. sebagai perusahaan kendaraan HYPTEC HT.",
-      "source_id": "gac-hyptec-ht-manual-id-2024"
+      "role_reason": "Bagian informasi pabrikan dalam panduan penyelamatan HYPTEC HT setir kanan menyebut GAC AION New Energy Automobile Co., Ltd.",
+      "source_id": "gac-hyptec-rescue-manual-rhd-2024"
     },
     {
       "checked_on": "2026-11-28",
@@ -7348,8 +7348,8 @@
       "marketed_brand_name": "Hyptec",
       "model_id": "hyptec.ht",
       "model_name": "HT",
-      "naming_reason": "Brosur pasar Indonesia menamai HYPTEC HT dan membedakan tipe Premium serta Ultra. GAC menyebut HYPTEC dan AION sebagai merek tersendiri.",
-      "source_id": "gac-hyptec-ht-brochure-id-2024"
+      "naming_reason": "Rilis GIIAS 2024 memperkenalkan HYPTEC HT untuk Indonesia dengan varian Premium dan Ultra.",
+      "source_id": "gac-hyptec-ht-launch-id-2024"
     },
     {
       "listed_make": "Hyundai",
@@ -24823,8 +24823,8 @@
       "model_id": "hyptec.ht",
       "official_model_name": "HYPTEC HT",
       "release_id": "hyptec.ht.2024",
-      "release_reason": "Brosur edisi pasar Indonesia mencantumkan Premium dan Ultra Gull-wing Doors.",
-      "source_id": "gac-hyptec-ht-brochure-id-2024"
+      "release_reason": "Rilis GIIAS 2024 mencatat peluncuran Premium dan Ultra dengan pintu Gull Wing.",
+      "source_id": "gac-hyptec-ht-launch-id-2024"
     },
     {
       "generation_id": null,
@@ -25188,17 +25188,7 @@
     },
     {
       "checked_on": "2026-11-28",
-      "official_url": "https://aionindonesia.com/aion-series-dan-hyptec-hadir-di-indonesia-membawa-inovasi-premium-serta-teknologi-terkini/",
-      "publication_year": 2024,
-      "publisher": "AION Indonesia",
-      "review_due_on": "2027-05-27",
-      "review_interval_days": 180,
-      "source_id": "aion-hyptec-indonesia-2024",
-      "source_type": "manufacturer_report"
-    },
-    {
-      "checked_on": "2026-11-28",
-      "official_url": "https://aionindonesia.com/wp-content/uploads/2025/09/GAC-AION-UT-Flyer.pdf",
+      "official_url": "https://cms.goodcar.id/uploads/file/vehicle/aionid/aion-ut/261008014007.pdf",
       "publication_year": 2025,
       "publisher": "AION Indonesia",
       "review_due_on": "2027-05-27",
@@ -25698,23 +25688,33 @@
     },
     {
       "checked_on": "2026-11-28",
-      "official_url": "https://aionindonesia.com/wp-content/uploads/2024/07/Flyer-AION-HYPTEC-HT.pdf",
+      "official_url": "https://www.prnewswire.com/id/rilis-berita/hyptec-ht-suv-listrik-mewah-aion-resmi-hadir-di-indonesia-302201477.html",
       "publication_year": 2024,
-      "publisher": "AION Indonesia",
-      "review_due_on": "2027-05-27",
-      "review_interval_days": 180,
-      "source_id": "gac-hyptec-ht-brochure-id-2024",
-      "source_type": "brochure"
+      "publisher": "GAC Aion New Energy Automobile Co., Ltd.",
+      "review_due_on": "2027-11-28",
+      "review_interval_days": 365,
+      "source_id": "gac-hyptec-ht-launch-id-2024",
+      "source_type": "launch"
     },
     {
       "checked_on": "2026-11-28",
-      "official_url": "https://aionindonesia.com/wp-content/uploads/2025/01/User-Manual-Hyptec-HT.pdf",
+      "official_url": "https://sg-www-resouce-cdn.gacgroup.com/static/TH/platform/language/common/202510/1760688596608-A19-G1_HyptecHT_Emergency-Rescue-Man.pdf",
       "publication_year": 2024,
       "publisher": "GAC AION New Energy Automobile Co., Ltd.",
-      "review_due_on": "2027-05-27",
-      "review_interval_days": 180,
-      "source_id": "gac-hyptec-ht-manual-id-2024",
-      "source_type": "brochure"
+      "review_due_on": "2027-11-28",
+      "review_interval_days": 365,
+      "source_id": "gac-hyptec-rescue-manual-rhd-2024",
+      "source_type": "manufacturer_specs"
+    },
+    {
+      "checked_on": "2026-11-28",
+      "official_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0927/2024092701099.pdf",
+      "publication_year": 2024,
+      "publisher": "Guangzhou Automobile Group Co., Ltd.",
+      "review_due_on": "2027-11-28",
+      "review_interval_days": 365,
+      "source_id": "gac-interim-report-2024",
+      "source_type": "manufacturer_report"
     },
     {
       "checked_on": "2026-11-28",
@@ -27814,14 +27814,14 @@
     },
     {
       "catalogue_year": 2024,
-      "evidence_detail": "Tabel spesifikasi resmi memiliki kolom Premium.",
-      "source_id": "gac-hyptec-ht-brochure-id-2024",
+      "evidence_detail": "Rilis GIIAS 2024 menyebut Premium sebagai varian yang diluncurkan di Indonesia.",
+      "source_id": "gac-hyptec-ht-launch-id-2024",
       "spec_id": "hyptec.ht.2024.premium"
     },
     {
       "catalogue_year": 2024,
-      "evidence_detail": "Tabel spesifikasi resmi memilih label Ultra Gull-wing Doors.",
-      "source_id": "gac-hyptec-ht-brochure-id-2024",
+      "evidence_detail": "Rilis GIIAS 2024 menyebut Ultra dengan pintu Gull Wing.",
+      "source_id": "gac-hyptec-ht-launch-id-2024",
       "spec_id": "hyptec.ht.2024.ultra"
     },
     {
@@ -28937,7 +28937,7 @@
       "engine_cc": null,
       "engine_code": null,
       "engine_liters": null,
-      "evidence_detail": "Tabel spesifikasi resmi memiliki kolom Premium.",
+      "evidence_detail": "Rilis GIIAS 2024 menyebut Premium sebagai varian yang diluncurkan di Indonesia.",
       "fuel_type": "Listrik",
       "generation_id": null,
       "grade_name": "Premium",
@@ -28947,7 +28947,7 @@
       "official_spec_name": "HYPTEC HT Premium",
       "option_package": null,
       "release_id": "hyptec.ht.2024",
-      "source_id": "gac-hyptec-ht-brochure-id-2024",
+      "source_id": "gac-hyptec-ht-launch-id-2024",
       "spec_id": "hyptec.ht.2024.premium",
       "transmission": null
     },
@@ -28958,7 +28958,7 @@
       "engine_cc": null,
       "engine_code": null,
       "engine_liters": null,
-      "evidence_detail": "Tabel spesifikasi resmi memilih label Ultra Gull-wing Doors.",
+      "evidence_detail": "Rilis GIIAS 2024 menyebut Ultra dengan pintu Gull Wing.",
       "fuel_type": "Listrik",
       "generation_id": null,
       "grade_name": "Ultra",
@@ -28968,7 +28968,7 @@
       "official_spec_name": "HYPTEC HT Ultra Gull-wing Doors",
       "option_package": "Gull-wing Doors",
       "release_id": "hyptec.ht.2024",
-      "source_id": "gac-hyptec-ht-brochure-id-2024",
+      "source_id": "gac-hyptec-ht-launch-id-2024",
       "spec_id": "hyptec.ht.2024.ultra",
       "transmission": null
     },
@@ -30254,5 +30254,5 @@
       "transmission": null
     }
   ],
-  "version": "2026-11-28.2"
+  "version": "2026-11-28.3"
 }
