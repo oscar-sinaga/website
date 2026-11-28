@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prompt pembaruan kamus kendaraan</title>
+<style>
+  :root {
+    color: #192b28;
+    background: #f5f7f4;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 940px; margin: 0 auto; padding: 36px 24px 42px; }
+  a { color: #075742; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid #177e63; outline-offset: 3px; }
+  h1 { margin: 13px 0 9px; font-size: clamp(1.85rem, 5vw, 2.75rem); line-height: 1.16; letter-spacing: -.035em; }
+  .intro { margin: 0 0 24px; color: #516661; }
+  .sheet { border: 1px solid #dbe5df; border-radius: 12px; background: white; overflow: hidden; }
+  .actions {
+    padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 14px; border-bottom: 1px solid #dbe5df; background: #edf5ee;
+  }
+  button {
+    min-height: 44px; padding: 8px 15px; border: 1px solid #075742; border-radius: 8px;
+    background: #075742; color: white; font: inherit; cursor: pointer;
+  }
+  button:hover { background: #064836; }
+  #copy-status { margin: 0; font-size: .875rem; color: #35524a; }
+  #prompt {
+    margin: 0; padding: 18px 20px 22px; white-space: pre-wrap; overflow-wrap: anywhere;
+    font: inherit;
+  }
+  @media (max-width: 600px) {
+    main { padding: 22px 14px 30px; }
+    #prompt, .actions { padding-inline: 13px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← Kembali ke kamus</a>
+  <h1>Prompt pembaruan kamus</h1>
+  <p class="intro">Salin ke ChatGPT atau Claude saat ingin memeriksa perubahan model, varian, dan distributor.</p>
+  <section class="sheet" aria-label="Prompt siap salin">
+    <div class="actions">
+      <button id="copy" type="button">Salin prompt</button>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <pre id="prompt">Bantu saya memperbarui Kamus Kendaraan pasar Indonesia hingga tanggal hari ini. Kamus ini dipakai untuk membersihkan dan membandingkan data iklan mobil.
+
+Baca versi dan tanggal snapshot dari halaman dan JSON yang sedang tayang.
+https://oscar-sinaga.github.io/website/car-catalog/
+https://oscar-sinaga.github.io/website/car-catalog/catalog.json
+
+1. Periksa rujukan yang sudah jatuh tempo, model dan label yang belum terpetakan, serta perubahan resmi sejak pengecekan terakhir. Prioritaskan keluarga model yang banyak muncul pada data terbaru jika saya menyediakannya.
+2. Verifikasi nama merek, keluarga model, model turunan, generasi atau rilis, varian, paket, mesin, transmisi, penggerak, dan hubungan perusahaan sesuai cakupan bukti. Gunakan brosur dan rilis resmi pabrikan atau distributor Indonesia untuk spesifikasi. Gunakan dokumen resmi perusahaan atau regulator untuk peran dan periode perusahaan. Beri label pasar lain atau global jika bukti hanya memastikan nama dalam lingkup tersebut.
+3. Untuk tiap perubahan, catat label yang dibaca, nama baku, ID, pasar, tahun atau periode yang didukung, penerbit, URL, tanggal pengecekan, dan alasan. Pertahankan ID untuk koreksi ejaan. Buat ID rilis atau konfigurasi saat perubahan produk membutuhkannya. Simpan riwayat. Jika tahun peralihan atau label belum cukup jelas, tandai untuk review dan jelaskan bukti tambahan yang diperlukan.
+4. Bedakan informasi dari iklan dengan spesifikasi dari katalog. Cocokkan seluruh total iklan jika ada snapshot baru. Untuk publikasi web, gunakan label yang sudah disaring, hitungan agregat, dan tautan rujukan resmi.
+5. Jika saya menyediakan akses tulis ke repositori sumber dan meminta penerapan, perbarui referensi SQL, jalankan tes dan rekonsiliasi, lalu buat ulang HTML dan JSON sesuai panduan repo. Publikasikan kedua berkas di folder car-catalog pada repositori website jika saya meminta publikasi. Pertahankan tautan Prompt pembaruan dan periksa URL setelah rilis.
+6. Ringkas hasil dalam tabel berisi perubahan, periode, alasan, dan sumber. Sebutkan kasus yang masih perlu review dan tanggal cek ulang. Jika akses hanya baca, berikan perubahan yang siap ditinjau dan bedakan dari perubahan yang sudah diterapkan.</pre>
+  </section>
+</main>
+<script>
+"use strict";
+const promptText = document.getElementById("prompt");
+const status = document.getElementById("copy-status");
+document.getElementById("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(promptText.textContent.trim());
+    status.textContent = "Prompt disalin.";
+  } catch (_) {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(promptText);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = "Teks dipilih. Gunakan menu Salin di perangkat.";
+  }
+});
+</script>
+</body>
+</html>
