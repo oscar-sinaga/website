@@ -41,25 +41,27 @@
 </head>
 <body>
 <main>
-  <a href="./">← Kembali ke kamus</a>
+  <a href="./">Kamus mobil</a> · <a href="../motor-catalog/">Kamus motor</a>
   <h1>Prompt pembaruan kamus</h1>
-  <p class="intro">Salin ke ChatGPT atau Claude saat ingin memeriksa perubahan model, varian, dan distributor.</p>
+  <p class="intro">Salin ke ChatGPT atau Claude untuk memeriksa perubahan model, varian, dan rujukan mobil atau motor.</p>
   <section class="sheet" aria-label="Prompt siap salin">
     <div class="actions">
       <button id="copy" type="button">Salin prompt</button>
       <p id="copy-status" role="status" aria-live="polite"></p>
     </div>
-    <pre id="prompt">Bantu saya memperbarui Kamus Kendaraan pasar Indonesia hingga tanggal hari ini. Kamus ini dipakai untuk membersihkan dan membandingkan data iklan mobil.
+    <pre id="prompt">Bantu saya memperbarui kamus mobil dan motor pasar Indonesia hingga tanggal hari ini. Kamus ini dipakai untuk membersihkan data iklan, membuat dashboard, dan menyiapkan sampel analisis harga penawaran.
 
 Baca versi dan tanggal snapshot dari halaman dan JSON yang sedang tayang.
 https://oscar-sinaga.github.io/website/car-catalog/
 https://oscar-sinaga.github.io/website/car-catalog/catalog.json
+https://oscar-sinaga.github.io/website/motor-catalog/
+https://oscar-sinaga.github.io/website/motor-catalog/catalog.json
 
-1. Periksa rujukan yang sudah jatuh tempo, model dan label yang belum terpetakan, serta perubahan resmi sejak pengecekan terakhir. Buka URL rujukan dan pastikan dokumen serta isi yang dikutip bisa diakses. Jika URL pindah atau mengembalikan 404, cari tautan resmi pengganti dan cocokkan edisi, tahun, serta klaimnya. Prioritaskan keluarga model yang banyak muncul pada data terbaru jika saya menyediakannya.
+1. Periksa rujukan yang jatuh tempo, label iklan yang belum terpetakan, serta perubahan resmi. Periksa akses tautan dan isi sumber. Jika URL pindah atau mengembalikan 404, cari dokumen resmi pengganti dan cocokkan edisi, pasar, tahun, serta klaimnya. Catat akses terbatas atau waktu habis jika isi belum bisa ditinjau. Prioritaskan model dengan jumlah iklan besar.
 2. Verifikasi nama merek, keluarga model, model turunan, generasi atau rilis, varian, paket, mesin, transmisi, penggerak, dan hubungan perusahaan sesuai cakupan bukti. Gunakan brosur dan rilis resmi pabrikan atau distributor Indonesia untuk spesifikasi. Gunakan dokumen resmi perusahaan atau regulator untuk peran dan periode perusahaan. Beri label pasar lain atau global jika bukti hanya memastikan nama dalam lingkup tersebut.
 3. Untuk tiap perubahan, catat label yang dibaca, nama baku, ID, pasar, tahun atau periode yang didukung, penerbit, URL, tanggal pengecekan, dan alasan. Pertahankan ID untuk koreksi ejaan. Buat ID rilis atau konfigurasi saat perubahan produk membutuhkannya. Simpan riwayat. Jika tahun peralihan atau label belum cukup jelas, tandai untuk review dan jelaskan bukti tambahan yang diperlukan.
-4. Bedakan informasi dari iklan dengan spesifikasi dari katalog. Cocokkan seluruh total iklan jika ada snapshot baru. Untuk publikasi web, gunakan label yang sudah disaring, hitungan agregat, dan tautan rujukan resmi.
-5. Jika saya menyediakan akses tulis ke repositori sumber dan meminta penerapan, perbarui referensi SQL, jalankan tes dan rekonsiliasi, lalu buat ulang HTML dan JSON sesuai panduan repo. Publikasikan kedua berkas di folder car-catalog pada repositori website jika saya meminta publikasi. Pertahankan tautan Prompt pembaruan dan periksa URL setelah rilis.
+4. Uji contoh yang cocok, contoh yang harus tetap berbeda, dan konflik. Kuantifikasi iklan yang pindah ID, memperoleh generasi atau kandidat varian, dan memenuhi syarat sampel tunai pada snapshot yang sama. Pertahankan rentang kilometer, lokasi, kondisi, dan bukti cash, kredit, DP, atau cicilan. Tampilkan harga transaksi hanya jika ada sumber transaksi.
+5. Jika saya meminta penerapan dan memberikan akses, perbarui referensi SQL, jalankan tes, dan rekonsiliasi hitungan. Jalankan skrip cek akses tautan saat mengekspor HTML dan JSON. Untuk publikasi gunakan label terpilih, hitungan agregat, dan rujukan resmi. Terbitkan pada folder car-catalog dan motor-catalog yang sesuai. Periksa halaman, unduhan, navigasi antarkamus, dan versi setelah rilis.
 6. Ringkas hasil dalam tabel berisi perubahan, periode, alasan, dan sumber. Sebutkan kasus yang masih perlu review dan tanggal cek ulang. Jika akses hanya baca, berikan perubahan yang siap ditinjau dan bedakan dari perubahan yang sudah diterapkan.</pre>
   </section>
 </main>
