@@ -1,0 +1,54 @@
+name: CPNS source audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cpns-source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Inspect public BKN API and official portal assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.error, urllib.parse
+          BASE = 'https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285'
+          def get(url):
+              print('\nFETCH', url, flush=True)
+              request = urllib.request.Request(url, headers={'User-Agent': 'CPNS-Explorer-source-audit/1.0', 'Accept': 'application/json,text/html,*/*'})
+              try:
+                  with urllib.request.urlopen(request, timeout=35) as response:
+                      body = response.read(3000000).decode('utf-8', errors='replace')
+                      print('STATUS', response.status, 'TYPE', response.headers.get('Content-Type'), 'BYTES', len(body), flush=True)
+                      return body
+              except Exception as exc:
+                  print('ERROR', type(exc).__name__, str(exc), flush=True)
+                  return ''
+          for url in [BASE, BASE+'?offset=0&limit=2']:
+              body = get(url)
+              try:
+                  value = json.loads(body)
+                  print('JSON_TYPE', type(value).__name__)
+                  print('JSON_SAMPLE', json.dumps(value, ensure_ascii=False)[:18000])
+              except Exception:
+                  print('BODY', body[:1800])
+          url = 'https://sscasn.bkn.go.id/daftar-formasi/'
+          body = get(url)
+          print('HTML', body[:9000])
+          assets = list(dict.fromkeys(urllib.parse.urljoin(url, x) for x in re.findall(r'<script[^>]+src=[\"\x27]([^\"\x27]+)', body)))
+          print('ASSETS', json.dumps(assets))
+          for asset in assets[:15]:
+              if urllib.parse.urlparse(asset).hostname != 'sscasn.bkn.go.id':
+                  continue
+              text = get(asset)
+              for term in ['/portal/api', 'api-rekrutmen', '/spf', 'offset', 'limit', 'pageSize', 'seleksi']:
+                  matches = list(re.finditer(re.escape(term), text))
+                  if matches:
+                      print('MATCHES', term, len(matches))
+                      for match in matches[:7]:
+                          print(text[max(0,match.start()-240):match.end()+450])
+          PY
