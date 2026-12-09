@@ -1,1 +1,549 @@
-{"checked_at":"2026-12-09","folder":"https://drive.google.com/drive/folders/17cj1yS24vkV6ava_Dax1_R-zY8bJ11n_","notes":"Inventaris folder, bukan klaim seluruh PDF telah ditranskripsi. API dan arsip PDF tidak dijumlahkan. Jumlah baris dapat berbeda akibat pengelompokan jabatan/lokasi/kategori kebutuhan.","agencies":[{"code":"KEMENAG","match":"kementerian agama","url":"https://drive.google.com/drive/folders/1THJzcZ--hPW3veCwtvScVfy6_VsDInU0","pdf_rows":2319,"pdf_quota":5840,"pdf_file":"1eHPKDNMobdD1R4qOARl4OZ6qvZPST2as","note":"Lampiran rincian terhimpun; 2.319 baris"},{"code":"KEMENDIKDASMEN","match":"pendidikan dasar","url":"https://drive.google.com/file/d/1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK/view","pdf_rows":1165,"pdf_quota":3187,"pdf_file":"1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK","note":"97 baris guru tidak memuat nama jurusan di tabel; persyaratan guru terpisah"},{"code":"KEMENKES","match":"kementerian kesehatan","url":"https://drive.google.com/drive/folders/1BI0l633cynvYmfjkJgpVsebh4NlPODZS","pdf_rows":30,"pdf_quota":null,"pdf_file":"1ZF_s-C7uTf0s-1nIHZFeAsEgh1ul34py","note":"Arsip lama: 30 pedoman kualifikasi, bukan alokasi lowongan"},{"code":"BIN","match":"intelijen","url":"https://drive.google.com/drive/folders/1nVUyLHqMiS5tGsEOxmMLCXOdCXxGhdF8","pdf_rows":1,"pdf_quota":1,"pdf_file":"1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw","note":"Arsip lama hanya baris 217; bukan seluruh lampiran BIN"},{"code":"KEMENIMIPAS","match":"imigrasi","url":"https://drive.google.com/drive/folders/11Z46-C0S1ZogLtKbAxI7fREmP3MdrTE2","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"BPS","match":"pusat statistik","url":"https://drive.google.com/file/d/14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENTAN","match":"pertanian","url":"https://drive.google.com/file/d/1Mm4vRcWJu_AQrTOR5VQPGTkH5emTeca7/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"BKKBN","match":"kependudukan","url":"https://drive.google.com/drive/folders/1p6fesM0MRCDDxN8O6zeVvrAwWa2qwgDF","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENLU","match":"luar negeri","url":"https://drive.google.com/file/d/1ww1nXHFRcnLy_z7hyA9J6vOE-aL2oj5k/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"BGN","match":"gizi nasional","url":"https://drive.google.com/file/d/11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KKP","match":"kelautan","url":"https://drive.google.com/file/d/1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENHUT","match":"kehutanan","url":"https://drive.google.com/drive/folders/1gH_M7VQ_O-aqRM8t6YE49a5KJ6GnTzoo","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENHAM","match":"hak asasi","url":"https://drive.google.com/file/d/1N-h_UVsVqC07FbafbWo9OE6y2b18hSp2/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"MA","match":"mahkamah agung","url":"https://drive.google.com/file/d/1viYReOP37yntNd3YTf4favKY-MEaTkNS/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENKOP","match":"koperasi","url":"https://drive.google.com/file/d/1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"POLRI","match":"kepolisian","url":"https://drive.google.com/file/d/1xGI0woEiJBCbgCUfxyQFHatvkolwr_wk/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"KEMENKUM","match":"kementerian hukum","url":"https://drive.google.com/file/d/1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"BPK","match":"pemeriksa keuangan","url":"https://drive.google.com/file/d/1AFbDktVfHgvn0sSLsN_vKYx6kq6aDARA/view","pdf_rows":0,"pdf_quota":null,"note":"Belum masuk arsip tabel PDF"},{"code":"BPKP","match":"pengawasan keuangan","url":"https://drive.google.com/drive/folders/11sVI9ZQqd6iFHOOReu4nDWqs3PxU2NyP","pdf_rows":21,"pdf_quota":2007,"pdf_file":"11YCHflZPK_8OB1bOJ5fPD9_etAUqHcXS","note":"Arsip agregat 21 kelompok jabatan; bukan rincian lokasi"},{"code":"KEJAGUNG","match":"kejaksaan","url":"https://drive.google.com/file/d/1N2VSFsQSHV1oBL59AEnozhUSv56trM7_/view","pdf_rows":94,"pdf_quota":175,"pdf_file":"1N2VSFsQSHV1oBL59AEnozhUSv56trM7_","note":"Arsip lampiran parsial; tidak sama dengan total instansi"},{"code":"KEMENKEU","match":"kementerian keuangan","url":"https://drive.google.com/file/d/1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX/view","pdf_rows":374,"pdf_quota":1915,"pdf_file":"1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX","note":"Arsip OCR; variasi ejaan belum seluruhnya terverifikasi"},{"code":"BSSN","match":"siber dan sandi","url":"https://drive.google.com/file/d/1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4/view","pdf_rows":1,"pdf_quota":200,"pdf_file":"1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4","note":"Arsip menggabungkan umum dan disabilitas"}]}
+{
+  "checked_at": "2026-12-09",
+  "folder": "https://drive.google.com/drive/folders/17cj1yS24vkV6ava_Dax1_R-zY8bJ11n_",
+  "notes": "Inventaris folder, bukan klaim seluruh PDF telah ditranskripsi. API dan arsip PDF tidak dijumlahkan. Jumlah baris dapat berbeda akibat pengelompokan jabatan/lokasi/kategori kebutuhan.",
+  "agencies": [
+    {
+      "code": "KEMENAG",
+      "match": "kementerian agama",
+      "url": "https://drive.google.com/drive/folders/1THJzcZ--hPW3veCwtvScVfy6_VsDInU0",
+      "pdf_rows": 2319,
+      "pdf_quota": 5840,
+      "pdf_file": "1eHPKDNMobdD1R4qOARl4OZ6qvZPST2as",
+      "note": "Lampiran rincian terhimpun; 2.319 baris",
+      "api_name": "Kementerian Agama",
+      "documents": [
+        {
+          "id": "1uo6wRY6NffHz3UL9lm5EOkF9tqmsfLuO",
+          "title": "Pengumuman Pengadaan CPNS 2026",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1uo6wRY6NffHz3UL9lm5EOkF9tqmsfLuO/view?usp=drivesdk",
+          "size_bytes": 3361445,
+          "drive_modified_at": "2026-12-01T14:03:55.731Z",
+          "kind": "Pengumuman"
+        },
+        {
+          "id": "1eHPKDNMobdD1R4qOARl4OZ6qvZPST2as",
+          "title": "Lampiran I Rincian Formasi KEMENAG",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1eHPKDNMobdD1R4qOARl4OZ6qvZPST2as/view?usp=drivesdk",
+          "size_bytes": 939809,
+          "drive_modified_at": "2026-12-01T14:02:43.823Z",
+          "kind": "Lampiran"
+        }
+      ]
+    },
+    {
+      "code": "KEMENDIKDASMEN",
+      "match": "pendidikan dasar",
+      "url": "https://drive.google.com/file/d/1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK/view",
+      "pdf_rows": 1165,
+      "pdf_quota": 3187,
+      "pdf_file": "1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK",
+      "note": "97 baris guru tidak memuat nama jurusan di tabel; persyaratan guru terpisah",
+      "api_name": "Kementerian Pendidikan Dasar dan Menengah",
+      "documents": [
+        {
+          "id": "1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK",
+          "title": "Formasi KEMENDIKDASMEN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK/view?usp=drivesdk",
+          "size_bytes": 1289611,
+          "drive_modified_at": "2026-12-01T13:57:44.210Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENKES",
+      "match": "kementerian kesehatan",
+      "url": "https://drive.google.com/drive/folders/1BI0l633cynvYmfjkJgpVsebh4NlPODZS",
+      "pdf_rows": 30,
+      "pdf_quota": null,
+      "pdf_file": "1ZF_s-C7uTf0s-1nIHZFeAsEgh1ul34py",
+      "note": "Arsip lama: 30 pedoman kualifikasi, bukan alokasi lowongan",
+      "api_name": "Kementerian Kesehatan",
+      "documents": [
+        {
+          "id": "1hXGHmygfz8v1XqUYNh8jSd6_XBPK-FC6",
+          "title": "Pengumuman Pengadaan CPNS 2026",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1hXGHmygfz8v1XqUYNh8jSd6_XBPK-FC6/view?usp=drivesdk",
+          "size_bytes": 1114792,
+          "drive_modified_at": "2026-12-01T13:50:28.260Z",
+          "kind": "Pengumuman"
+        },
+        {
+          "id": "1H6Mfq7rrLGwjz9qOmt0dSMbXZS9oLxlx",
+          "title": "Surat Edaran KUALDIK & STR KEMENKES",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1H6Mfq7rrLGwjz9qOmt0dSMbXZS9oLxlx/view?usp=drivesdk",
+          "size_bytes": 217730,
+          "drive_modified_at": "2026-12-01T13:49:01.733Z",
+          "kind": "Surat edaran"
+        },
+        {
+          "id": "1SRW94yCdHK-2rZgpRCMOqVLvwYNWTeHG",
+          "title": "Lampiran I Format Surat Keterangan Penyandang Disabilitas",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1SRW94yCdHK-2rZgpRCMOqVLvwYNWTeHG/view?usp=drivesdk",
+          "size_bytes": 298141,
+          "drive_modified_at": "2026-12-01T14:04:21.839Z",
+          "kind": "Format / contoh surat"
+        }
+      ]
+    },
+    {
+      "code": "BIN",
+      "match": "intelijen",
+      "url": "https://drive.google.com/drive/folders/1nVUyLHqMiS5tGsEOxmMLCXOdCXxGhdF8",
+      "pdf_rows": 1,
+      "pdf_quota": 1,
+      "pdf_file": "1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw",
+      "note": "Arsip lama hanya baris 217; bukan seluruh lampiran BIN",
+      "api_name": "Badan Intelijen Negara",
+      "documents": [
+        {
+          "id": "1gWCo0ZYCL-ovdAS8234JT7U3eaDD9gHs",
+          "title": "Pengumuman Pengadaan CPNS 2026",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1gWCo0ZYCL-ovdAS8234JT7U3eaDD9gHs/view?usp=drivesdk",
+          "size_bytes": 778437,
+          "drive_modified_at": "2026-12-01T13:53:53.253Z",
+          "kind": "Pengumuman"
+        },
+        {
+          "id": "1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw",
+          "title": "Lampiran I Rincian Formasi BIN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw/view?usp=drivesdk",
+          "size_bytes": 1751104,
+          "drive_modified_at": "2026-12-01T14:04:08.103Z",
+          "kind": "Lampiran"
+        }
+      ]
+    },
+    {
+      "code": "KEMENIMIPAS",
+      "match": "imigrasi",
+      "url": "https://drive.google.com/drive/folders/11Z46-C0S1ZogLtKbAxI7fREmP3MdrTE2",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Imigrasi dan Pemasyarakatan",
+      "documents": [
+        {
+          "id": "1o3xpEIrbO-005dVLuVytxKPbfv97ooba",
+          "title": "Formasi KEMENIMIPAS 1",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1o3xpEIrbO-005dVLuVytxKPbfv97ooba/view?usp=drivesdk",
+          "size_bytes": 170459456,
+          "drive_modified_at": "2026-11-30T08:10:41.875Z",
+          "kind": "Dokumen instansi"
+        },
+        {
+          "id": "12t35YOoG6XH3XYQEzCcwk2mQF8cfMFUH",
+          "title": "Formasi KEMENIMIPAS 2",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/12t35YOoG6XH3XYQEzCcwk2mQF8cfMFUH/view?usp=drivesdk",
+          "size_bytes": 1253993,
+          "drive_modified_at": "2026-11-30T08:14:36.425Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BPS",
+      "match": "pusat statistik",
+      "url": "https://drive.google.com/file/d/14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Badan Pusat Statistik",
+      "documents": [
+        {
+          "id": "14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj",
+          "title": "Formasi BPS",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj/view?usp=drivesdk",
+          "size_bytes": 838208,
+          "drive_modified_at": "2026-11-30T07:52:08.798Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENTAN",
+      "match": "pertanian",
+      "url": "https://drive.google.com/file/d/1Mm4vRcWJu_AQrTOR5VQPGTkH5emTeca7/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Pertanian",
+      "documents": [
+        {
+          "id": "1Mm4vRcWJu_AQrTOR5VQPGTkH5emTeca7",
+          "title": "Formasi KEMENTAN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1Mm4vRcWJu_AQrTOR5VQPGTkH5emTeca7/view?usp=drivesdk",
+          "size_bytes": 1425828,
+          "drive_modified_at": "2026-11-30T01:12:59.378Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BKKBN",
+      "match": "kependudukan",
+      "url": "https://drive.google.com/drive/folders/1p6fesM0MRCDDxN8O6zeVvrAwWa2qwgDF",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "documents": [
+        {
+          "id": "1hm67q6gnnbyCvqh9aRfCsbkR6Mlaa5IH",
+          "title": "Formasi BKKBN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1hm67q6gnnbyCvqh9aRfCsbkR6Mlaa5IH/view?usp=drivesdk",
+          "size_bytes": 1073196,
+          "drive_modified_at": "2026-11-30T01:09:48.318Z",
+          "kind": "Dokumen instansi"
+        },
+        {
+          "id": "1bsw40phBDoD21iRKSnflT0giTipXMgR0",
+          "title": "Lampiran I",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1bsw40phBDoD21iRKSnflT0giTipXMgR0/view?usp=drivesdk",
+          "size_bytes": 429081,
+          "drive_modified_at": "2026-11-30T01:10:01.694Z",
+          "kind": "Lampiran"
+        },
+        {
+          "id": "1tL8y5OMXMF0Jllu9JiyPzRDKEYsq0QQe",
+          "title": "Lampiran II",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1tL8y5OMXMF0Jllu9JiyPzRDKEYsq0QQe/view?usp=drivesdk",
+          "size_bytes": 97720,
+          "drive_modified_at": "2026-11-30T01:10:17.711Z",
+          "kind": "Lampiran"
+        }
+      ]
+    },
+    {
+      "code": "KEMENLU",
+      "match": "luar negeri",
+      "url": "https://drive.google.com/file/d/1ww1nXHFRcnLy_z7hyA9J6vOE-aL2oj5k/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Luar Negeri",
+      "documents": [
+        {
+          "id": "1ww1nXHFRcnLy_z7hyA9J6vOE-aL2oj5k",
+          "title": "Formasi KEMENLU",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1ww1nXHFRcnLy_z7hyA9J6vOE-aL2oj5k/view?usp=drivesdk",
+          "size_bytes": 2000278,
+          "drive_modified_at": "2026-11-29T07:25:34.615Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BGN",
+      "match": "gizi nasional",
+      "url": "https://drive.google.com/file/d/11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Badan Gizi Nasional",
+      "documents": [
+        {
+          "id": "11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ",
+          "title": "Formasi BGN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ/view?usp=drivesdk",
+          "size_bytes": 1183738,
+          "drive_modified_at": "2026-11-29T01:00:11.542Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KKP",
+      "match": "kelautan",
+      "url": "https://drive.google.com/file/d/1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Kelautan dan Perikanan",
+      "documents": [
+        {
+          "id": "1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era",
+          "title": "Formasi KKP",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era/view?usp=drivesdk",
+          "size_bytes": 2140665,
+          "drive_modified_at": "2026-11-28T13:19:23.706Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENHUT",
+      "match": "kehutanan",
+      "url": "https://drive.google.com/drive/folders/1gH_M7VQ_O-aqRM8t6YE49a5KJ6GnTzoo",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Kehutanan",
+      "documents": [
+        {
+          "id": "1INff2mbkPIde3SW_oyr0Ei7u8JpBZ4mk",
+          "title": "Formasi KEMENHUT",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1INff2mbkPIde3SW_oyr0Ei7u8JpBZ4mk/view?usp=drivesdk",
+          "size_bytes": 21010124,
+          "drive_modified_at": "2026-11-28T04:00:00.224Z",
+          "kind": "Dokumen instansi"
+        },
+        {
+          "id": "1HczIZT-NCKrZjSqbRWPvWxV_3MacqIj8",
+          "title": "Lampiran Rincian",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1HczIZT-NCKrZjSqbRWPvWxV_3MacqIj8/view?usp=drivesdk",
+          "size_bytes": 4868974,
+          "drive_modified_at": "2026-11-28T04:00:25.070Z",
+          "kind": "Lampiran"
+        }
+      ]
+    },
+    {
+      "code": "KEMENHAM",
+      "match": "hak asasi",
+      "url": "https://drive.google.com/file/d/1N-h_UVsVqC07FbafbWo9OE6y2b18hSp2/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Hak Asasi Manusia",
+      "documents": [
+        {
+          "id": "1N-h_UVsVqC07FbafbWo9OE6y2b18hSp2",
+          "title": "Formasi KEMENHAM",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1N-h_UVsVqC07FbafbWo9OE6y2b18hSp2/view?usp=drivesdk",
+          "size_bytes": 1033748,
+          "drive_modified_at": "2026-11-27T16:13:57.443Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "MA",
+      "match": "mahkamah agung",
+      "url": "https://drive.google.com/file/d/1viYReOP37yntNd3YTf4favKY-MEaTkNS/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Mahkamah Agung RI",
+      "documents": [
+        {
+          "id": "1viYReOP37yntNd3YTf4favKY-MEaTkNS",
+          "title": "Formasi MA",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1viYReOP37yntNd3YTf4favKY-MEaTkNS/view?usp=drivesdk",
+          "size_bytes": 345736,
+          "drive_modified_at": "2026-11-27T16:13:03.998Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENKOP",
+      "match": "koperasi",
+      "url": "https://drive.google.com/file/d/1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Koperasi",
+      "documents": [
+        {
+          "id": "1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe",
+          "title": "Formasi KEMENKOP",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe/view?usp=drivesdk",
+          "size_bytes": 1402253,
+          "drive_modified_at": "2026-11-27T16:00:14.703Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "POLRI",
+      "match": "kepolisian",
+      "url": "https://drive.google.com/file/d/1xGI0woEiJBCbgCUfxyQFHatvkolwr_wk/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kepolisian Negara",
+      "documents": [
+        {
+          "id": "1xGI0woEiJBCbgCUfxyQFHatvkolwr_wk",
+          "title": "Formasi POLRI",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1xGI0woEiJBCbgCUfxyQFHatvkolwr_wk/view?usp=drivesdk",
+          "size_bytes": 4906761,
+          "drive_modified_at": "2026-11-27T15:59:13.578Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENKUM",
+      "match": "kementerian hukum",
+      "url": "https://drive.google.com/file/d/1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Kementerian Hukum",
+      "documents": [
+        {
+          "id": "1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY",
+          "title": "Formasi KEMENKUM",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY/view?usp=drivesdk",
+          "size_bytes": 1501460,
+          "drive_modified_at": "2026-11-27T14:45:54.062Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BPK",
+      "match": "pemeriksa keuangan",
+      "url": "https://drive.google.com/file/d/1AFbDktVfHgvn0sSLsN_vKYx6kq6aDARA/view",
+      "pdf_rows": 0,
+      "pdf_quota": null,
+      "note": "Belum masuk arsip tabel PDF",
+      "api_name": "Badan Pemeriksa Keuangan",
+      "documents": [
+        {
+          "id": "1AFbDktVfHgvn0sSLsN_vKYx6kq6aDARA",
+          "title": "Formasi BPK",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1AFbDktVfHgvn0sSLsN_vKYx6kq6aDARA/view?usp=drivesdk",
+          "size_bytes": 1169048,
+          "drive_modified_at": "2026-11-27T10:50:48.927Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BPKP",
+      "match": "pengawasan keuangan",
+      "url": "https://drive.google.com/drive/folders/11sVI9ZQqd6iFHOOReu4nDWqs3PxU2NyP",
+      "pdf_rows": 21,
+      "pdf_quota": 2007,
+      "pdf_file": "11YCHflZPK_8OB1bOJ5fPD9_etAUqHcXS",
+      "note": "Arsip agregat 21 kelompok jabatan; bukan rincian lokasi",
+      "api_name": "Badan Pengawasan Keuangan dan Pembangunan",
+      "documents": [
+        {
+          "id": "1DONfqPkAjARQTSPlxZIKBB7Mynud7FME",
+          "title": "Formasi BPKP",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1DONfqPkAjARQTSPlxZIKBB7Mynud7FME/view?usp=drivesdk",
+          "size_bytes": 1392804,
+          "drive_modified_at": "2026-11-27T10:47:54.307Z",
+          "kind": "Dokumen instansi"
+        },
+        {
+          "id": "11YCHflZPK_8OB1bOJ5fPD9_etAUqHcXS",
+          "title": "Lampiran I",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/11YCHflZPK_8OB1bOJ5fPD9_etAUqHcXS/view?usp=drivesdk",
+          "size_bytes": 228218,
+          "drive_modified_at": "2026-11-27T10:48:30.479Z",
+          "kind": "Lampiran"
+        },
+        {
+          "id": "1IRNdFTW0rsPeVwa2xREz0d64a6GbDFy6",
+          "title": "Lampiran II",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1IRNdFTW0rsPeVwa2xREz0d64a6GbDFy6/view?usp=drivesdk",
+          "size_bytes": 391470,
+          "drive_modified_at": "2026-11-27T10:48:47.923Z",
+          "kind": "Lampiran"
+        }
+      ]
+    },
+    {
+      "code": "KEJAGUNG",
+      "match": "kejaksaan",
+      "url": "https://drive.google.com/file/d/1N2VSFsQSHV1oBL59AEnozhUSv56trM7_/view",
+      "pdf_rows": 94,
+      "pdf_quota": 175,
+      "pdf_file": "1N2VSFsQSHV1oBL59AEnozhUSv56trM7_",
+      "note": "Arsip lampiran parsial; tidak sama dengan total instansi",
+      "api_name": "Kejaksaan Republik Indonesia",
+      "documents": [
+        {
+          "id": "1N2VSFsQSHV1oBL59AEnozhUSv56trM7_",
+          "title": "Formasi KEJAGUNG",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1N2VSFsQSHV1oBL59AEnozhUSv56trM7_/view?usp=drivesdk",
+          "size_bytes": 2643574,
+          "drive_modified_at": "2026-11-27T07:41:42.501Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "KEMENKEU",
+      "match": "kementerian keuangan",
+      "url": "https://drive.google.com/file/d/1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX/view",
+      "pdf_rows": 374,
+      "pdf_quota": 1915,
+      "pdf_file": "1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX",
+      "note": "Arsip OCR; variasi ejaan belum seluruhnya terverifikasi",
+      "api_name": "Kementerian Keuangan",
+      "documents": [
+        {
+          "id": "1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX",
+          "title": "Formasi KEMENKEU",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1ri9JJzVqvnu0xJk3f6h5C2YBn4J5cdwX/view?usp=drivesdk",
+          "size_bytes": 18059297,
+          "drive_modified_at": "2026-11-27T06:47:14.480Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    },
+    {
+      "code": "BSSN",
+      "match": "siber dan sandi",
+      "url": "https://drive.google.com/file/d/1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4/view",
+      "pdf_rows": 1,
+      "pdf_quota": 200,
+      "pdf_file": "1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4",
+      "note": "Arsip menggabungkan umum dan disabilitas",
+      "api_name": "Badan Siber dan Sandi Negara",
+      "documents": [
+        {
+          "id": "1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4",
+          "title": "Formasi BSSN",
+          "mime_type": "application/pdf",
+          "url": "https://drive.google.com/file/d/1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4/view?usp=drivesdk",
+          "size_bytes": 1232062,
+          "drive_modified_at": "2026-11-27T06:26:55.106Z",
+          "kind": "Dokumen instansi"
+        }
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "documents_checked_at": "2026-12-09",
+  "document_inventory_note": "Nama dan metadata mengikuti Google Drive. Kategori berdasarkan nama file, bukan hasil verifikasi status hukum. Waktu perubahan file bukan tanggal penerbitan surat. Tautan dokumen tidak menambah kuota dan tidak membuktikan kecocokan setiap baris API.",
+  "document_count": 32
+}
