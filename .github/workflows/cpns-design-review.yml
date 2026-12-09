@@ -4,24 +4,58 @@ on:
   push:
     paths:
       - '.github/workflows/cpns-design-review.yml'
+      - 'cpns-2026/index-v5.html'
+      - 'cpns-2026/app-v5.js'
+      - 'cpns-2026/styles-v5.css'
+      - 'cpns-2026/tests/design-v5.cjs'
 permissions:
   contents: read
+concurrency:
+  group: cpns-design-review
+  cancel-in-progress: true
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           sparse-checkout: |
             cpns-2026
             .github/workflows
-      - name: Package exact dashboard sources for design regression
+      - name: Validate source and unchanged qualification engine
+        run: |
+          node --check cpns-2026/app-v5.js
+          node --check cpns-2026/tests/design-v5.cjs
+          node cpns-2026/tests/core.cjs
+      - name: Install isolated browser and accessibility tools
+        run: |
+          npm install --prefix /tmp/cpns-design --no-package-lock --no-save playwright axe-core
+          /tmp/cpns-design/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run desktop, mobile, accessibility and public staging checks
+        env:
+          NODE_PATH: /tmp/cpns-design/node_modules
+          LIVE_URL: https://oscar-sinaga.github.io/website/cpns-2026/index-v5.html
+        run: node cpns-2026/tests/design-v5.cjs
+      - name: Preserve design review evidence
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cpns-design-workspace
+          name: cpns-design-review
           path: |
-            cpns-2026/
-            .github/workflows/cpns-ui-check.yml
-          include-hidden-files: true
+            cpns-2026/design-review/
+            cpns-2026/test-results/core-report.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Package exact UI source for readback
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-v5-source
+          path: |
+            cpns-2026/index-v5.html
+            cpns-2026/styles-v5.css
+            cpns-2026/app-v5.js
+            cpns-2026/tests/design-v5.cjs
           retention-days: 7
