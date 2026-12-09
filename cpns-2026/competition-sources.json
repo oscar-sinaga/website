@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "checked": "2026-12-09",
+  "quotaStamp": "2026-12-09T04:17:21Z",
+  "quotaBasis": {
+    "KEMENAG": {
+      "name": "Kementerian Agama",
+      "quota": 5840
+    },
+    "KEMENDIKDASMEN": {
+      "name": "Kementerian Pendidikan Dasar dan Menengah",
+      "quota": 3187
+    },
+    "KEMENKES": {
+      "name": "Kementerian Kesehatan",
+      "quota": 12612
+    },
+    "BIN": {
+      "name": "Badan Intelijen Negara",
+      "quota": 300
+    },
+    "KEMENIMIPAS": {
+      "name": "Kementerian Imigrasi dan Pemasyarakatan",
+      "quota": 10629
+    },
+    "BPS": {
+      "name": "Badan Pusat Statistik",
+      "quota": 7285
+    },
+    "KEMENTAN": {
+      "name": "Kementerian Pertanian",
+      "quota": 2364
+    },
+    "BKKBN": {
+      "name": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "quota": 1049
+    },
+    "KEMENLU": {
+      "name": "Kementerian Luar Negeri",
+      "quota": 285
+    },
+    "BGN": {
+      "name": "Badan Gizi Nasional",
+      "quota": 1618
+    },
+    "KKP": {
+      "name": "Kementerian Kelautan dan Perikanan",
+      "quota": 2132
+    },
+    "KEMENHUT": {
+      "name": "Kementerian Kehutanan",
+      "quota": 70000
+    },
+    "KEMENHAM": {
+      "name": "Kementerian Hak Asasi Manusia",
+      "quota": 1000
+    },
+    "MA": {
+      "name": "Mahkamah Agung RI",
+      "quota": 4430
+    },
+    "KEMENKOP": {
+      "name": "Kementerian Koperasi",
+      "quota": 986
+    },
+    "POLRI": {
+      "name": "Kepolisian Negara",
+      "quota": 750
+    },
+    "KEMENKUM": {
+      "name": "Kementerian Hukum",
+      "quota": 1297
+    },
+    "BPK": {
+      "name": "Badan Pemeriksa Keuangan",
+      "quota": 952
+    },
+    "BPKP": {
+      "name": "Badan Pengawasan Keuangan dan Pembangunan",
+      "quota": 2007
+    },
+    "KEJAGUNG": {
+      "name": "Kejaksaan Republik Indonesia",
+      "quota": 1660
+    },
+    "KEMENKEU": {
+      "name": "Kementerian Keuangan",
+      "quota": 1915
+    },
+    "BSSN": {
+      "name": "Badan Siber dan Sandi Negara",
+      "quota": 200
+    },
+    "KEMDIKTI": {
+      "name": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "quota": 10456
+    }
+  },
+  "sourceKind": "Rekap media atas rilis BKN; bukan data API pelamar. Tidak mengandung jumlah per jabatan/jurusan/ID formasi atau nilai seleksi.",
+  "national": {
+    "quota": 154052,
+    "date": "2026-11-25",
+    "url": "https://menpan.go.id/posts/seleksi-cpns-2026-segera-dibuka-total-kebutuhan-sebesar-154052",
+    "note": "Target nasional berbeda cakupan dengan event API; selisih tidak menunjukkan pelamar atau formasi pasti hilang."
+  },
+  "series": [
+    {
+      "date": "2026-12-01T09:49:00+07:00",
+      "publishedTotal": 297061,
+      "publishedSubmit": 65389,
+      "sourceUrls": [
+        "https://bakom.go.id/daftar-instansi-pemerintah-yang-masih-minim-pelamar-cpns-2026-buruan-daftar/",
+        "https://mediaindonesia.com/humaniora/962607/update-data-bkn-cpns-2026-kemenhut-paling-diminati-kemenlu-masih-sepi-peminat",
+        "https://ruangcpns.com/artikel/statistik-297061-pelamar-cpns-2026-per-1-desember-bkn"
+      ],
+      "note": "Kejaksaan 1.761 menurut Media Indonesia dan RuangCPNS; Detik Sulsel menulis 1.961 sehingga total tabel lebih 200. Dipilih angka 1.761 yang merekonsiliasi total 297.061. Jam 09.49 mengikuti Bakom dan DetikEdu.",
+      "rows": [
+        [
+          "KEMENHUT",
+          54657,
+          13281
+        ],
+        [
+          "KEMENKUM",
+          46526,
+          14292
+        ],
+        [
+          "KEMENHAM",
+          32669,
+          9430
+        ],
+        [
+          "BPK",
+          21658,
+          4308
+        ],
+        [
+          "KEMENKOP",
+          21476,
+          6152
+        ],
+        [
+          "BPKP",
+          20251,
+          5623
+        ],
+        [
+          "MA",
+          19783,
+          914
+        ],
+        [
+          "BSSN",
+          14923,
+          1686
+        ],
+        [
+          "KEMENIMIPAS",
+          11804,
+          1231
+        ],
+        [
+          "BGN",
+          10779,
+          1515
+        ],
+        [
+          "KKP",
+          9284,
+          2426
+        ],
+        [
+          "KEMENTAN",
+          9045,
+          1704
+        ],
+        [
+          "POLRI",
+          6027,
+          495
+        ],
+        [
+          "BPS",
+          4991,
+          695
+        ],
+        [
+          "KEMENKEU",
+          4538,
+          944
+        ],
+        [
+          "KEMENKES",
+          2295,
+          194
+        ],
+        [
+          "KEMENAG",
+          2101,
+          291
+        ],
+        [
+          "KEJAGUNG",
+          1761,
+          61
+        ],
+        [
+          "BKKBN",
+          1579,
+          139
+        ],
+        [
+          "KEMENDIKDASMEN",
+          475,
+          4
+        ],
+        [
+          "BIN",
+          329,
+          4
+        ],
+        [
+          "KEMENLU",
+          110,
+          0
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-04T11:00:00+07:00",
+      "publishedTotal": 570546,
+      "publishedSubmit": 191426,
+      "sourceUrls": [
+        "https://www.detik.com/edu/detikpedia/d-8785272/pelamar-cpns-2026-tembus-570-ribu-orang-apa-instansi-paling-favorit",
+        "https://www.detik.com/sulsel/berita/d-8789519/timeline-cpns-2026-jadwal-pendaftaran-skd-skb-hingga-pengumuman-hasil/amp",
+        "https://www.kehutanan.go.id/news/kemenhut-jadi-magnet-kuat-talenta-muda-penjaga-hutan-indonesia"
+      ],
+      "note": "Rekap 22 instansi. Siaran pers Kemenhut menguatkan jumlah nasional dan jumlah Kemenhut.",
+      "rows": [
+        [
+          "KEMENHUT",
+          97788,
+          36262
+        ],
+        [
+          "KEMENKUM",
+          67288,
+          28817
+        ],
+        [
+          "KEMENHAM",
+          51403,
+          21761
+        ],
+        [
+          "KEMENIMIPAS",
+          62059,
+          20454
+        ],
+        [
+          "BPKP",
+          29724,
+          11784
+        ],
+        [
+          "KEMENKOP",
+          27315,
+          11208
+        ],
+        [
+          "KEMENTAN",
+          26942,
+          9456
+        ],
+        [
+          "BPS",
+          28378,
+          9191
+        ],
+        [
+          "BPK",
+          25861,
+          7770
+        ],
+        [
+          "KKP",
+          16415,
+          6169
+        ],
+        [
+          "BGN",
+          21353,
+          5639
+        ],
+        [
+          "KEMENKEU",
+          11426,
+          4093
+        ],
+        [
+          "MA",
+          29982,
+          4013
+        ],
+        [
+          "KEMENKES",
+          12074,
+          3577
+        ],
+        [
+          "KEMENDIKDASMEN",
+          18442,
+          3242
+        ],
+        [
+          "KEMENAG",
+          8395,
+          3049
+        ],
+        [
+          "POLRI",
+          8329,
+          1698
+        ],
+        [
+          "BSSN",
+          16337,
+          1426
+        ],
+        [
+          "BKKBN",
+          4641,
+          1024
+        ],
+        [
+          "KEJAGUNG",
+          2811,
+          345
+        ],
+        [
+          "KEMENLU",
+          1620,
+          294
+        ],
+        [
+          "BIN",
+          1963,
+          154
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-08T09:30:00+07:00",
+      "publishedTotal": 886583,
+      "publishedSubmit": 359451,
+      "sourceUrls": [
+        "https://bewara.co.id/pelamar-cpns-2026-tembus-886-583-orang-ini-rincian-lengkap-di-23-instansi",
+        "https://www.detik.com/edu/detikpedia/d-8788322/pelamar-cpns-2026-tembus-886-ribu-kemenhut-dan-kemenimipas-terbanyak",
+        "https://finance.detik.com/cpns/d-8790106/rincian-pelamar-cpns-2026-di-23-instansi-886-583-orang-sudah-daftar"
+      ],
+      "note": "23 instansi; Kemdiktisaintek baru masuk rekap. Angka adalah pelamar memilih formasi dan menyelesaikan pendaftaran, bukan hasil seleksi.",
+      "rows": [
+        [
+          "KEMENHUT",
+          146865,
+          64802
+        ],
+        [
+          "KEMENIMIPAS",
+          114674,
+          48644
+        ],
+        [
+          "KEMENKUM",
+          92694,
+          45923
+        ],
+        [
+          "KEMENHAM",
+          73630,
+          36008
+        ],
+        [
+          "BPS",
+          59562,
+          24457
+        ],
+        [
+          "KEMENTAN",
+          47054,
+          20119
+        ],
+        [
+          "MA",
+          41532,
+          7781
+        ],
+        [
+          "BPKP",
+          41156,
+          18834
+        ],
+        [
+          "KEMENDIKDASMEN",
+          37433,
+          9649
+        ],
+        [
+          "KEMENKOP",
+          34138,
+          16193
+        ],
+        [
+          "BGN",
+          33413,
+          11234
+        ],
+        [
+          "BPK",
+          31255,
+          11451
+        ],
+        [
+          "KKP",
+          25172,
+          11084
+        ],
+        [
+          "KEMENKES",
+          20608,
+          7843
+        ],
+        [
+          "KEMENKEU",
+          19279,
+          8350
+        ],
+        [
+          "BSSN",
+          18192,
+          2352
+        ],
+        [
+          "KEMENAG",
+          15234,
+          6748
+        ],
+        [
+          "POLRI",
+          10646,
+          2760
+        ],
+        [
+          "BKKBN",
+          8549,
+          2745
+        ],
+        [
+          "KEMDIKTI",
+          4698,
+          573
+        ],
+        [
+          "KEJAGUNG",
+          4211,
+          736
+        ],
+        [
+          "BIN",
+          3555,
+          399
+        ],
+        [
+          "KEMENLU",
+          3033,
+          766
+        ]
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "code": "KEMENAG",
+      "name": "Kementerian Agama",
+      "quota": 5840,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1eHPKDNMobdD1R4qOARl4OZ6qvZPST2as/view?usp=drivesdk",
+      "section": "Lampiran II, total akhir",
+      "number": "1/SJ/KP.00.1/Peng/11/2026",
+      "evidence": "5.711 umum + 117 disabilitas + 12 Papua = 5.840.",
+      "categories": {
+        "UMUM": 5711,
+        "PENYANDANG DISABILITAS": 117,
+        "PUTRA/PUTRI PAPUA": 12
+      }
+    },
+    {
+      "code": "KEMENDIKDASMEN",
+      "name": "Kementerian Pendidikan Dasar dan Menengah",
+      "quota": 3187,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1MTcXIPrpx2va0pqgSsonuZ_pA5oUheCK/view?usp=drivesdk",
+      "section": "Informasi umum angka 1 dan Lampiran I",
+      "number": "26289/B/MDM.A/KP.01.01/2026",
+      "evidence": "1.460 SNT + 1.727 UUP/UPT = 3.187; lampiran 3.123 umum + 64 disabilitas.",
+      "categories": {
+        "UMUM": 3123,
+        "PENYANDANG DISABILITAS": 64
+      }
+    },
+    {
+      "code": "KEMENKES",
+      "name": "Kementerian Kesehatan",
+      "quota": 12612,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1hXGHmygfz8v1XqUYNh8jSd6_XBPK-FC6/view?usp=drivesdk",
+      "section": "Bagian A. Alokasi kebutuhan",
+      "number": "KP.01.02/A/19423/2026",
+      "evidence": "Pengumuman menyebut 12.612 tenaga medis dan kesehatan; kategori tidak dibandingkan.",
+      "categories": null
+    },
+    {
+      "code": "BIN",
+      "name": "Badan Intelijen Negara",
+      "quota": 300,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw/view?usp=drivesdk",
+      "section": "Lampiran rincian, halaman akhir 37",
+      "number": "Lampiran pengumuman BIN TA 2026",
+      "evidence": "Total 300 setelah baris 232; nomor baris PDF tidak harus sama dengan ID API.",
+      "categories": null
+    },
+    {
+      "code": "KEMENIMIPAS",
+      "name": "Kementerian Imigrasi dan Pemasyarakatan",
+      "quota": 10629,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/12t35YOoG6XH3XYQEzCcwk2mQF8cfMFUH/view?usp=drivesdk",
+      "section": "Bagian B",
+      "number": "SDM/SA.02.01/19/2026",
+      "evidence": "Jumlah alokasi kebutuhan 10.629.",
+      "categories": null
+    },
+    {
+      "code": "BPS",
+      "name": "Badan Pusat Statistik",
+      "quota": 7285,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj/view?usp=drivesdk",
+      "section": "Bagian I, tabel 1",
+      "number": "B-2/02000/KP.100/2026",
+      "evidence": "283 Pranata Komputer + 7.002 Statistisi; kategori 6.610 umum, 148 disabilitas, 527 Papua.",
+      "categories": {
+        "UMUM": 6610,
+        "PENYANDANG DISABILITAS": 148,
+        "PUTRA/PUTRI PAPUA": 527
+      }
+    },
+    {
+      "code": "KEMENTAN",
+      "name": "Kementerian Pertanian",
+      "quota": 2364,
+      "kind": "Kanal resmi instansi",
+      "url": "https://casn.pertanian.go.id/2026/formasi?jalur=CPNS",
+      "section": "Daftar formasi CPNS, total kebutuhan",
+      "number": "Pengumuman B-3728/KP.110/A2/11/2026 merujuk portal CASN",
+      "evidence": "1.013 formasi, 2.364 kursi; 2.274 umum dan 90 khusus. Halaman ringkasan beranda memiliki angka lain; acuan halaman daftar formasi.",
+      "categories": {
+        "UMUM": 2274,
+        "PENYANDANG DISABILITAS": 48,
+        "PUTRA/PUTRI PAPUA": 11,
+        "LULUSAN TERBAIK": 31
+      }
+    },
+    {
+      "code": "BKKBN",
+      "name": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "quota": 1049,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1hm67q6gnnbyCvqh9aRfCsbkR6Mlaa5IH/view?usp=drivesdk",
+      "section": "Bagian A. Jumlah kebutuhan",
+      "number": "7608/KP.02.02/B4/2026",
+      "evidence": "938 PKB/PLKB + 111 jabatan lainnya = 1.049.",
+      "categories": null
+    },
+    {
+      "code": "KEMENLU",
+      "name": "Kementerian Luar Negeri",
+      "quota": 285,
+      "kind": "Kanal resmi instansi",
+      "url": "https://e-casn.kemlu.go.id/welcome/beranda",
+      "section": "Daftar kuota 14 jabatan",
+      "number": "PENGUMUMAN/00006/KP/11/2026/03 (PDF Drive)",
+      "evidence": "Penjumlahan 14 kuota jabatan pada portal: 285. PDF scan halaman 1–2 cocok identitas dan contoh jabatan; total PDF belum ditranskripsi penuh.",
+      "categories": null
+    },
+    {
+      "code": "BGN",
+      "name": "Badan Gizi Nasional",
+      "quota": 1618,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ/view?usp=drivesdk",
+      "section": "Bagian I.A",
+      "number": "001/PANSELNAS.BGN/XI/2026",
+      "evidence": "1.563 umum, 33 disabilitas, 6 Papua, 16 cumlaude.",
+      "categories": {
+        "UMUM": 1563,
+        "PENYANDANG DISABILITAS": 33,
+        "PUTRA/PUTRI PAPUA": 6,
+        "LULUSAN TERBAIK": 16
+      }
+    },
+    {
+      "code": "KKP",
+      "name": "Kementerian Kelautan dan Perikanan",
+      "quota": 2132,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era/view?usp=drivesdk",
+      "section": "Lampiran I PDF hlm. 13–82; Lampiran III hlm. 86–88",
+      "number": "B.1389/SJ/KP.310/XI/2026",
+      "evidence": "Penjumlahan 452 entri umum = 2.091; 16 entri khusus = 41 (6 disabilitas, 35 Papua). Lampiran II pengelompokan unit tidak dihitung ulang.",
+      "categories": {
+        "UMUM": 2091,
+        "PENYANDANG DISABILITAS": 6,
+        "PUTRA/PUTRI PAPUA": 35
+      }
+    },
+    {
+      "code": "KEMENHUT",
+      "name": "Kementerian Kehutanan",
+      "quota": 70000,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1HczIZT-NCKrZjSqbRWPvWxV_3MacqIj8/view?usp=drivesdk",
+      "section": "Lampiran rincian, total akhir",
+      "number": "PG.2/MENHUT-SETJEN/ROSDM/PEG.02/11/2026",
+      "evidence": "69.274 umum + 26 disabilitas + 700 Papua = 70.000.",
+      "categories": {
+        "UMUM": 69274,
+        "PENYANDANG DISABILITAS": 26,
+        "PUTRA/PUTRI PAPUA": 700
+      }
+    },
+    {
+      "code": "KEMENHAM",
+      "name": "Kementerian Hak Asasi Manusia",
+      "quota": 1000,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1N-h_UVsVqC07FbafbWo9OE6y2b18hSp2/view?usp=drivesdk",
+      "section": "Lampiran, baris TOTAL",
+      "number": "SEK-1143.KP.02.01 TAHUN 2026",
+      "evidence": "Total 895 umum + 25 disabilitas + 10 lulusan terbaik + 70 Papua.",
+      "categories": {
+        "UMUM": 895,
+        "PENYANDANG DISABILITAS": 25,
+        "PUTRA/PUTRI PAPUA": 70,
+        "LULUSAN TERBAIK": 10
+      }
+    },
+    {
+      "code": "MA",
+      "name": "Mahkamah Agung RI",
+      "quota": 4430,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1viYReOP37yntNd3YTf4favKY-MEaTkNS/view?usp=drivesdk",
+      "section": "Bagian alokasi kebutuhan",
+      "number": "34/SEK/PENG.KP1.1.2/XI/2026",
+      "evidence": "Pengumuman menetapkan 4.430 formasi.",
+      "categories": null
+    },
+    {
+      "code": "KEMENKOP",
+      "name": "Kementerian Koperasi",
+      "quota": 986,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe/view?usp=drivesdk",
+      "section": "Bagian kebutuhan dan total lampiran",
+      "number": "12/Pum/SM.KOP/2026",
+      "evidence": "Total 936 umum, 10 lulusan terbaik, 20 disabilitas, 20 Papua.",
+      "categories": {
+        "UMUM": 936,
+        "PENYANDANG DISABILITAS": 20,
+        "PUTRA/PUTRI PAPUA": 20,
+        "LULUSAN TERBAIK": 10
+      }
+    },
+    {
+      "code": "POLRI",
+      "name": "Kepolisian Negara",
+      "quota": 750,
+      "kind": "Kanal resmi instansi",
+      "url": "https://portal.divhumas.polri.go.id/id/explore/peluang-berkarier-di-polri-750-formasi-cpns-2026-resmi-dibuka-b4936d31",
+      "section": "Publikasi Humas Polri",
+      "number": "PENG/33/XI/KEP./2026",
+      "evidence": "513 teknis + 200 kesehatan + 37 pendidik; PDF Drive terbaca sebagian.",
+      "categories": null
+    },
+    {
+      "code": "KEMENKUM",
+      "name": "Kementerian Hukum",
+      "quota": 1297,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY/view?usp=drivesdk",
+      "section": "Bagian II dan jumlah kebutuhan lampiran",
+      "number": "SEK.2-KP.02.01-326",
+      "evidence": "1.219 umum + 26 lulusan terbaik + 26 disabilitas + 26 Papua.",
+      "categories": {
+        "UMUM": 1219,
+        "PENYANDANG DISABILITAS": 26,
+        "PUTRA/PUTRI PAPUA": 26,
+        "LULUSAN TERBAIK": 26
+      }
+    },
+    {
+      "code": "BPK",
+      "name": "Badan Pemeriksa Keuangan",
+      "quota": 952,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1AFbDktVfHgvn0sSLsN_vKYx6kq6aDARA/view?usp=drivesdk",
+      "section": "Bagian A dan total lampiran",
+      "number": "01/B/S.Peng/SETJEN/KPG.02.01/11/2026",
+      "evidence": "920 umum + 12 Papua + 20 disabilitas.",
+      "categories": {
+        "UMUM": 920,
+        "PENYANDANG DISABILITAS": 20,
+        "PUTRA/PUTRI PAPUA": 12
+      }
+    },
+    {
+      "code": "BPKP",
+      "name": "Badan Pengawasan Keuangan dan Pembangunan",
+      "quota": 2007,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1DONfqPkAjARQTSPlxZIKBB7Mynud7FME/view?usp=drivesdk",
+      "section": "Jumlah alokasi kebutuhan CPNS",
+      "number": "KP.00.01/PENG-2/SU/02/2026",
+      "evidence": "Pengumuman 2.007; 10 jabatan. Lampiran I berisi rumpun jabatan.",
+      "categories": null
+    },
+    {
+      "code": "KEJAGUNG",
+      "name": "Kejaksaan Republik Indonesia",
+      "quota": 1660,
+      "kind": "Kanal resmi instansi",
+      "url": "https://biropeg.kejaksaan.go.id/pengumuman/pelaksanaan-seleksi-pengadaan-cpns-kejaksaan-republik-indonesia-tahun-anggaran-2026",
+      "section": "Pengumuman Biro Kepegawaian",
+      "number": "Pengumuman 27 November 2026",
+      "evidence": "Tersedia 1.660 formasi; lampiran Drive yang lama hanya parsial.",
+      "categories": null
+    },
+    {
+      "code": "KEMENKEU",
+      "name": "Kementerian Keuangan",
+      "quota": 1915,
+      "kind": "Kanal resmi instansi",
+      "url": "https://rekrutmen.kemenkeu.go.id/pengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
+      "section": "Bagian II pengumuman rekrutmen",
+      "number": "PENG-1/PANREK/2026",
+      "evidence": "Total 1.915 dari pengumuman pada portal resmi.",
+      "categories": null
+    },
+    {
+      "code": "BSSN",
+      "name": "Badan Siber dan Sandi Negara",
+      "quota": 200,
+      "kind": "PDF Drive",
+      "url": "https://drive.google.com/file/d/1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4/view?usp=drivesdk",
+      "section": "Lampiran I, PDF hlm. 13",
+      "number": "PENG.102/BSSN/SU/KP.02.01/11/2026",
+      "evidence": "196 umum + 4 disabilitas = 200.",
+      "categories": {
+        "UMUM": 196,
+        "PENYANDANG DISABILITAS": 4
+      }
+    },
+    {
+      "code": "KEMDIKTI",
+      "name": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "quota": 10456,
+      "kind": "Kanal resmi instansi",
+      "url": "https://lldikti10.kemdiktisaintek.go.id/detail/seleksi-penerimaan-calon-pegawai-negeri-sipil-cpns-kementerian-pendidikan-tinggi-sains-dan-teknologi-tahun-anggaran-2026",
+      "section": "Informasi umum A.1",
+      "number": "Pengumuman CPNS Kemdiktisaintek TA 2026",
+      "evidence": "8.291 dosen + 1.618 non-dosen + 113 pelaksana + 225 guru + 209 formasi SMA Unggul Garuda Baru.",
+      "categories": null
+    }
+  ],
+  "notes": "Validasi pada tingkat total instansi dan kategori jika tersedia; bukan pengujian kecocokan seluruh baris atau verifikasi digital tanda tangan."
+}
