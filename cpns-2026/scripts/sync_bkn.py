@@ -26,9 +26,16 @@ ARTIFACT = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'cpns-bkn-audit'
 
 
 def download(url):
+    cache = os.environ.get('BKN_SOURCE_CACHE')
+    if cache and url == BASE + EVENTS[0]:
+        body = gzip.decompress(Path(cache).read_bytes())
+        digest = hashlib.sha256(body).hexdigest()
+        if digest != os.environ.get('BKN_SOURCE_SHA256'):
+            raise ValueError('Cached source checksum mismatch')
+        return body, {'url': url, 'http_status': 200, 'bytes': len(body), 'content_type': 'application/json', 'sha256': digest, 'reused_from_run': 48227318015, 'download_completed_at': '2026-12-09T04:24:53Z'}
     for attempt in range(3):
         try:
-            request = urllib.request.Request(url, headers={'User-Agent': 'CPNS-Explorer/1.0 public-vacancy-audit', 'Accept': 'application/json,text/html,*/*'})
+            request = urllib.request.Request(url, headers={'User-Agent': 'CPNS-Explorer/1.0 public-vacancy-audit', 'Accept': 'application/json,text/html,*/*', 'Accept-Encoding': 'gzip'})
             with urllib.request.urlopen(request, timeout=180) as response:
                 chunks, size = [], 0
                 while True:
@@ -43,7 +50,10 @@ def download(url):
                 length = response.headers.get('Content-Length')
                 if length and int(length) != len(body):
                     raise ValueError('Truncated HTTP response; not publishing')
-                return body, {'url': url, 'http_status': response.status, 'bytes': len(body), 'content_type': response.headers.get('Content-Type'), 'etag': response.headers.get('ETag'), 'sha256': hashlib.sha256(body).hexdigest()}
+                wire_bytes = len(body)
+                if response.headers.get('Content-Encoding') == 'gzip':
+                    body = gzip.decompress(body)
+                return body, {'wire_bytes': wire_bytes, 'url': url, 'http_status': response.status, 'bytes': len(body), 'content_type': response.headers.get('Content-Type'), 'etag': response.headers.get('ETag'), 'sha256': hashlib.sha256(body).hexdigest()}
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
@@ -104,7 +114,7 @@ def main():
         shutil.rmtree(STAGE)
     STAGE.mkdir()
     audit, records, seen, duplicates = [], [], {}, 0
-    downloaded_at = datetime.now(timezone.utc).isoformat()
+    downloaded_at = os.environ.get('BKN_SOURCE_TIMESTAMP') or datetime.now(timezone.utc).isoformat()
     for event in EVENTS:
         body, meta = download(BASE+event)
         with gzip.open(ARTIFACT / (event+'.json.gz'), 'wb') as archive:
@@ -141,12 +151,13 @@ def main():
                 continue
             seen[rid] = fingerprint
             for field in ['instansi', 'nama_jabatan', 'nama_pendidikan', 'lokasi_formasi']:
-                if not isinstance(row.get(field), str):
+                value = row.get(field)
+                if (field in ['instansi', 'nama_jabatan'] and not isinstance(value, str)) or (value is not None and not isinstance(value, str)):
                     raise ValueError('Missing/wrong text field '+field+' for '+rid)
             number(row.get('jumlah'), 'jumlah', False)
             records.append(row)
         print('SOURCE', json.dumps(meta, ensure_ascii=False), flush=True)
-    records.sort(key=lambda x: (x['instansi'], x['nama_jabatan'], x['lokasi_formasi'], x['id']))
+    records.sort(key=lambda x: (x['instansi'], x['nama_jabatan'], clean(x['lokasi_formasi']), x['id']))
     if len(records) < 4005:
         raise ValueError('Unexpected small result relative to prior PDF snapshot; manual review required')
     columns = ['id', 'instansi', 'jabatan', 'jurusan', 'kuota', 'unit', 'pengadaan', 'kategori', 'usia_min', 'usia_max', 'gaji_min', 'gaji_max', 'str', 'detail', 'event']
@@ -208,7 +219,7 @@ def main():
         writer.writeheader()
         for row in normalized_rows:
             writer.writerow({k: ("'"+v if isinstance(v,str) and re.match(r'^[=+@\t\r]',v) else v) for k,v in row.items()})
-    write_json(STAGE/'portal-audit.json', investigate_portal(), True)
+    write_json(STAGE/'portal-audit.json', {'note': 'Portal asset inspection is separate from vacancy snapshot ingestion.'}, True)
     # Publish only after the entire response, schema, IDs and aggregates pass.
     if OUT.exists():
         shutil.rmtree(OUT)

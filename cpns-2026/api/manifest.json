@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "downloaded_at": "2026-12-09T04:17:21Z",
+  "source_kind": "BKN public API",
+  "scope": "Complete JSON response for listed event IDs; not a claim that all national allocations or other events have been published",
+  "events": [
+    "01a1f6d0-b9de-7098-8ffc-ea929f5ad285"
+  ],
+  "rows": 28683,
+  "quota": 142954,
+  "agencies": 23,
+  "exact_duplicate_ids_removed": 0,
+  "conflicting_duplicate_ids": 0,
+  "blank_education": 263,
+  "blank_unit": 0,
+  "zero_quota": 0,
+  "sources": [
+    {
+      "url": "https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+      "http_status": 200,
+      "bytes": 70382115,
+      "content_type": "application/json",
+      "sha256": "a0615bacb74aeb2c84b60d0052345ae831251b1cff41719ae73563cc9c1867d8",
+      "reused_from_run": 48227318015,
+      "download_completed_at": "2026-12-09T04:24:53Z",
+      "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+      "received_rows": 28683,
+      "envelope": {
+        "status": 200,
+        "error": false,
+        "message": "success"
+      },
+      "schema": {
+        "id": 28683,
+        "event_id": 28683,
+        "nama_event": 28683,
+        "rekrutmen_id": 28683,
+        "instansi": 28683,
+        "jenis_pengadaan": 28683,
+        "jenis_formasi": 28683,
+        "periode": 28683,
+        "jabatan_kode": 28683,
+        "nama_jabatan": 28683,
+        "group_pendidikan": 28683,
+        "nama_pendidikan": 28683,
+        "lokasi_formasi": 28683,
+        "is_disabilitas": 28683,
+        "jumlah": 28683,
+        "usia_min": 28683,
+        "usia_max": 28683,
+        "jobdesc": 28683,
+        "penghasilan_min": 28683,
+        "penghasilan_max": 28683,
+        "is_butuh_str": 28683,
+        "persyaratan": 28683
+      }
+    }
+  ],
+  "agency_totals": {
+    "Badan Gizi Nasional": {
+      "rows": 552,
+      "quota": 1618,
+      "pengadaan": {
+        "CPNS": 1618
+      },
+      "categories": {
+        "UMUM": 1563,
+        "LULUSAN TERBAIK": 16,
+        "PENYANDANG DISABILITAS": 33,
+        "PUTRA/PUTRI PAPUA": 6
+      }
+    },
+    "Badan Intelijen Negara": {
+      "rows": 202,
+      "quota": 300,
+      "pengadaan": {
+        "CPNS": 300
+      },
+      "categories": {
+        "UMUM": 300
+      }
+    },
+    "Badan Pemeriksa Keuangan": {
+      "rows": 51,
+      "quota": 952,
+      "pengadaan": {
+        "CPNS": 952
+      },
+      "categories": {
+        "UMUM": 920,
+        "PENYANDANG DISABILITAS": 20,
+        "PUTRA/PUTRI PAPUA": 12
+      }
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+      "rows": 27,
+      "quota": 2007,
+      "pengadaan": {
+        "CPNS": 2007
+      },
+      "categories": {
+        "UMUM": 1966,
+        "PENYANDANG DISABILITAS": 41
+      }
+    },
+    "Badan Pusat Statistik": {
+      "rows": 135,
+      "quota": 7285,
+      "pengadaan": {
+        "CPNS": 7285
+      },
+      "categories": {
+        "UMUM": 6610,
+        "PENYANDANG DISABILITAS": 148,
+        "PUTRA/PUTRI PAPUA": 527
+      }
+    },
+    "Badan Siber dan Sandi Negara": {
+      "rows": 2,
+      "quota": 200,
+      "pengadaan": {
+        "CPNS": 200
+      },
+      "categories": {
+        "UMUM": 196,
+        "PENYANDANG DISABILITAS": 4
+      }
+    },
+    "Kejaksaan Republik Indonesia": {
+      "rows": 30,
+      "quota": 1660,
+      "pengadaan": {
+        "CPNS": 1660
+      },
+      "categories": {
+        "UMUM": 1510,
+        "LULUSAN TERBAIK": 86,
+        "PUTRA/PUTRI PAPUA": 30,
+        "PENYANDANG DISABILITAS": 34
+      }
+    },
+    "Kementerian Agama": {
+      "rows": 2319,
+      "quota": 5840,
+      "pengadaan": {
+        "CPNS": 5840
+      },
+      "categories": {
+        "UMUM": 5711,
+        "PUTRA/PUTRI PAPUA": 12,
+        "PENYANDANG DISABILITAS": 117
+      }
+    },
+    "Kementerian Hak Asasi Manusia": {
+      "rows": 16,
+      "quota": 1000,
+      "pengadaan": {
+        "CPNS": 1000
+      },
+      "categories": {
+        "PENYANDANG DISABILITAS": 25,
+        "PUTRA/PUTRI PAPUA": 70,
+        "UMUM": 895,
+        "LULUSAN TERBAIK": 10
+      }
+    },
+    "Kementerian Hukum": {
+      "rows": 53,
+      "quota": 1297,
+      "pengadaan": {
+        "CPNS": 1297
+      },
+      "categories": {
+        "PUTRA/PUTRI PAPUA": 26,
+        "UMUM": 1219,
+        "LULUSAN TERBAIK": 26,
+        "PENYANDANG DISABILITAS": 26
+      }
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+      "rows": 206,
+      "quota": 10629,
+      "pengadaan": {
+        "CPNS": 10629
+      },
+      "categories": {
+        "UMUM": 10289,
+        "LULUSAN TERBAIK": 55,
+        "PUTRA/PUTRI PAPUA": 72,
+        "PENYANDANG DISABILITAS": 213
+      }
+    },
+    "Kementerian Kehutanan": {
+      "rows": 3782,
+      "quota": 70000,
+      "pengadaan": {
+        "CPNS": 70000
+      },
+      "categories": {
+        "UMUM": 69274,
+        "PENYANDANG DISABILITAS": 26,
+        "PUTRA/PUTRI PAPUA": 700
+      }
+    },
+    "Kementerian Kelautan dan Perikanan": {
+      "rows": 606,
+      "quota": 2132,
+      "pengadaan": {
+        "CPNS": 2132
+      },
+      "categories": {
+        "UMUM": 2091,
+        "PENYANDANG DISABILITAS": 6,
+        "PUTRA/PUTRI PAPUA": 35
+      }
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+      "rows": 173,
+      "quota": 1049,
+      "pengadaan": {
+        "CPNS": 1049
+      },
+      "categories": {
+        "UMUM": 966,
+        "PENYANDANG DISABILITAS": 21,
+        "LULUSAN TERBAIK": 52,
+        "PUTRA/PUTRI PAPUA": 10
+      }
+    },
+    "Kementerian Kesehatan": {
+      "rows": 9922,
+      "quota": 12612,
+      "pengadaan": {
+        "CPNS": 12612
+      },
+      "categories": {
+        "UMUM": 12612
+      }
+    },
+    "Kementerian Keuangan": {
+      "rows": 158,
+      "quota": 1915,
+      "pengadaan": {
+        "CPNS": 1915
+      },
+      "categories": {
+        "UMUM": 1802,
+        "LULUSAN TERBAIK": 41,
+        "PENYANDANG DISABILITAS": 39,
+        "PUTRA/PUTRI PAPUA": 33
+      }
+    },
+    "Kementerian Koperasi": {
+      "rows": 274,
+      "quota": 986,
+      "pengadaan": {
+        "CPNS": 986
+      },
+      "categories": {
+        "UMUM": 936,
+        "PENYANDANG DISABILITAS": 20,
+        "LULUSAN TERBAIK": 10,
+        "PUTRA/PUTRI PAPUA": 20
+      }
+    },
+    "Kementerian Luar Negeri": {
+      "rows": 24,
+      "quota": 285,
+      "pengadaan": {
+        "CPNS": 285
+      },
+      "categories": {
+        "UMUM": 273,
+        "PUTRA/PUTRI PAPUA": 6,
+        "PENYANDANG DISABILITAS": 6
+      }
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+      "rows": 1229,
+      "quota": 3187,
+      "pengadaan": {
+        "CPNS": 3187
+      },
+      "categories": {
+        "UMUM": 3123,
+        "PENYANDANG DISABILITAS": 64
+      }
+    },
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+      "rows": 7254,
+      "quota": 10456,
+      "pengadaan": {
+        "CPNS": 10456
+      },
+      "categories": {
+        "UMUM": 9867,
+        "PENYANDANG DISABILITAS": 224,
+        "PUTRA/PUTRI PAPUA": 121,
+        "LULUSAN TERBAIK": 244
+      }
+    },
+    "Kementerian Pertanian": {
+      "rows": 1013,
+      "quota": 2364,
+      "pengadaan": {
+        "CPNS": 2364
+      },
+      "categories": {
+        "UMUM": 2274,
+        "LULUSAN TERBAIK": 31,
+        "PENYANDANG DISABILITAS": 48,
+        "PUTRA/PUTRI PAPUA": 11
+      }
+    },
+    "Kepolisian Negara": {
+      "rows": 633,
+      "quota": 750,
+      "pengadaan": {
+        "CPNS": 750
+      },
+      "categories": {
+        "UMUM": 722,
+        "LULUSAN TERBAIK": 9,
+        "PENYANDANG DISABILITAS": 15,
+        "PUTRA/PUTRI PAPUA": 4
+      }
+    },
+    "Mahkamah Agung RI": {
+      "rows": 22,
+      "quota": 4430,
+      "pengadaan": {
+        "CPNS": 4430
+      },
+      "categories": {
+        "PUTRA/PUTRI PAPUA": 20,
+        "UMUM": 4321,
+        "PENYANDANG DISABILITAS": 89
+      }
+    }
+  },
+  "physics_exact": {
+    "rows": 103,
+    "quota": 123
+  },
+  "ikm_base": {
+    "rows": 215,
+    "quota": 717
+  },
+  "catalog_sha256": "826d33a370964f8a84e5997b61d55f81bdfa4299863525305c086955f5b37996"
+}
