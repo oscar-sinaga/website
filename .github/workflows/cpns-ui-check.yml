@@ -13,6 +13,9 @@ on:
       - 'cpns-2026/styles-v5.css'
       - 'cpns-2026/analytics-v2.js'
       - 'cpns-2026/analytics-v2.css'
+      - 'cpns-2026/competition-v1.js'
+      - 'cpns-2026/competition-v1.css'
+      - 'cpns-2026/competition-sources.json'
       - 'cpns-2026/tests/**'
 permissions:
   contents: read
@@ -35,6 +38,8 @@ jobs:
           node --check cpns-2026/app-v5.js
           node --check cpns-2026/analytics-v2.js
           node cpns-2026/tests/analytics.cjs
+          node --check cpns-2026/competition-v1.js
+          node cpns-2026/tests/competition.cjs
           node cpns-2026/tests/core.cjs
           cmp cpns-2026/index-v5.html cpns-2026/index.html
       - name: Install browser and accessibility test tools
@@ -47,6 +52,7 @@ jobs:
           LIVE_URL: https://oscar-sinaga.github.io/website/cpns-2026/
         run: |
           node cpns-2026/tests/analytics-browser.cjs
+          node cpns-2026/tests/competition-browser.cjs
           node cpns-2026/tests/design-v5.cjs
       - name: Save reports and screenshots
         if: always()
