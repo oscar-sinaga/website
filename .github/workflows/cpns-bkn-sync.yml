@@ -1,0 +1,43 @@
+name: CPNS BKN snapshot sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cpns-bkn-sync.yml'
+      - 'cpns-2026/scripts/sync_bkn.py'
+permissions:
+  contents: write
+concurrency:
+  group: cpns-bkn-snapshot
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            cpns-2026
+            .github
+      - name: Download full public response and validate
+        run: python3 cpns-2026/scripts/sync_bkn.py
+      - name: Preserve original public API response for audit
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-bkn-source-audit
+          path: ${{ runner.temp }}/cpns-bkn-audit/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Publish validated snapshot only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cpns-2026/api
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh validated BKN public vacancy snapshot'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
