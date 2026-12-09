@@ -24,14 +24,17 @@ jobs:
           sparse-checkout: |
             cpns-2026
             .github/workflows
-      - name: Apply reviewed contrast and focus refinements idempotently
+      - name: Apply reviewed accessibility refinements idempotently
         run: |
           python3 - <<'PY'
           from pathlib import Path
           root=Path('cpns-2026')
           p=root/'styles-v5.css'
-          s=p.read_text()
-          s=s.replace('color:#647982;background:#f9fbfc','color:#536b76;background:#f9fbfc')
+          s=p.read_text().replace('color:#647982;background:#f9fbfc','color:#536b76;background:#f9fbfc')
+          s=s.replace('background:linear-gradient(120deg,#eaf7f1,#f5fcf8)','background:#edf8f2').replace('color:#61767d','color:#526770')
+          p.write_text(s)
+          p=root/'index-v5.html'
+          s=p.read_text().replace('class="view-switch" aria-label','class="view-switch" role="group" aria-label').replace('class="metric" aria-label','class="metric" role="group" aria-label').replace('class="active-filters" aria-label','class="active-filters" role="group" aria-label').replace('?v=5.0.0','?v=5.0.1')
           p.write_text(s)
           p=root/'app-v5.js'
           s=p.read_text()
@@ -60,9 +63,9 @@ jobs:
           cp cpns-2026/index-v5.html cpns-2026/index.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cpns-2026/index.html cpns-2026/styles-v5.css cpns-2026/app-v5.js
+          git add cpns-2026/index.html cpns-2026/index-v5.html cpns-2026/styles-v5.css cpns-2026/app-v5.js
           if ! git diff --cached --quiet; then
-            git commit -m 'Publish accessible Formasi Explorer v5 after real-browser regression checks'
+            git commit -m 'Polish v5 accessibility roles, contrast and cache version after passing browser checks'
             git pull --rebase origin main
             git push origin HEAD:main
           fi
