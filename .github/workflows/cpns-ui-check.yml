@@ -11,6 +11,8 @@ on:
       - 'cpns-2026/app-v5.js'
       - 'cpns-2026/index.html'
       - 'cpns-2026/styles-v5.css'
+      - 'cpns-2026/analytics-v2.js'
+      - 'cpns-2026/analytics-v2.css'
       - 'cpns-2026/tests/**'
 permissions:
   contents: read
@@ -31,6 +33,8 @@ jobs:
         run: |
           node --check cpns-2026/core-v4.js
           node --check cpns-2026/app-v5.js
+          node --check cpns-2026/analytics-v2.js
+          node cpns-2026/tests/analytics.cjs
           node cpns-2026/tests/core.cjs
           cmp cpns-2026/index-v5.html cpns-2026/index.html
       - name: Install browser and accessibility test tools
@@ -41,7 +45,9 @@ jobs:
         env:
           NODE_PATH: /tmp/cpns-browser/node_modules
           LIVE_URL: https://oscar-sinaga.github.io/website/cpns-2026/
-        run: node cpns-2026/tests/design-v5.cjs
+        run: |
+          node cpns-2026/tests/analytics-browser.cjs
+          node cpns-2026/tests/design-v5.cjs
       - name: Save reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
