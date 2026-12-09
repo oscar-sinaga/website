@@ -1,0 +1,27 @@
+name: CPNS design review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cpns-design-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            cpns-2026
+            .github/workflows
+      - name: Package exact dashboard sources for design regression
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-design-workspace
+          path: |
+            cpns-2026/
+            .github/workflows/cpns-ui-check.yml
+          include-hidden-files: true
+          retention-days: 7
