@@ -36,7 +36,7 @@ jobs:
       - name: Install browser and accessibility test tools
         run: |
           npm install --prefix /tmp/cpns-browser --no-package-lock --no-save playwright@1.65.2 axe-core@4.14.1
-          /tmp/cpns-browser/node_modules/.bin/playwright install --with-deps chromium
+          /tmp/cpns-browser/node_modules/.bin/playwright install chromium
       - name: Exercise desktop, mobile, accessibility and live GitHub Pages
         env:
           NODE_PATH: /tmp/cpns-browser/node_modules
