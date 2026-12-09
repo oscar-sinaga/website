@@ -44,6 +44,15 @@ jobs:
               assert s.count(anchor)==1, 'Dialog event anchor changed; manual review needed'
               s=s.replace(anchor,insertion+anchor)
           p.write_text(s)
+          p=root/'tests/design-v5.cjs'
+          s=p.read_text()
+          old="await page.evaluate(()=>window.scrollTo(0,0));assert(await page.locator('#cardResults').isVisible());"
+          new="await page.evaluate(()=>window.scrollTo(0,0));await page.locator('#cardResults').waitFor({state:'visible'});assert(await page.locator('#cardResults').isVisible());"
+          s=s.replace(old,new)
+          old="await live.setViewportSize({width:390,height:844});await live.screenshot"
+          new="await live.setViewportSize({width:390,height:844});await live.locator('#cardResults').waitFor({state:'visible'});await live.screenshot"
+          s=s.replace(old,new)
+          p.write_text(s)
           PY
       - name: Validate source and unchanged qualification engine
         run: |
@@ -53,7 +62,7 @@ jobs:
       - name: Install isolated browser and accessibility tools
         run: |
           npm install --prefix /tmp/cpns-design --no-package-lock --no-save playwright@1.65.2 axe-core@4.14.1
-          /tmp/cpns-design/node_modules/.bin/playwright install --with-deps chromium
+          /tmp/cpns-design/node_modules/.bin/playwright install chromium
       - name: Run desktop, mobile and accessibility checks
         env:
           NODE_PATH: /tmp/cpns-design/node_modules
@@ -63,9 +72,9 @@ jobs:
           cp cpns-2026/index-v5.html cpns-2026/index.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cpns-2026/index.html cpns-2026/index-v5.html cpns-2026/styles-v5.css cpns-2026/app-v5.js
+          git add cpns-2026/index.html cpns-2026/index-v5.html cpns-2026/styles-v5.css cpns-2026/app-v5.js cpns-2026/tests/design-v5.cjs
           if ! git diff --cached --quiet; then
-            git commit -m 'Polish v5 accessibility roles, contrast and cache version after passing browser checks'
+            git commit -m 'Finalize v5 accessibility refinements and deterministic responsive checks'
             git pull --rebase origin main
             git push origin HEAD:main
           fi
