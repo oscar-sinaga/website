@@ -6,11 +6,11 @@ on:
     types: [completed]
   push:
     paths:
+      - '.github/workflows/cpns-ui-check.yml'
       - 'cpns-2026/core-v4.js'
-      - 'cpns-2026/app-v4.js'
-      - 'cpns-2026/index-v4.html'
+      - 'cpns-2026/app-v5.js'
       - 'cpns-2026/index.html'
-      - 'cpns-2026/styles-v4.css'
+      - 'cpns-2026/styles-v5.css'
       - 'cpns-2026/tests/**'
 permissions:
   contents: read
@@ -30,21 +30,25 @@ jobs:
       - name: JavaScript syntax and complete-record regression
         run: |
           node --check cpns-2026/core-v4.js
-          node --check cpns-2026/app-v4.js
+          node --check cpns-2026/app-v5.js
           node cpns-2026/tests/core.cjs
-      - name: Install browser test tools
+          cmp cpns-2026/index-v5.html cpns-2026/index.html
+      - name: Install browser and accessibility test tools
         run: |
-          npm install --prefix /tmp/cpns-browser --no-package-lock --no-save playwright
+          npm install --prefix /tmp/cpns-browser --no-package-lock --no-save playwright@1.65.2 axe-core@4.14.1
           /tmp/cpns-browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Exercise actual desktop and mobile browser
+      - name: Exercise desktop, mobile, accessibility and live GitHub Pages
         env:
           NODE_PATH: /tmp/cpns-browser/node_modules
-        run: node cpns-2026/tests/browser.cjs
-      - name: Save test results and screenshots
+          LIVE_URL: https://oscar-sinaga.github.io/website/cpns-2026/
+        run: node cpns-2026/tests/design-v5.cjs
+      - name: Save reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cpns-browser-audit
-          path: cpns-2026/test-results/
+          name: cpns-v5-live-browser-audit
+          path: |
+            cpns-2026/design-review/
+            cpns-2026/test-results/core-report.json
           retention-days: 30
           if-no-files-found: warn
