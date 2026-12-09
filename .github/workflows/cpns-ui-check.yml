@@ -1,0 +1,50 @@
+name: CPNS data and browser checks
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['CPNS BKN snapshot sync']
+    types: [completed]
+  push:
+    paths:
+      - 'cpns-2026/core-v4.js'
+      - 'cpns-2026/app-v4.js'
+      - 'cpns-2026/index-v4.html'
+      - 'cpns-2026/index.html'
+      - 'cpns-2026/styles-v4.css'
+      - 'cpns-2026/tests/**'
+permissions:
+  contents: read
+concurrency:
+  group: cpns-browser-checks
+  cancel-in-progress: true
+jobs:
+  checks:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: cpns-2026
+      - name: JavaScript syntax and complete-record regression
+        run: |
+          node --check cpns-2026/core-v4.js
+          node --check cpns-2026/app-v4.js
+          node cpns-2026/tests/core.cjs
+      - name: Install browser test tools
+        run: |
+          npm install --prefix /tmp/cpns-browser --no-package-lock --no-save playwright
+          /tmp/cpns-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise actual desktop and mobile browser
+        env:
+          NODE_PATH: /tmp/cpns-browser/node_modules
+        run: node cpns-2026/tests/browser.cjs
+      - name: Save test results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-browser-audit
+          path: cpns-2026/test-results/
+          retention-days: 30
+          if-no-files-found: warn
