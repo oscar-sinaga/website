@@ -1,0 +1,81 @@
+name: CPNS PDF references release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cpns-documents-release.yml'
+      - 'cpns-2026/scripts/add_pdf_references.py'
+      - 'cpns-2026/document-inventory.csv'
+permissions:
+  contents: write
+concurrency:
+  group: cpns-documents-release
+  cancel-in-progress: false
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: cpns-2026
+      - name: Integrate inventoried PDFs and remove public directory link
+        run: python3 cpns-2026/scripts/add_pdf_references.py
+      - name: Verify unchanged qualification and vacancy data
+        run: |
+          node --check cpns-2026/app-v5.js
+          node --check cpns-2026/documents-v1.js
+          node --check cpns-2026/tests/documents-v1.cjs
+          node cpns-2026/tests/core.cjs
+          cmp cpns-2026/index.html cpns-2026/index-v5.html
+          git diff --exit-code -- cpns-2026/core-v4.js cpns-2026/api
+      - name: Install browser and accessibility tools
+        run: |
+          npm install --prefix /tmp/cpns-documents --no-package-lock --no-save playwright@1.65.2 axe-core@4.14.1
+          /tmp/cpns-documents/node_modules/.bin/playwright install chromium
+      - name: Test complete UI and document references before release
+        env:
+          NODE_PATH: /tmp/cpns-documents/node_modules
+        run: |
+          node cpns-2026/tests/design-v5.cjs
+          node cpns-2026/tests/documents-v1.cjs
+      - name: Publish only tested changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cpns-2026/index.html cpns-2026/index-v5.html cpns-2026/index-v4.html cpns-2026/app-v5.js cpns-2026/drive-sources.json cpns-2026/DOCUMENT_SOURCES.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish PDF source library and remove public project navigation'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Verify actual GitHub Pages document library
+        env:
+          NODE_PATH: /tmp/cpns-documents/node_modules
+        run: node cpns-2026/tests/documents-v1.cjs --live
+      - name: Preserve screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-pdf-references-audit
+          path: |
+            cpns-2026/documents-review/
+            cpns-2026/design-review/report.json
+            cpns-2026/test-results/core-report.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Preserve exact released source
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-pdf-references-source
+          path: |
+            cpns-2026/index.html
+            cpns-2026/index-v5.html
+            cpns-2026/app-v5.js
+            cpns-2026/documents-v1.js
+            cpns-2026/documents-v1.css
+            cpns-2026/drive-sources.json
+            cpns-2026/DOCUMENT_SOURCES.md
+          retention-days: 7
