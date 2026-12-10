@@ -16,6 +16,10 @@ on:
       - 'cpns-2026/competition-v1.js'
       - 'cpns-2026/competition-v1.css'
       - 'cpns-2026/competition-sources.json'
+      - 'cpns-2026/analysis-ui-v6.js'
+      - 'cpns-2026/analysis-ui-v6.css'
+      - 'cpns-2026/requirements-v1.js'
+      - 'cpns-2026/scripts/build-analysis-index.cjs'
       - 'cpns-2026/tests/**'
 permissions:
   contents: read
@@ -40,6 +44,10 @@ jobs:
           node cpns-2026/tests/analytics.cjs
           node --check cpns-2026/competition-v1.js
           node cpns-2026/tests/competition.cjs
+          node --check cpns-2026/analysis-ui-v6.js
+          node --check cpns-2026/requirements-v1.js
+          node cpns-2026/scripts/build-analysis-index.cjs
+          node cpns-2026/tests/analysis-v6.cjs
           node cpns-2026/tests/core.cjs
           cmp cpns-2026/index-v5.html cpns-2026/index.html
       - name: Install browser and accessibility test tools
@@ -53,6 +61,7 @@ jobs:
         run: |
           node cpns-2026/tests/analytics-browser.cjs
           node cpns-2026/tests/competition-browser.cjs
+          node cpns-2026/tests/analysis-v6-browser.cjs
           node cpns-2026/tests/design-v5.cjs
       - name: Save reports and screenshots
         if: always()

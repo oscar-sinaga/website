@@ -23,6 +23,8 @@ jobs:
         run: |
           node --check cpns-2026/core-v4.js
           node cpns-2026/tests/core.cjs
+          node cpns-2026/scripts/build-analysis-index.cjs
+          node cpns-2026/tests/analysis-v6.cjs
       - name: Preserve source response and validation evidence
         if: always()
         uses: actions/upload-artifact@v7

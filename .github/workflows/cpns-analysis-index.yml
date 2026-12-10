@@ -1,0 +1,39 @@
+name: CPNS lightweight analysis index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cpns-2026/scripts/build-analysis-index.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: cpns-analysis-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: cpns-2026
+      - name: Build and validate derived index
+        run: |
+          node cpns-2026/scripts/build-analysis-index.cjs
+          node cpns-2026/tests/analysis-v6.cjs
+      - name: Publish matching index
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cpns-2026/api/analysis-index.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build compact verified requirements and competency index'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cpns-analysis-index
+          path: cpns-2026/api/analysis-index.json
+          retention-days: 30
