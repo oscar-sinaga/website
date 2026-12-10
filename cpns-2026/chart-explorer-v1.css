@@ -59,3 +59,13 @@
 .ux-axis-label{font-size:11px;font-weight:650;color:#526770;margin-right:3px}
 .ux-chart-button[aria-pressed=true]{background:#eaf6f2;border-color:#83b4a7}
 @media(max-width:600px){.ux-axis-controls .ux-chart-button{min-height:38px}.ux-axis-label{flex-basis:100%}.ux-chart-full>.ux-chart-viewport{flex:1 1 0;min-height:100px}}
+
+/* Keep frequently used chart choices visible; expose technical choices on demand. */
+.ux-chart-advanced{border:1px solid #dce8e4;border-radius:8px;padding:7px 10px;margin:8px 0;color:#355159;font-size:12px}
+.ux-chart-advanced>summary{cursor:pointer;font-weight:650;color:#086354;padding:3px 0}
+.ux-chart-advanced .ux-chart-toolbar{margin:8px 0 2px}
+.ux-chart-tail-key{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;color:#435e65;font-size:11px;line-height:1.5}
+.ux-chart-tail-key[hidden]{display:none!important}
+.ux-chart-tail-key .ux-iqr-key{color:#9c251c}
+.ux-iqr-outlier,.ux-tail-point{cursor:pointer}
+.ux-chart-full>.ux-chart-advanced,.ux-chart-full>.ux-chart-tail-key{flex:0 0 auto}
