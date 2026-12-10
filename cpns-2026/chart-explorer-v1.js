@@ -104,6 +104,7 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
  toolbar.append(nav,axisNav);
  shell.append(toolbar);
  if(paired)shell.append(legendBox);
+ if(includeCombined)shell.append(el('p','Filter utama menentukan cakupan data. Pencarian, kolom filter, dan urutan di grafik dan tabel berlaku bersama. Tampilkan membatasi jumlah plot, bukan hasil tabel. Fit to screen hanya mengubah ukuran tampilan; data tidak berubah.','ux-chart-status'));
  shell.append(status,viewport,detail);
  function changeZoom(factor){const [a,b]=domain(baseMax,zoom,center);center=(a+b)/2;zoom=Math.min(16,safeZoom(zoom,factor,baseMax));draw();}
  function pan(dir){const [a,b]=domain(baseMax,zoom,center);center=(a+b)/2+dir*(b-a)*.35;draw();}
