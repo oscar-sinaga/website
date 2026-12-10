@@ -1135,31 +1135,112 @@ function field(label,control){control.setAttribute('aria-label',label);return ad
 function select(options){const n=el('select');for(const [v,t] of options){const o=el('option',t);o.value=v;n.append(o);}return n;}
 function simpleTable(headers,rows,caption){const wrap=el('div',null,'ai-table-wrap sel-table');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',caption);const table=el('table',null,'ai-table'),h=el('thead'),tr=el('tr'),b=el('tbody');for(const label of headers){const th=el('th',label);th.scope='col';tr.append(th);}h.append(tr);for(const row of rows){const r=el('tr');row.forEach((v,i)=>{const td=el(i===0?'th':'td',v);if(i===0)td.scope='row';r.append(td);});b.append(r);}table.append(el('caption',caption,'sr-only'),h,b);wrap.append(table);return wrap;}
 function timeline(){const list=el('ol',null,'sel-timeline');for(const [i,[name,date,desc]] of phases.entries()){const item=el('li');add(item,el('span',i+1,'sel-step'),add(el('div'),el('h4',name),el('p',date,'sel-date'),el('p',desc,'sel-text')));list.append(item);}return list;}
-function agencyDirectory(ctx){
- const matching=new Set((ctx.rows??[]).map(r=>norm(r.instansi))),scope=select([['filtered','Dalam filter utama'],['all','Semua instansi (23)']]),chosen=select([]),detail=el('div',null,'sel-agency-detail'),count=el('p',null,'ai-hint');
- count.setAttribute('role','status');const result=el('div',null,'sel-agency-summary');
- function renderDetail(){detail.replaceChildren();const agency=agencies.find(a=>a.code===chosen.value);if(!agency){detail.append(el('p','Tidak ada instansi yang cocok. Ubah cakupan atau filter utama.','ai-note'));return;}
- const d=agency.detail;detail.append(el('h4',agency.name,'sel-agency-name'),el('p',d?(d.partial?'Rincian parsial — cek dokumen resmi':'Rincian tes ditemukan pada sumber 2026'):'Rincian SKB tambahan belum diverifikasi','sel-state'));
- if(d){if(d.note)detail.append(el('p',d.note,'ai-hint'));for(const g of d.groups){const box=el('section',null,'sel-test-group');box.append(el('h5',g.name),simpleTable(['Komponen SKB','Bobot SKB','Ketentuan'],g.tests.map(([test,w,n])=>[test,w==null?'—':w+'%',n||'Lihat ketentuan sumber']),g.name+' — komponen SKB'));if(g.note)box.append(el('p',g.note,'ai-hint'));detail.append(box);}detail.append(sourceLinks([d.ref,d.source]));}
- else detail.append(el('p','Belum diketahui dari ringkasan ini apakah instansi hanya memakai CAT atau juga tes tambahan. Periksa pengumuman 2026; jangan menganggap tidak ada tes tambahan.','ai-note'));
- detail.append(sourceLinks([agency.referenceKind==='PDF Drive'?'Arsip dokumen instansi (Drive)':'Rujukan instansi',agency.reference],['SSCASN resmi',sources.sscasn]));
- }
- function update(){const prior=chosen.value,items=agencies.filter(a=>scope.value==='all'||matching.has(norm(a.name))).sort((a,b)=>coll.compare(a.name,b.name));chosen.replaceChildren(...items.map(a=>{const o=el('option',a.name);o.value=a.code;return o;}));if(items.some(a=>a.code===prior))chosen.value=prior;else if(items.length)chosen.value=(items.find(a=>a.detail&&!a.detail.partial)||items.find(a=>a.detail)||items[0]).code;chosen.disabled=!items.length;const verified=items.filter(a=>a.detail).length;count.textContent=num.format(items.length)+' instansi dalam cakupan · '+verified+' dengan rincian ditemukan (termasuk parsial) · '+(items.length-verified)+' belum diverifikasi';renderDetail();}
- chosen.addEventListener('change',renderDetail);scope.addEventListener('change',update);
- result.append(add(el('div',null,'ai-controls'),field('Cakupan instansi',scope),field('Pilih instansi',chosen)),count,detail);update();return result;
+// Classify the announced SKB components, not the national schedule.
+const typeNames={cat:'SKB CAT saja',mixed:'SKB CAT + tambahan',noncat:'SKB tanpa CAT',varies:'Bervariasi menurut jabatan',unknown:'Metode SKB belum diketahui'};
+function groupType(g){
+ if(!g?.tests?.length)return 'unknown';
+ const hasCAT=g.tests.some(([name])=>/\bCAT\b/i.test(name)&&!/\bnon[- ]?CAT\b/i.test(name));
+ if(!hasCAT)return 'noncat';
+ return g.tests.length===1&&g.tests[0][1]===100?'cat':'mixed';
 }
+function agencyType(a){
+ if(!a.detail?.groups?.length)return 'unknown';
+ const types=new Set(a.detail.groups.map(groupType));
+ // Different component sets are also meaningful even when both are CAT + additional.
+ return a.detail.groups.length>1?'varies':[...types][0];
+}
+function eligibleAgencies(rows,scope='filtered',kind='all'){
+ const matching=new Set((rows??[]).map(r=>norm(r.instansi)));
+ return agencies.filter(a=>(scope==='all'||matching.has(norm(a.name)))&&(kind==='all'||agencyType(a)===kind)).sort((a,b)=>coll.compare(a.name,b.name));
+}
+const sourceStatus=d=>d?(d.partial?'Rangkuman sekunder / belum diverifikasi penuh':d.evidence||'Pengumuman instansi'):'Rincian belum ditemukan';
+let selectedAgency='',selectedScope='filtered',selectedKind='all';
+function agencyDirectory(ctx){
+ const scoped=eligibleAgencies(ctx.rows),single=scoped.length===1,scope=select([['filtered','Dalam filter utama'],['all','Semua instansi (23)']]),kind=select([['all','Semua jenis SKB'],...Object.entries(typeNames)]),chosen=select([]),groupChoice=select([]),groupField=field('Kelompok jabatan',groupChoice),detail=el('div',null,'sel-agency-detail'),count=el('p',null,'ai-hint'),compareBody=el('div',null,'sel-compare-body');
+ const result=el('div',null,'sel-agency-summary');count.setAttribute('role','status');
+ scope.value=single?'filtered':selectedScope;kind.value=single?'all':selectedKind;
+ groupField.hidden=true;
+ const compare=fold('Bandingkan metode tes antarinstansi',compareBody);
+ function populateGroups(a){
+  const groups=a?.detail?.groups??[];
+  groupChoice.replaceChildren();
+  if(groups.length>1){const opt=el('option','Semua kelompok — bandingkan');opt.value='all';groupChoice.append(opt);}
+  for(const [i,g] of groups.entries()){const opt=el('option',g.name);opt.value=String(i);groupChoice.append(opt);}
+  groupChoice.value=groups.length>1?'all':'0';
+  groupField.hidden=groups.length<=1;groupChoice.disabled=groups.length<=1;
+ }
+ function path(a,groups){
+  const d=a.detail,types=new Set(groups.map(groupType)),type=groups.length>1?'varies':groups.length?groupType(groups[0]):'unknown';
+  const p=el('ol',null,'sel-path');
+  const stages=[
+   ['Administrasi','Verifikasi dokumen dan persyaratan; hanya peserta yang lulus dapat lanjut.'],
+   ['SKD · CAT BKN','TWK, TIU dan TKP; bobot 40% dari nilai akhir. Penggunaan nilai 2024 mengikuti syarat resmi.'],
+   ['SKB · '+(type==='varies'?'sesuai jabatan':type==='cat'?'CAT BKN saja':type==='mixed'?'CAT + komponen tambahan':type==='noncat'?'tanpa CAT':'metode belum diketahui'),type==='unknown'?'Bobot SKB 60% pada skema nasional; metode khusus belum terkonfirmasi.':(d?.location?'Lokasi: '+d.location+'. ':'')+'Bobot SKB 60% dari nilai akhir. Lihat komponen dan ketentuan gugur di bawah.'],
+   ['Hasil akhir & NIP','Integrasi SKD/SKB, hasil seleksi, sanggah dan pemberkasan sesuai pengumuman.']
+  ];
+  for(const [i,[title,desc]] of stages.entries()){const li=el('li',null,i===2?'sel-path-focus':'');li.append(el('span',i+1,'sel-step'),add(el('div'),el('strong',title),el('p',desc,'sel-text')));p.append(li);}
+  return p;
+ }
+ function groupCard(g,d){
+  const box=el('section',null,'sel-test-group'),type=groupType(g),table=simpleTable(['Komponen SKB / penilaian','Bobot SKB','Ketentuan'],g.tests.map(([test,w,n])=>[test,w==null?'—':w+'%',n||'Lihat ketentuan sumber']),g.name+' — komponen SKB');
+  box.append(el('h5',g.name),el('p',typeNames[type],'sel-type-label'),table);
+  if(g.note)box.append(el('p',g.note,'ai-hint'));
+  return box;
+ }
+ function renderDetail(){
+  detail.replaceChildren();
+  const a=agencies.find(x=>x.code===chosen.value);
+  if(!a){detail.append(el('p','Tidak ada instansi yang cocok. Ubah jenis SKB atau cakupan instansi.','ai-note'));return;}
+  const d=a.detail,groups=d?.groups??[],visible=groupChoice.value==='all'||groups.length<=1?groups:groups.filter((g,i)=>String(i)===groupChoice.value),type=visible.length>1?'varies':visible.length?groupType(visible[0]):'unknown';
+  const head=el('div',null,'sel-agency-head');head.append(el('h4',a.name,'sel-agency-name'),el('span',typeNames[type],'sel-type-label'),el('p','Sumber: '+sourceStatus(d),'sel-state'));detail.append(head,path(a,visible));
+  if(d){
+   if(d.note)detail.append(el('p',d.note,'ai-note'));
+   detail.append(el('h4','Komponen SKB sesuai pengumuman','sel-section-heading'),el('p','Bobot adalah porsi dalam SKB. Daftar komponen bukan urutan atau jadwal sesi; tanda — berarti tidak ada angka bobot yang dirangkum, bukan berarti nilainya nol.','ai-hint'));
+   if(groups.length>1)detail.append(el('p','Pilih kelompok berdasarkan jabatan, jenjang, dan unit penempatan yang benar. Pilihan ini tidak mengubah filter formasi utama.','ai-hint'));
+   visible.forEach(g=>detail.append(groupCard(g,d)));
+   detail.append(sourceLinks([d.ref,d.source],...(d.extraSource?[[d.extraLabel||'Sumber pembanding',d.extraSource]]:[])));
+  }else detail.append(el('p',a.pendingNote||'Metode SKB dan tes tambahan belum diketahui dari sumber yang tersedia. Jangan menganggap tidak ada tes tambahan.','ai-note'));
+  detail.append(sourceLinks([a.referenceKind==='PDF Drive'?'Arsip dokumen instansi (Drive)':'Rujukan instansi',a.reference],['SSCASN resmi',sources.sscasn]));
+ }
+ function renderComparison(items){
+  compareBody.replaceChildren();
+  if(!items.length){compareBody.append(el('p','Tidak ada instansi dalam cakupan ini.','ai-hint'));return;}
+  const wrap=el('div',null,'ai-table-wrap sel-table');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Perbandingan metode SKB');
+  const t=el('table',null,'ai-table'),thead=el('thead'),tr=el('tr'),tbody=el('tbody');
+  for(const l of ['Instansi','Jenis SKB','Cakupan sumber']){const th=el('th',l);th.scope='col';tr.append(th);}thead.append(tr);
+  for(const a of items){const row=el('tr'),th=el('th'),b=el('button',a.name,'ai-link');th.scope='row';b.type='button';b.onclick=()=>{chosen.value=a.code;selectedAgency=a.code;populateGroups(a);renderDetail();chosen.focus();};th.append(b);row.append(th,el('td',typeNames[agencyType(a)]),el('td',sourceStatus(a.detail)));tbody.append(row);}
+  t.append(el('caption','Metode SKB pada instansi dalam cakupan','sr-only'),thead,tbody);wrap.append(t);compareBody.append(wrap);
+ }
+ function update(){
+  const items=eligibleAgencies(ctx.rows,scope.value,kind.value),prior=chosen.value||selectedAgency;
+  chosen.replaceChildren(...items.map(a=>{const o=el('option',a.name);o.value=a.code;return o;}));
+  if(items.some(a=>a.code===prior))chosen.value=prior;else if(items.length)chosen.value=(items.find(a=>a.code===scoped[0]?.code)||items.find(a=>a.detail&&!a.detail.partial)||items[0]).code;
+  chosen.disabled=!items.length;
+  const found=items.filter(a=>a.detail).length,partial=items.filter(a=>a.detail?.partial).length;
+  count.textContent=num.format(items.length)+' instansi · '+found+' dengan rincian ('+partial+' rangkuman sekunder) · '+(items.length-found)+' belum diketahui';
+  populateGroups(items.find(a=>a.code===chosen.value));renderComparison(items);renderDetail();
+ }
+ chosen.addEventListener('change',()=>{selectedAgency=chosen.value;populateGroups(agencies.find(a=>a.code===chosen.value));renderDetail();});
+ scope.addEventListener('change',()=>{selectedScope=scope.value;selectedKind='all';kind.value='all';update();});
+ kind.addEventListener('change',()=>{selectedKind=kind.value;update();});
+ groupChoice.addEventListener('change',renderDetail);
+ const controls=add(el('div',null,'ai-controls sel-picker'),field('Cakupan instansi',scope),field('Jenis SKB',kind),field('Pilih instansi',chosen),groupField);
+ result.append(controls,count,detail,compare);update();return result;
+}
+
 function render(ctx){
  const view=el('div',null,'ai-stack sel-view'),skdCards=el('div',null,'sel-skd-grid');
  for(const [short,name,n,max,pg,desc] of skd){skdCards.append(add(el('div',null,'sel-skd-card'),el('h4',short),el('p',name,'sel-text'),el('strong',n+' soal · '+max+' poin'),el('p','Ambang umum: '+pg,'sel-date'),el('p',desc,'ai-hint')));}
  const weights=add(el('div',null,'sel-weights'),el('div','SKD 40%','sel-weight-skd'),el('div','SKB 60%','sel-weight-skb'));weights.setAttribute('aria-label','Bobot akhir SKD 40 persen dan SKB 60 persen');
- view.append(section('Alur seleksi CPNS 2026','Jadwal rencana nasional berdasarkan pengumuman instansi. Jadwal pribadi dan perubahan resmi tetap mengikuti SSCASN.',timeline(),sourceLinks(['Rujukan jadwal Kemenag',sources.schedule],['Jadwal Kemendikdasmen',sources.schedule2],['Portal SSCASN',sources.sscasn])),
+ view.append(section('Alur seleksi CPNS 2026','Pilih instansi untuk melihat alur tes khusus. Jika filter utama hanya mencakup satu instansi, alurnya langsung ditampilkan. Tahap nasional tidak berarti semua instansi mengikuti jenis SKB yang sama.',agencyDirectory(ctx)),
+ section('Jadwal nasional (rujukan)','Jadwal rencana bersama; tanggal, lokasi dan metode tes yang berlaku mengikuti pengumuman instansi dan kartu peserta.',fold('Lihat jadwal nasional lengkap',timeline(),sourceLinks(['Rujukan jadwal Kemenag',sources.schedule],['Jadwal Kemendikdasmen',sources.schedule2],['Portal SSCASN',sources.sscasn]))),
  section('SKD · Seleksi Kompetensi Dasar','110 soal, 100 menit, nilai maksimal 550. Durasi 130 menit untuk pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas.',skdCards,el('p','TWK dan TIU: benar 5, salah/kosong 0. TKP: pilihan bernilai 1–5, kosong 0.','sel-text'),fold('Ambang batas kebutuhan khusus & penggunaan nilai 2024',simpleTable(['Jenis kebutuhan','Ambang batas 2026'],thresholds,'Ambang batas SKD 2026'),el('p','Nilai SKD 2024 dapat digunakan dengan syarat NIK dan jenjang sama, memenuhi ambang 2026 serta lulus administrasi. Jika memilih tes 2026, nilai baru yang berlaku.','ai-hint')),el('p','Lolos ambang bukan jaminan lanjut SKB. Peserta SKB ditentukan menurut peringkat terbaik, pada umumnya paling banyak tiga kali kebutuhan jabatan, dengan ketentuan seri nilai sesuai aturan.','ai-note'),sourceLinks(['Kepmen PANRB 674/2026',sources.mechanism])),
- section('SKB · Seleksi Kompetensi Bidang','Materi mengikuti jabatan yang dilamar. CAT biasanya 90 menit; 120 menit untuk pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas. Terdapat 80 soal untuk materi dominan hitungan atau 100 soal lainnya; benar 5, salah/kosong 0.',weights,el('p','Bobot integrasi hasil akhir: SKD 40% dan SKB 60%. Bobot subtes dalam SKB bukan bobot langsung nilai akhir.','sel-text'),fold('Ketentuan tes tambahan',el('p','Instansi pusat dapat menambah maksimal tiga jenis tes dengan persetujuan Menteri. Total bobot tambahan maksimal 50% dari SKB; wawancara maksimal 10%. Tes tambahan dapat berupa psikotes, bahasa asing, kesehatan jiwa, kebugaran, praktik kerja atau jenis lain sesuai jabatan. Instansi daerah memiliki aturan tambahan tersendiri.','sel-text')),sourceLinks(['Permen PANRB 18/2026, Pasal 29–33 dan 40',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism])),
- section('Rincian tes per instansi','Pilih instansi untuk melihat ringkasan SKB tambahan dan tautan bukti. Bobot yang kosong berarti belum dirangkum, bukan nol. Ringkasan tidak menggantikan pengumuman dan tidak menetapkan kelulusan.',agencyDirectory(ctx)),
+ section('SKB · Seleksi Kompetensi Bidang','Pedoman nasional untuk SKB yang memakai CAT. Tidak semua instansi memakai CAT pada SKB. Materi mengikuti jabatan; CAT biasanya 90 menit; 120 menit untuk pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas. Terdapat 80 soal untuk materi dominan hitungan atau 100 soal lainnya; benar 5, salah/kosong 0.',weights,el('p','Bobot integrasi hasil akhir: SKD 40% dan SKB 60%. Bobot subtes dalam SKB bukan bobot langsung nilai akhir.','sel-text'),fold('Ketentuan tes tambahan',el('p','Instansi pusat dapat menambah maksimal tiga jenis tes dengan persetujuan Menteri. Total bobot tambahan maksimal 50% dari SKB; wawancara maksimal 10%. Tes tambahan dapat berupa psikotes, bahasa asing, kesehatan jiwa, kebugaran, praktik kerja atau jenis lain sesuai jabatan. Instansi daerah memiliki aturan tambahan tersendiri. Instansi dengan ketentuan khusus dapat menerapkan mekanisme berbeda, misalnya SKB tanpa CAT pada BIN. Lihat pengumuman masing-masing.','sel-text')),sourceLinks(['Permen PANRB 18/2026, Pasal 29–33 dan 40',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism])),
+
  section('Sumber dan cakupan','Diperiksa 10 Desember 2026 berdasarkan pengumuman, kanal instansi, dan beberapa salinan/indeks publik yang merujuk pengumuman. Rincian parsial bukan verifikasi lengkap. Aturan nasional berlaku terpisah dari filter formasi.',sourceLinks(['Permen PANRB 18/2026',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism],['SSCASN',sources.sscasn])));
  return view;
 }
-const api={render,agencies,phases,skd,thresholds,sources};
+const api={render,agencies,phases,skd,thresholds,sources,groupType,agencyType,eligibleAgencies,typeNames};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.FormasiSelection=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
