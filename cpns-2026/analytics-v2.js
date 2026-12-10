@@ -106,7 +106,7 @@ function distributionChart(groups,{mode='both-quota',quotaDen,rowsDen,limit=12,o
 }
 function distribution(compact=false){
  const {rows,f}=ctx,quotaDen=measure(rows,'quota'),rowsDen=rows.length,hasQuota=rows.some(known);
- const mode=hasQuota?distributionMode:'rows',metric=mode==='rows'||mode==='both-rows'?'rows':'quota';
+ const mode=hasQuota?distributionMode:'rows',metric=mode==='rows'||mode==='both-rows'?'rows':'quota',knownRows=rows.filter(known).length;
  const keys=r=>unique(C.entries(r,f).flatMap(q=>(f.majorMode==='exact'?[q.exact]:q.keys).filter(k=>(!f.major||k===C.norm(f.major)||(f.includeAll&&C.isAll(k)&&C.degree(k)===C.degree(f.major)))&&(!f.level||C.degree(k)===f.level))));
  const specs=[
  ['cAgencies','Instansi','Kementerian dan lembaga','agency',r=>[r.instansi],false],
@@ -118,15 +118,15 @@ function distribution(compact=false){
  ];
  let root=el('div',null,'ai-stack'),chooser=el('select');chooser.setAttribute('aria-label','Metrik persebaran');for(const [v,t] of (hasQuota?[['both-quota','Kuota & formasi · urut kuota'],['both-rows','Kuota & formasi · urut formasi'],['quota','Kuota saja'],['rows','Formasi saja']]:[['rows','Formasi saja (kuota tidak tersedia)']])){const o=el('option',t);o.value=v;chooser.append(o);}chooser.value=mode;chooser.onchange=()=>{distributionMode=chooser.value;paint();};
  const field=el('label',null,'ai-field'),controls=el('div',null,'ai-controls ux-distribution-controls');field.append(el('span','Tampilkan & urutkan'),chooser);controls.append(field);
- const coverage=stats(stat('Kuota hasil',num(quotaDen),'Jumlah kursi dengan kuota tercantum'),stat('Formasi',num(rowsDen),'ID/baris sumber'),stat('Instansi',num(unique(rows.map(r=>r.instansi)).length),'Kementerian dan lembaga'),stat('Jabatan',num(unique(rows.map(r=>r.jabatan)).length),'Nama jabatan unik'));
- root.append(panel('Metrik persebaran','Kuota = jumlah kursi. Formasi = jumlah ID/baris lowongan. Panjang batang memakai porsi terhadap total masing-masing metrik, dengan skala yang sama dalam satu panel. Warna dan label membedakan satuan.',controls,!compact?coverage:null));
+ const coverage=stats(stat('Kuota hasil',num(quotaDen),num(knownRows)+' dari '+num(rowsDen)+' formasi mencantumkan kuota'),stat('Formasi',num(rowsDen),'ID/baris sumber'),stat('Instansi',num(unique(rows.map(r=>r.instansi)).length),'Kementerian dan lembaga'),stat('Jabatan',num(unique(rows.map(r=>r.jabatan)).length),'Nama jabatan unik'));
+ root.append(panel('Metrik persebaran','Kuota = jumlah kursi. Formasi = jumlah ID/baris lowongan. Panjang batang memakai porsi terhadap total masing-masing metrik, dengan skala yang sama dalam satu panel. Warna dan label membedakan satuan. Kuota kosong tidak dihitung sebagai nol.',controls,!compact?coverage:null));
  let cards=[];for(const [id,name,sub,filter,fn,overlap] of specs){
   if(compact&&['cAgencies','cJobs'].includes(id))continue;
   const g=multirank(rows,fn,metric),bar=distributionChart(g,{mode,quotaDen,rowsDen,limit:id==='cLevels'||id==='cCategories'?30:12,onClick:key=>ctx.apply(filter,key)});
   bar.id=id;bar.querySelectorAll('button').forEach(b=>b.classList.add('bar'));
   const details=el('details',null,'ux-data-details');details.append(el('summary','Lihat seluruh '+num(g.length)+' kelompok · data kuota & formasi'));
   details.addEventListener('toggle',()=>{if(details.open&&!details.querySelector('table'))details.append(table('Distribusi '+name,['Kelompok','Formasi','Kuota','Porsi formasi','Porsi kuota'],g.map(x=>[btn(x.key,()=>ctx.apply(filter,x.key),'ai-link'),num(x.rows.length),num(x.known?x.quota:null),pct(ratio(x.rows.length,rowsDen)),pct(ratio(x.known?x.quota:null,quotaDen))])));});
-  cards.push(panel(name,sub+'. '+(overlap?'Satu formasi dapat masuk beberapa kelompok, sehingga porsi tidak boleh dijumlahkan. ':'')+'Klik batang untuk menerapkan filter utama. Tabel berisi kedua metrik.',bar,details));
+  cards.push(panel(name,sub+'. '+(overlap?'Satu formasi dapat masuk beberapa kelompok, sehingga porsi tidak boleh dijumlahkan. ':'')+'Klik batang untuk menerapkan filter utama. Tabel berisi kedua metrik; pencarian dan pengurutan tabel hanya berlaku pada tabel.',bar,details));
  }
  for(let i=0;i<cards.length;i+=2)root.append(grid(...cards.slice(i,i+2)));return root;
 }
