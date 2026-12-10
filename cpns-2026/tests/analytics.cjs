@@ -20,3 +20,15 @@ for(const metric of ['quota','rows']){
  const z=A.salaryStats(rows,metric);assert.equal(z.midQ[2],z.mid);for(let i=0;i<5;i++){if(z.midQ[i]!=null)assert(z.lo[i]<=z.midQ[i]&&z.midQ[i]<=z.hi[i]);if(i&&z.midQ[i]!=null)assert(z.midQ[i-1]<=z.midQ[i]);}
 }
 assert.equal(A.salaryStats([{gaji_min:1,gaji_max:5,kuota:0}],'quota').mid,null);
+
+// Pooled endpoints use the existing weighted nearest-rank convention, with each
+// formation contributing its two announced bounds, not two actual salaries.
+for(const metric of ['quota','rows']){
+ const z=A.salaryStats(midpointFixture,metric);assert.deepEqual(z.combinedQ,[1,2,3,5,100]);assert.notEqual(z.combinedQ[2],z.mid);
+ const weighted=[{gaji_min:3,gaji_max:7,kuota:1},{gaji_min:4,gaji_max:8,kuota:3},{gaji_min:5,gaji_max:9,kuota:1},{gaji_min:0,gaji_max:100,kuota:90},{gaji_min:10,gaji_max:20,kuota:0}];
+ const valid=weighted.filter(A.validSalary),pool=valid.flatMap(r=>[{v:r.gaji_min,kuota:r.kuota},{v:r.gaji_max,kuota:r.kuota}]);
+ const s=A.salaryStats(weighted,metric);assert.deepEqual(s.combinedQ,[.1,.25,.5,.75,.9].map(p=>A.quantile(pool,r=>r.v,p,metric)));
+ assert.equal(s.rows,4);assert.equal(s.quota,5);assert.equal(s.coverage,metric==='quota'?5/95:4/5);
+ const all=A.salaryStats(rows,metric);for(let i=0;i<5;i++){if(all.combinedQ[i]!=null)assert(all.lo[i]<=all.combinedQ[i]&&all.combinedQ[i]<=all.hi[i]);if(i&&all.combinedQ[i]!=null)assert(all.combinedQ[i-1]<=all.combinedQ[i]);}
+}
+assert.deepEqual(A.salaryStats([{gaji_min:2,gaji_max:5,kuota:0}],'quota').combinedQ,[null,null,null,null,null]);
