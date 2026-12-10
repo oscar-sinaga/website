@@ -61,7 +61,7 @@ function skillStats(rows,descriptions,metric){const covered=rows.filter(r=>Strin
 const api={total,measure,rank,concentration,quantile,salaryStats,histogram,compare,qualificationType,readiness,strState,skillTags,skillStats,validSalary,validAge};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof document==='undefined'){root.FormasiIntelligence=api;return;}
-let ctx=null,active=(typeof location!=='undefined'?new URLSearchParams(location.search).get('analysis')||'overview':'overview'),compareMajors=['S-1 FISIKA','S-1 ILMU KESEHATAN MASYARAKAT','S-1 STATISTIKA'],compareAll=false,salaryMetric='quota',targetSalary=8000000,profile={age:null,str:'unknown',salary:null},desc=new Map(),loadedChunks=new Set(),cacheStamp='',loading=false,loadError='',generation=0;
+let ctx=null,active=(typeof location!=='undefined'?new URLSearchParams(location.search).get('analysis')||'overview':'overview'),compareMajors=['S-1 FISIKA','S-1 ILMU KESEHATAN MASYARAKAT','S-1 STATISTIKA'],compareAll=false,distributionMode='both-quota',salaryMetric='quota',targetSalary=8000000,profile={age:null,str:'unknown',salary:null},desc=new Map(),loadedChunks=new Set(),cacheStamp='',loading=false,loadError='',generation=0;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n;};
 const append=(parent,...nodes)=>{parent.append(...nodes.filter(Boolean));return parent;};
@@ -87,17 +87,49 @@ const categories=byCategory.map(x=>x.key),stack=g.map(x=>({key:x.key,values:cate
 }
 
 function multirank(rows,fn,metric){const groups=new Map();for(const r of rows){for(const key of unique(fn(r))){let g=groups.get(key);if(!g){g={key,rows:[],quota:0,known:0};groups.set(key,g);}g.rows.push(r);g.quota+=seats(r);g.known+=known(r)?1:0;}}return [...groups.values()].map(g=>({...g,value:metric==='quota'?(g.known?g.quota:null):g.rows.length})).sort((a,b)=>(b.value??-1)-(a.value??-1)||a.key.localeCompare(b.key,'id'));}
-function distribution(compact=false){const {rows,f,metric}=ctx,unit=metric==='quota'?'kursi':'baris',den=measure(rows,metric);const keys=r=>unique(C.entries(r,f).flatMap(q=>(f.majorMode==='exact'?[q.exact]:q.keys).filter(k=>(!f.major||k===C.norm(f.major)||(f.includeAll&&C.isAll(k)&&C.degree(k)===C.degree(f.major)))&&(!f.level||C.degree(k)===f.level))));const specs=[
+// Paired shares compare two different units on a common percentage scale.
+function distributionChart(groups,{mode='both-quota',quotaDen,rowsDen,limit=12,onClick,scaleMax=null}={}){
+ const showQuota=mode!=='rows',showRows=mode!=='quota',share=(v,den)=>v==null||!(den>0)?null:v/den;
+ const max=scaleMax??groups.reduce((m,x)=>Math.max(m,showQuota?(share(x.known?x.quota:null,quotaDen)??0):0,showRows?(share(x.rows.length,rowsDen)??0):0),0);
+ const box=el('div',null,'ai-bars ux-distribution-bars');
+ box._uxRows={items:groups,limit,label:x=>x.key,render:subset=>distributionChart(subset,{mode,quotaDen,rowsDen,limit:subset.length,onClick,scaleMax:max})};
+ if(!groups.length){box.append(hint('Tidak ada kelompok yang cocok.'));return box;}
+ function bar(label,value,den,kind){const shareValue=share(value,den),line=el('div',null,'ux-dist-series ux-dist-'+kind),lab=el('div',null,'ux-dist-value'),track=el('div',null,'ai-track'),fill=el('div',null,'ai-fill');
+  lab.append(el('span',label),el('strong',value==null?'—':num(value)+(shareValue==null?'':' · '+pct(shareValue))));
+  fill.style.width=(max>0&&shareValue!=null?100*shareValue/max:0)+'%';track.append(fill);if(value==null)track.classList.add('ux-dist-missing');line.append(lab,track);return line;
+ }
+ for(const x of groups.slice(0,limit)){const row=btn('',()=>onClick(x.key),'ai-bar ai-click ux-dist-row'),heading=el('span',x.key,'ux-dist-name');row.append(heading);
+  if(showQuota)row.append(bar('Kuota (kursi)',x.known?x.quota:null,quotaDen,'quota'));
+  if(showRows)row.append(bar('Formasi (baris)',x.rows.length,rowsDen,'rows'));
+  row.setAttribute('aria-label','Filter '+x.key+' · kuota '+num(x.known?x.quota:null)+' · formasi '+num(x.rows.length));box.append(row);
+ }return box;
+}
+function distribution(compact=false){
+ const {rows,f}=ctx,quotaDen=measure(rows,'quota'),rowsDen=rows.length,hasQuota=rows.some(known);
+ const mode=hasQuota?distributionMode:'rows',metric=mode==='rows'||mode==='both-rows'?'rows':'quota';
+ const keys=r=>unique(C.entries(r,f).flatMap(q=>(f.majorMode==='exact'?[q.exact]:q.keys).filter(k=>(!f.major||k===C.norm(f.major)||(f.includeAll&&C.isAll(k)&&C.degree(k)===C.degree(f.major)))&&(!f.level||C.degree(k)===f.level))));
+ const specs=[
  ['cAgencies','Instansi','Kementerian dan lembaga','agency',r=>[r.instansi],false],
  ['cJobs','Jabatan','Nama jabatan pada sumber','job',r=>[r.jabatan],false],
  ['cMajors','Jurusan / kualifikasi','Nama kualifikasi yang cocok dengan filter','major',keys,true],
  ['cLevels','Jenjang pendidikan','Jenjang yang ditemukan pada kualifikasi cocok','level',r=>keys(r).map(C.degree),true],
  ['cCategories','Kategori kebutuhan','Umum dan kelompok kebutuhan khusus','category',r=>[r.kategori],false],
- ['cUnits','Unit organisasi','Unit utama organisasi dari hierarki sumber; bukan provinsi yang dipetakan secara spekulatif','unit',r=>[r.unitMain],false]
- ];let root=el('div',null,'ai-stack');const coverage=stats(stat('Kuota hasil',num(rows.some(known)?total(rows):rows.length?null:0),'Kursi unik dalam hasil filter'),stat('Formasi',num(rows.length),'ID/baris sumber'),stat('Instansi',num(unique(rows.map(r=>r.instansi)).length),'Kementerian dan lembaga'),stat('Jabatan',num(unique(rows.map(r=>r.jabatan)).length),'Nama jabatan unik'));if(!compact)root.append(coverage);
- let cards=[];for(const [id,name,sub,filter,fn,overlap] of specs){if(compact&&['cAgencies','cJobs'].includes(id))continue;const g=multirank(rows,fn,metric);const bar=chart(g,{den,onClick:key=>ctx.apply(filter,key),limit:id==='cLevels'||id==='cCategories'?30:12});bar.id=id;bar.querySelectorAll('button').forEach(b=>b.classList.add('bar'));const details=el('details',null,'ux-data-details');details.append(el('summary','Lihat seluruh '+num(g.length)+' kelompok · sort & filter'));details.addEventListener('toggle',()=>{if(details.open&&!details.querySelector('table'))details.append(table('Distribusi '+name,['Kelompok','Formasi','Kuota','Porsi hasil'],g.map(x=>[btn(x.key,()=>ctx.apply(filter,x.key),'ai-link'),num(x.rows.length),num(x.known?x.quota:null),pct(ratio(x.value,den))])));});
- cards.push(panel(name,sub+'. '+(overlap?'Kelompok tumpang tindih, tidak aditif. ':'')+'Klik batang untuk memfilter; tabel mencakup semua kelompok.',bar,details));
- }for(let i=0;i<cards.length;i+=2)root.append(grid(...cards.slice(i,i+2)));return root;}
+ ['cUnits','Unit organisasi','Unit utama organisasi dari hierarki sumber, bukan provinsi','unit',r=>[r.unitMain],false]
+ ];
+ let root=el('div',null,'ai-stack'),chooser=el('select');chooser.setAttribute('aria-label','Metrik persebaran');for(const [v,t] of (hasQuota?[['both-quota','Kuota & formasi · urut kuota'],['both-rows','Kuota & formasi · urut formasi'],['quota','Kuota saja'],['rows','Formasi saja']]:[['rows','Formasi saja (kuota tidak tersedia)']])){const o=el('option',t);o.value=v;chooser.append(o);}chooser.value=mode;chooser.onchange=()=>{distributionMode=chooser.value;paint();};
+ const field=el('label',null,'ai-field'),controls=el('div',null,'ai-controls ux-distribution-controls');field.append(el('span','Tampilkan & urutkan'),chooser);controls.append(field);
+ const coverage=stats(stat('Kuota hasil',num(quotaDen),'Jumlah kursi dengan kuota tercantum'),stat('Formasi',num(rowsDen),'ID/baris sumber'),stat('Instansi',num(unique(rows.map(r=>r.instansi)).length),'Kementerian dan lembaga'),stat('Jabatan',num(unique(rows.map(r=>r.jabatan)).length),'Nama jabatan unik'));
+ root.append(panel('Metrik persebaran','Kuota = jumlah kursi. Formasi = jumlah ID/baris lowongan. Panjang batang memakai porsi terhadap total masing-masing metrik, dengan skala yang sama dalam satu panel. Warna dan label membedakan satuan.',controls,!compact?coverage:null));
+ let cards=[];for(const [id,name,sub,filter,fn,overlap] of specs){
+  if(compact&&['cAgencies','cJobs'].includes(id))continue;
+  const g=multirank(rows,fn,metric),bar=distributionChart(g,{mode,quotaDen,rowsDen,limit:id==='cLevels'||id==='cCategories'?30:12,onClick:key=>ctx.apply(filter,key)});
+  bar.id=id;bar.querySelectorAll('button').forEach(b=>b.classList.add('bar'));
+  const details=el('details',null,'ux-data-details');details.append(el('summary','Lihat seluruh '+num(g.length)+' kelompok · data kuota & formasi'));
+  details.addEventListener('toggle',()=>{if(details.open&&!details.querySelector('table'))details.append(table('Distribusi '+name,['Kelompok','Formasi','Kuota','Porsi formasi','Porsi kuota'],g.map(x=>[btn(x.key,()=>ctx.apply(filter,x.key),'ai-link'),num(x.rows.length),num(x.known?x.quota:null),pct(ratio(x.rows.length,rowsDen)),pct(ratio(x.known?x.quota:null,quotaDen))])));});
+  cards.push(panel(name,sub+'. '+(overlap?'Satu formasi dapat masuk beberapa kelompok, sehingga porsi tidak boleh dijumlahkan. ':'')+'Klik batang untuk menerapkan filter utama. Tabel berisi kedua metrik.',bar,details));
+ }
+ for(let i=0;i<cards.length;i+=2)root.append(grid(...cards.slice(i,i+2)));return root;
+}
 
 function compareView(){const {all,f,metric}=ctx,options=unique(all.flatMap(r=>r.majorKeys)).sort((a,b)=>a.localeCompare(b,'id'));let optSet=new Set(options);const majors=compareMajors.filter(x=>optSet.has(x)),model=compare(all,f,majors,compareAll);const unit=metric==='quota'?'kursi':'baris';let root=el('div',null,'ai-stack');
 let controls=el('div',null,'ai-controls'),lab=el('label',null,'ai-field'),inp=el('input'),list=el('datalist');list.id='ai-major-options';inp.type='search';inp.setAttribute('list',list.id);inp.placeholder='Cari nama jurusan lengkap';lab.append(el('span','Tambahkan kualifikasi (maks. 4)'),inp);const frag=document.createDocumentFragment();for(const x of options){let o=el('option');o.value=x;frag.append(o);}list.append(frag);let error=el('p','','ai-hint');error.setAttribute('role','status');const add=()=>{const x=C.norm(inp.value);if(!optSet.has(x)){error.textContent='Pilih nama kualifikasi yang tersedia dalam saran.';return;}if(compareMajors.includes(x)){error.textContent='Jurusan ini sudah dipilih.';return;}if(compareMajors.length>=4){error.textContent='Hapus salah satu jurusan sebelum menambah.';return;}compareMajors.push(x);paint();};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};controls.append(lab,list,btn('Tambahkan',add));if(f.major&&optSet.has(C.norm(f.major))&&!compareMajors.includes(C.norm(f.major)))controls.append(btn('Gunakan jurusan aktif',()=>{if(compareMajors.length>=4){error.textContent='Hapus salah satu pembanding terlebih dahulu.';return;}compareMajors.push(C.norm(f.major));paint();}));let check=el('label',null,'ai-check'),cb=el('input');cb.type='checkbox';cb.checked=compareAll;cb.onchange=()=>{compareAll=cb.checked;paint();};check.append(cb,el('span','Sertakan semua jurusan eksplisit dengan jenjang sama'));controls.append(check);let chips=el('div',null,'ai-chips');for(const x of compareMajors){let b=btn(x+' ×',()=>{compareMajors=compareMajors.filter(y=>y!==x);paint();},'filter-chip');b.setAttribute('aria-label','Hapus pembanding '+x);chips.append(b);}root.append(panel('Bandingkan program studi','Pembanding mengganti filter jurusan dan mode pencocokan saja. Jenjang, instansi, kategori, kata kunci, usia, penghasilan, dan kuota minimum di atas tetap berlaku. Perbandingan memakai nama dasar.',controls,chips,error,hint('Basis pembanding: '+num(model.base.length)+' baris • '+num(measure(model.base,'quota'))+' kursi. '+(f.level?'Jenjang aktif: '+f.level+'.':'')),compareMajors.length!==majors.length?note('Sebagian nama pembanding tidak tersedia di sumber aktif.'):null));
@@ -125,7 +157,7 @@ function methodology(){return panel('Metodologi & batas interpretasi','Seluruh p
 
 const tabs=[
  ['overview','Ringkasan','Indikator utama, Pareto dan benchmark instansi'],
- ['distribution','Persebaran formasi','Instansi, jabatan, jurusan, jenjang, kategori, unit'],
+ ['distribution','Persebaran formasi','Bandingkan kuota dan jumlah formasi menurut instansi, jabatan, jurusan, jenjang, kategori, dan unit'],
  ['compare','Bandingkan jurusan','Kuota, irisan, keragaman, dan penghasilan antarjurusan'],
  ['salary','Penghasilan','Histogram, persentil, rentang dan target'],
  ['competition','Persaingan','Pelamar, submit, pertumbuhan dan rasio instansi'],
@@ -144,7 +176,7 @@ function overviewIndex(){let root=el('div',null,'ux-index');for(const [k,t,d] of
 function paint(){if(!ctx||!$('intelligenceArea'))return;const host=$('intelligenceArea'),side=$('analysisSideNav');if(!host.querySelector('#ai-body')){const mobile=el('div',null,'ai-mobile-nav'),label=el('label',null,'ai-field'),select=el('select');select.id='analysisMobileSelect';select.setAttribute('aria-label','Pilih jenis analisis');for(const [k,t] of tabs){let o=el('option',t);o.value=k;select.append(o);}select.onchange=()=>setActive(select.value);label.append(el('span','Pilih analisis'),select);mobile.append(label);host.replaceChildren(mobile,el('div',null,'ux-scope'),el('p',null,'ux-section-desc'),el('div'));host.lastChild.id='ai-body';}if(side&&!side.childElementCount){for(const [k,t] of tabs){let b=btn(t,()=>setActive(k,{scroll:true}),'ai-tab');b.dataset.analysisTab=k;side.append(b);}}
  if(side)side.querySelectorAll('[data-analysis-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.analysisTab===active)));
  $('analysisMobileSelect').value=active;const current=tabs.find(t=>t[0]===active);$('analyticsTitle').textContent=current[1];host.querySelector('.ux-section-desc').textContent=current[2];const f=ctx.f,filter=[f.major,f.level,f.agency,f.job,f.category,f.unit,f.q].filter(Boolean),scope=host.querySelector('.ux-scope');scope.replaceChildren(el('strong',num(ctx.rows.length)+' formasi · '+(ctx.rows.some(known)?num(total(ctx.rows))+' kursi':ctx.rows.length?'kuota tidak tercantum':'0 kursi')+' · '+num(unique(ctx.rows.map(r=>r.instansi)).length)+' instansi'),el('div',(ctx.source==='api'?'Snapshot API BKN':'Arsip PDF')+' • '+(filter.length?filter.join(' · '):'Semua hasil sumber aktif')+' • '+(active==='selection'?'Aturan nasional tetap berlaku; pilihan instansi mengikuti cakupan direktori.':active==='competition'||active==='validation'?'Statistik pelamar/audit memiliki cakupan tersendiri, lihat label pada grafik.':'Grafik mengikuti filter utama; pembanding jurusan mengganti filter jurusan.')));
- const metricBox=$('analyticsMetric');if(metricBox)metricBox.hidden=['competition','validation','salary','selection'].includes(active);
+ const metricBox=$('analyticsMetric');if(metricBox)metricBox.hidden=['competition','validation','salary','selection','distribution'].includes(active);const metricLabel=$('metricLabel');if(metricLabel)metricLabel.hidden=active==='distribution'||active==='selection'||active==='salary'||active==='competition'||active==='validation';
  const body=$('ai-body'),focused=document.activeElement,focus=body.contains(focused)?(focused.dataset.aiFocus||focused.getAttribute('aria-label')):null;
  if(ctx.invalid&&active!=='selection'){body.replaceChildren(note('Perbaiki angka pada filter utama sebelum menjalankan analisis.'));return;}
  const content=active==='all'?allView():sectionView(active);
