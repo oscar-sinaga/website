@@ -12,3 +12,11 @@ assert.equal(A.strState({str:null}),'STR belum diketahui');assert.equal(A.strSta
 for(const profile of [[null,'unknown',null],[30,'no',8000000],[40,'yes',10000000]]){const r=A.readiness(rows,...profile);assert.equal(r.pass.length+r.review.length+r.exclude.length,rows.length);assert.equal(A.total(r.pass)+A.total(r.review)+A.total(r.exclude),m.quota);}
 assert(A.skillTags('Melakukan analisis data, audit keuangan, dan pengelolaan sistem informasi').includes('Data & statistika'));assert.deepEqual(A.skillTags(''),[]);
 const salary=A.salaryStats(rows,'quota');console.log(JSON.stringify({passed:true,rows:rows.length,quota:m.quota,concentration:con,comparison:comp.cohorts.map(x=>({major:x.major,rows:x.rows.length,quota:A.total(x.rows)})),union:{rows:comp.union.length,quota:A.total(comp.union)},salary:{valid:salary.rows,quota:salary.quota,lo:salary.lo,hi:salary.hi,coverage:salary.coverage}},null,2));
+
+// Midpoint percentiles use each row's midpoint, never the average of two separate percentiles.
+const midpointFixture=[{gaji_min:1,gaji_max:100,kuota:1},{gaji_min:2,gaji_max:3,kuota:1},{gaji_min:4,gaji_max:5,kuota:1}];
+for(const metric of ['quota','rows']){
+ const sample=A.salaryStats(midpointFixture,metric);assert.equal(sample.lo[2],2);assert.equal(sample.hi[2],5);assert.equal(sample.mid,4.5);assert.deepEqual(sample.midQ,[2.5,2.5,4.5,50.5,50.5]);assert.notEqual(sample.mid,(sample.lo[2]+sample.hi[2])/2);
+ const z=A.salaryStats(rows,metric);assert.equal(z.midQ[2],z.mid);for(let i=0;i<5;i++){if(z.midQ[i]!=null)assert(z.lo[i]<=z.midQ[i]&&z.midQ[i]<=z.hi[i]);if(i&&z.midQ[i]!=null)assert(z.midQ[i-1]<=z.midQ[i]);}
+}
+assert.equal(A.salaryStats([{gaji_min:1,gaji_max:5,kuota:0}],'quota').mid,null);
