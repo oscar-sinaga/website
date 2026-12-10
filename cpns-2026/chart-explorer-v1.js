@@ -94,12 +94,12 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
  const seriesDefs=[{key:'lo',label:'Batas bawah',color:lower},{key:'mid',label:'Titik tengah',color:middle},{key:'hi',label:'Batas atas',color:upper},...(includeCombined?[{key:'combined',label:'Range gabungan',color:combinedColor}]:[])];
  const selectedSeries=mode=>seriesDefs.filter(d=>mode==='all4'||mode==='medians'||(mode==='all'&&d.key!=='combined')||(mode==='both'&&(d.key==='lo'||d.key==='hi'))||mode===d.key);
  const legendBox=el('div',null,'ux-range-legend');
- let zoom=1,center=baseMax/2,tableView=null;
- const zoomOut=button('Sumbu −',()=>changeZoom(1/1.6),'Perkecil sumbu penghasilan'),zoomIn=button('Sumbu +',()=>changeZoom(1.6),'Perbesar sumbu penghasilan'),left=button('←',()=>pan(-1),'Geser sumbu ke kiri'),right=button('→',()=>pan(1),'Geser sumbu ke kanan'),resetZoom=button('Reset sumbu',()=>{zoom=1;center=baseMax/2;draw();}),reset=button('Reset grafik',()=>{q.value='';count.value=String(initial);sort.value=tableView?.sort>=0?'table':'weight';series.value=initialSeries;zoom=1;center=baseMax/2;visual.set(1);viewport.scrollTop=viewport.scrollLeft=0;draw();});
+ let zoom=1,center=baseMax/2,tableView=null,sharedTable=null;
+ const zoomOut=button('Sumbu −',()=>changeZoom(1/1.6),'Perkecil sumbu penghasilan'),zoomIn=button('Sumbu +',()=>changeZoom(1.6),'Perbesar sumbu penghasilan'),left=button('←',()=>pan(-1),'Geser sumbu ke kiri'),right=button('→',()=>pan(1),'Geser sumbu ke kanan'),resetZoom=button('Reset sumbu',()=>{zoom=1;center=baseMax/2;draw();}),reset=button('Reset grafik',()=>{q.value='';count.value=String(initial);sort.value='weight';series.value=initialSeries;zoom=1;center=baseMax/2;visual.set(1);viewport.scrollTop=viewport.scrollLeft=0;if(sharedTable)sharedTable._uxApplyTableView({query:'',column:'',sort:-1,dir:1});else draw();});
  const visual=visualZoom(shell,viewport,stage,nav,{onFit:()=>{zoom=1;center=baseMax/2;draw();}});
  nav.append(reset);fullscreenControl(shell,name,nav);
  axisNav.append(el('span','Skala sumbu X','ux-axis-label'),zoomOut,zoomIn,left,right,resetZoom);
- toolbar.append(field(paired?'Cari '+groupLabel:'Filter kategori',q));
+ const searchField=field(paired?'Cari '+groupLabel:'Filter kategori',q),scope=select([['','Semua kolom']],'');toolbar.append(searchField);if(includeCombined)toolbar.append(field('Kolom filter bersama',scope));
  if(paired){toolbar.append(field('Tampilkan',count),field('Urutkan',sort),field('Distribusi',series));}
  toolbar.append(nav,axisNav);
  shell.append(toolbar);
@@ -118,12 +118,12 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
   const mode=series.value,active=paired?selectedSeries(mode):[];
   if(paired)legendBox.replaceChildren(legend(active.map(d=>[d.label,d.color])));
   const order=tableView?new Map(tableView.keys.map((key,i)=>[key,i])):null;
-  let shown=valid.filter(x=>matches(x.key,q.value)&&(!order||order.has(x.key)));
-  if(paired){const mode=sort.value;if(mode==='table'&&order)shown.sort((a,b)=>order.get(a.key)-order.get(b.key));else if(mode==='name')shown.sort((a,b)=>coll.compare(a.key,b.key));else if(mode!=='weight'&&mode!=='table'){const [key,dir]=mode.split('-');shown.sort((a,b)=>(dir==='desc'?b[key][2]-a[key][2]:a[key][2]-b[key][2])||coll.compare(a.key,b.key));}}
+  let shown=valid.filter(x=>order?order.has(x.key):matches(x.key,q.value));
+  if(paired){const mode=sort.value;if(order)shown.sort((a,b)=>order.get(a.key)-order.get(b.key));else if(mode==='name')shown.sort((a,b)=>coll.compare(a.key,b.key));else if(mode!=='weight'&&!mode.startsWith('col:')){const [key,dir]=mode.split('-');shown.sort((a,b)=>(dir==='desc'?b[key][2]-a[key][2]:a[key][2]-b[key][2])||coll.compare(a.key,b.key));}}
   const total=shown.length;if(paired)shown=shown.slice(0,Number(count.value)||initial);
   const [min,max]=domain(baseMax,zoom,center);center=(min+max)/2;
   zoomOut.disabled=safeZoom(zoom,1/1.6,baseMax)===zoom;zoomIn.disabled=zoom>=15.999;left.disabled=min<=baseMax*1e-8;right.disabled=max>=baseMax*(1-1e-8);resetZoom.textContent='Reset sumbu ('+df.format(zoom*100)+'%)';
-  status.textContent=nf.format(shown.length)+' dari '+nf.format(total)+' '+(paired?groupLabel:'kategori')+' cocok · '+nf.format(valid.length)+' memiliki data terukur'+(valid.length<items.length?' · '+nf.format(items.length-valid.length)+' tanpa distribusi terukur':'')+' · Sumbu '+unit(min)+' – '+unit(max)+(tableView&&(tableView.sort>=0||tableView.query)?' · Tabel tersinkron'+(tableView.sort>=0&&sort.value==='table'?' · Urutan '+tableView.sortLabel+' '+(tableView.dir===1?'↑':'↓'):''):'');
+  status.textContent=nf.format(shown.length)+' dari '+nf.format(total)+' '+(paired?groupLabel:'kategori')+' cocok · '+nf.format(valid.length)+' memiliki data terukur'+(valid.length<items.length?' · '+nf.format(items.length-valid.length)+' tanpa distribusi terukur':'')+' · Sumbu '+unit(min)+' – '+unit(max)+(tableView?' · Filter & urutan sama dengan tabel'+(tableView.sort>=0?' · '+tableView.sortLabel+' '+(tableView.dir===1?'↑':'↓'):''):'');
   detail.textContent=(mode==='combined'||mode==='all4'||(includeCombined&&mode==='medians')?'Range gabungan: distribusi kedua ujung rentang yang tercantum; bukan distribusi gaji aktual. ':'')+'Arahkan kursor, klik, atau fokus pada penanda untuk melihat P10, P25, P50, P75, dan P90. Penanda dapat terpotong saat sumbu diperbesar.';
   if(!shown.length){stage.replaceChildren(el('p','Tidak ada hasil yang cocok dengan filter grafik.','ai-hint'));visual.refresh();return;}
   const n=paired?Math.max(1,active.length):1,step=25,labelH=compact?36:0,w=compact?Math.max(280,actualWidth):900,L=compact?18:280,R=w-(compact?18:30),T=43,rowH=Math.max(46,n*step+14)+labelH,B=T+rowH*shown.length,h=B+35;
@@ -148,10 +148,21 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
   s.append(plot);stage.replaceChildren(s);visual.refresh();
  }
  if(paired&&includeCombined){
-  const option=el('option','Ikuti urutan tabel');option.value='table';sort.append(option);
-  shell._uxSyncTable=state=>{tableView=state;option.textContent=state.sort>=0?'Tabel: '+state.sortLabel+' '+(state.dir===1?'↑':'↓'):'Ikuti urutan tabel';sort.value=state.sort>=0?'table':'weight';viewport.scrollTop=0;draw();};
+  shell._uxLinkTable=table=>{
+   sharedTable=table;
+   searchField.querySelector('span').textContent='Pencarian grafik & tabel';
+   q.setAttribute('aria-label','Pencarian grafik & tabel');q.placeholder='Cari dalam grafik & tabel…';
+   const options=[['weight','Urutan bobot (awal)'],...table._uxTableView.labels.flatMap((label,i)=>[['col:'+i+':-1',label+' ↓'],['col:'+i+':1',label+' ↑']])];
+   sort.replaceChildren(...options.map(([value,label])=>{const o=el('option',label);o.value=value;return o;}));
+   scope.replaceChildren(...[['','Semua kolom'],...table._uxTableView.labels.map((label,i)=>[String(i),label])].map(([value,label])=>{const o=el('option',label);o.value=value;return o;}));
+   const sync=state=>{tableView=state;q.value=state.query;scope.value=state.column;sort.value=state.sort>=0?'col:'+state.sort+':'+state.dir:'weight';viewport.scrollTop=0;draw();};
+   table.addEventListener('ux-table-view',e=>sync(e.detail));sync(table._uxTableView);
+  };
  }
- q.oninput=()=>{viewport.scrollTop=0;draw();};count.onchange=sort.onchange=series.onchange=()=>{viewport.scrollTop=0;draw();};shell.addEventListener('ux-chart-resize',draw);draw();
+ q.oninput=()=>{viewport.scrollTop=0;if(sharedTable)sharedTable._uxApplyTableView({query:q.value});else draw();};
+ scope.onchange=()=>{if(sharedTable)sharedTable._uxApplyTableView({column:scope.value});};
+ sort.onchange=()=>{viewport.scrollTop=0;if(sharedTable){const [,i,dir]=sort.value.split(':');sharedTable._uxApplyTableView({sort:sort.value==='weight'?-1:Number(i),dir:Number(dir)});}else draw();};
+ count.onchange=series.onchange=()=>{viewport.scrollTop=0;draw();};shell.addEventListener('ux-chart-resize',draw);draw();
  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(()=>{if(!shell.isConnected){observer.disconnect();return;}if(Math.abs((viewport.clientWidth||0)-lastWidth)>2){viewport.scrollLeft=0;draw();}});observer.observe(viewport);}
  return shell;
 }
@@ -185,7 +196,7 @@ function exploreHeatmap(block){
  const visual=visualZoom(shell,viewport,stage,nav,{minWidth:550});fullscreenControl(shell,name,nav);shell.append(nav,status,viewport);
  status.textContent='Gunakan filter dan urutan pada tabel. Fit to screen memuat seluruh halaman heatmap yang sedang ditampilkan.';
  visual.refresh();
- if(typeof ResizeObserver!=='undefined'){let seen=false;const observer=new ResizeObserver(()=>{if(!shell.isConnected){if(seen)observer.disconnect();return;}seen=true;if(viewport.classList.contains('ux-chart-fit'))visual.refresh();});observer.observe(block);}
+ block.addEventListener('ux-table-view',()=>visual.refresh());
 }
 const originalEnhance=UX.enhanceView;
 UX.enhanceView=function(view){
@@ -194,7 +205,7 @@ UX.enhanceView=function(view){
   const range=p.querySelector(':scope > .ux-range-explorer');
   if(range){
    const table=[...p.querySelectorAll('.ux-table-block')].find(b=>b.querySelector('.ux-table-tools')?.dataset.table==='Penghasilan instansi');
-   if(range._uxSyncTable&&table?._uxTableView&&!table._uxRangeLinked){table._uxRangeLinked=true;table.addEventListener('ux-table-view',e=>range._uxSyncTable(e.detail));range._uxSyncTable(table._uxTableView);}
+   if(range._uxLinkTable&&table?._uxTableView&&table._uxApplyTableView&&!table._uxRangeLinked){table._uxRangeLinked=true;range._uxLinkTable(table);}
    for(const block of [...p.children].filter(n=>n.classList.contains('ux-table-block'))){const d=el('details',null,'ux-data-details');d.append(el('summary','Lihat tabel data · urutkan / filter'));p.insertBefore(d,block);d.append(block);}
   }
  }
