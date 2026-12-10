@@ -32,3 +32,15 @@ for(const metric of ['quota','rows']){
  const all=A.salaryStats(rows,metric);for(let i=0;i<5;i++){if(all.combinedQ[i]!=null)assert(all.lo[i]<=all.combinedQ[i]&&all.combinedQ[i]<=all.hi[i]);if(i&&all.combinedQ[i]!=null)assert(all.combinedQ[i-1]<=all.combinedQ[i]);}
 }
 assert.deepEqual(A.salaryStats([{gaji_min:2,gaji_max:5,kuota:0}],'quota').combinedQ,[null,null,null,null,null]);
+
+// Both percentile tails are shown; only points beyond Tukey fences are outliers.
+const tailsFixture=[...Array.from({length:16},()=>({gaji_min:5,gaji_max:6,kuota:1})),{gaji_min:1,gaji_max:6,kuota:1},{gaji_min:4,gaji_max:6,kuota:1},{gaji_min:5,gaji_max:7,kuota:1},{gaji_min:5,gaji_max:20,kuota:1}];
+for(const metric of ['quota','rows']){
+ const z=A.salaryStats(tailsFixture,metric),d=z.distributions.combined;
+ assert.deepEqual(d.q,[5,5,5,6,6]);assert.equal(d.min,1);assert.equal(d.max,20);assert.equal(z.span,19);assert.equal(d.iqr,1);assert.equal(d.lowerFence,3.5);assert.equal(d.upperFence,7.5);
+ assert.deepEqual([d.tailLow,d.tailHigh,d.outLow,d.outHigh],[2,2,1,1]);
+ assert.deepEqual(d.marks.map(m=>[m.v,m.tail,m.out]),[[1,'low','low'],[4,'low',''],[7,'high',''],[20,'high','high']]);
+ assert.deepEqual(z.envelope,[z.lo[0],z.lo[1],z.mid,z.hi[3],z.hi[4]]);
+ const actual=A.salaryStats(rows,metric);for(const d of Object.values(actual.distributions)){if(d.weight){assert(d.min<=d.q[0]&&d.max>=d.q[4]);assert(d.outLow+d.outHigh<=d.weight);assert(d.tailLow+d.tailHigh<=d.weight);}}
+}
+const zero=A.salaryStats([{gaji_min:1,gaji_max:20,kuota:0}],'quota').distributions.combined;assert.equal(zero.min,null);assert.equal(zero.max,null);assert.deepEqual(zero.marks,[]);
