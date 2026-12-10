@@ -37,3 +37,24 @@
 .sel-table .ai-table th:first-child,.sel-table .ai-table td:first-child{min-width:130px}
 .sel-table .ai-table thead th{position:sticky;top:0;z-index:1;background:#eff5f3}
 @media(max-width:600px){.sel-skd-grid{grid-template-columns:1fr;gap:8px}.sel-skd-card{padding:13px}.sel-agency-summary .ai-controls{grid-template-columns:minmax(0,1fr)}.sel-sources{gap:2px 12px}.sel-source-link{min-height:44px}.sel-timeline>li{grid-template-columns:32px minmax(0,1fr);gap:10px}.sel-step{width:32px;height:32px}.sel-timeline>li:not(:last-child):before{left:15px}.sel-panel .ai-title{font-size:16px}}
+
+/* Prioritize the selected agency's real selection path, not the national schedule. */
+.sel-picker.ai-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.sel-picker>.ai-field[hidden]{display:none!important}
+.sel-agency-head{display:flex;align-items:flex-start;gap:6px 12px;flex-wrap:wrap}
+.sel-agency-head .sel-agency-name{flex:1 1 240px;font-size:17px}
+.sel-agency-head .sel-state{flex-basis:100%;margin:2px 0}
+.sel-type-label{display:inline-block;border:1px solid #cfddd9;border-radius:6px;background:#f2f7f5;color:#086354;font-weight:650;font-size:12px;line-height:1.4;padding:5px 8px;overflow-wrap:anywhere}
+.sel-path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 18px;padding:0}
+.sel-path>li{display:flex;align-items:flex-start;gap:9px;border:1px solid #dce8e4;border-radius:9px;padding:12px;min-width:0;background:#fff}
+.sel-path>li>.sel-step{width:27px;height:27px;flex-shrink:0;font-size:12px}
+.sel-path>li>div{min-width:0}
+.sel-path>li strong{display:block;color:#17383d;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.sel-path .sel-text{margin:5px 0 0;font-size:12px;line-height:1.55}
+.sel-path>li.sel-path-focus{border-color:#a6c7bd;background:#f3f9f7}
+.sel-section-heading{font-size:15px;line-height:1.5;margin:20px 0 4px;color:#17383d}
+.sel-test-group>.sel-type-label{margin:0 0 4px}
+.sel-compare-body .ai-link{font-size:12px;white-space:normal;line-height:1.45;text-align:left}
+.sel-compare-body .sel-table{max-height:420px}
+@media(max-width:1100px){.sel-path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sel-picker.ai-controls{grid-template-columns:minmax(0,1fr);gap:8px}.sel-path{grid-template-columns:minmax(0,1fr);gap:7px}.sel-path>li{padding:11px}.sel-path .sel-text{font-size:13px}.sel-agency-head .sel-agency-name{font-size:16px}.sel-agency-head{gap:4px}.sel-test-group .ai-table-wrap{margin-top:6px}}
