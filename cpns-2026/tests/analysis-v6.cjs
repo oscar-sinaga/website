@@ -9,3 +9,9 @@ console.log(JSON.stringify({passed:true,rows:m.rows,quota:m.quota,requirements:r
 require('../chart-explorer-v1.js');
 const math=globalThis.FormasiUX.chartMath;
 assert.deepEqual(math.domain(100,1,50),[0,100]);assert.deepEqual(math.domain(100,.5,50),[0,200]);assert.deepEqual(math.domain(100,2,75),[50,100]);let zoom=1;for(let i=0;i<100;i++){const prev=zoom;zoom=math.safeZoom(zoom,1/1.6,100);assert(zoom<prev);assert(Number.isFinite(math.domain(100,zoom,50)[1]));}
+
+// Fit is uniform, bounded by both available dimensions.
+assert.equal(math.fitScale(1000,2000,800,500),.25);
+assert.equal(math.fitScale(2000,100,500,1000),.25);
+assert.equal(math.fitScale(200,100,500,500),1);
+assert.equal(math.fitScale(0,100,500,500),1);
