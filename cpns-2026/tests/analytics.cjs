@@ -52,3 +52,15 @@ assert.equal(new Set(Sel.agencies.map(a=>a.code)).size,23);
 assert.equal(Sel.skd.reduce((n,r)=>n+r[2],0),110);
 assert.equal(Sel.skd.reduce((n,r)=>n+r[3],0),550);
 for(const a of Sel.agencies){if(!a.detail)continue;assert(a.detail.source.startsWith('https://'));for(const g of a.detail.groups){const ws=g.tests.map(t=>t[1]);assert(ws.every(w=>w==null||(Number.isFinite(w)&&w>=0&&w<=100)));const sum=ws.reduce((n,w)=>n+(w??0),0);assert(sum<=100);if(!a.detail.partial&&ws.every(w=>w!=null))assert.equal(sum,100);}}
+
+// The national schedule does not determine individual agency SKB methods.
+const byCode=code=>Sel.agencies.find(a=>a.code===code);
+assert.equal(Sel.agencyType(byCode('BIN')),'noncat');
+assert.equal(Sel.agencyType(byCode('BPS')),'cat');
+assert.equal(Sel.agencyType(byCode('BSSN')),'mixed');
+assert.equal(Sel.agencyType(byCode('KEMENKES')),'varies');
+assert.equal(Sel.groupType(byCode('KEMENKES').detail.groups[1]),'cat');
+assert.equal(Sel.agencyType(byCode('KEMENTAN')),'unknown');
+assert.equal(Sel.agencies.filter(a=>a.detail).length,22);
+assert.equal(Sel.eligibleAgencies([{instansi:byCode('BIN').name}]).map(a=>a.code).join(','),'BIN');
+assert.equal(Sel.eligibleAgencies([],'all','cat').length,5);
