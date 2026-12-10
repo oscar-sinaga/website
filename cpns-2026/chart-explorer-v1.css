@@ -69,3 +69,26 @@
 .ux-chart-tail-key .ux-iqr-key{color:#9c251c}
 .ux-iqr-outlier,.ux-tail-point{cursor:pointer}
 .ux-chart-full>.ux-chart-advanced,.ux-chart-full>.ux-chart-tail-key{flex:0 0 auto}
+
+/* UX refinements — controls remain readable and separate from scaled marks. */
+.ux-chart-toolbar{gap:10px 12px;margin:10px 0}
+.ux-chart-field{font-size:12px;line-height:1.4;flex-basis:155px;max-width:300px}
+.ux-chart-field input,.ux-chart-field select{min-height:44px;font-size:13px;padding:9px 10px}
+.ux-chart-buttons{flex:1 1 100%;gap:6px;align-items:center}
+.ux-chart-button{min-height:44px;min-width:44px;padding:9px 11px;font-size:12px}
+.ux-zoom-step{font-size:17px;font-weight:650}
+.ux-fit-button{font-weight:700;background:#f1f7f5;border-color:#adcdc2}
+.ux-pan-details,.ux-axis-details{min-width:0;color:#355159;font-size:12px}
+.ux-pan-details>summary,.ux-axis-details>summary{cursor:pointer;min-height:44px;line-height:1.4;padding:12px 10px;color:#086354;font-weight:650;border:1px solid #c8d9d6;border-radius:7px;background:#fff}
+.ux-pan-details[open]{flex-basis:100%;display:flex}
+.ux-pan-controls{display:flex;gap:6px;flex-wrap:wrap;padding:7px 0 0}
+.ux-axis-details{margin:8px 0}
+.ux-axis-details>.ux-axis-controls{margin-top:8px}
+.ux-chart-advanced>summary{min-height:36px;padding:8px 0}
+.ux-chart-status,.ux-chart-detail,.ux-chart-tail-key,.ux-legend{font-size:12px;line-height:1.55}
+.ux-chart-detail{min-height:0;padding:10px 12px}
+.ux-chart-full>.ux-axis-details{flex:0 0 auto}
+.ux-chart-full .ux-chart-button{flex-shrink:0}
+.ux-chart-viewport{border:1px solid #e2ebe7;border-radius:8px}
+.ux-chart-viewport:focus-visible,.ux-chart-button:focus-visible,.ux-chart-field :focus-visible,.ux-chart-explorer summary:focus-visible,.ux-range-explorer summary:focus-visible{outline:2px solid #168572;outline-offset:2px}
+@media(max-width:600px){.ux-chart-toolbar{gap:8px}.ux-chart-field{flex:1 1 130px;max-width:none}.ux-chart-field input,.ux-chart-field select{font-size:16px}.ux-chart-buttons{gap:6px}.ux-chart-button{min-height:44px}.ux-chart-status,.ux-chart-detail,.ux-chart-tail-key,.ux-legend{font-size:12px}.ux-chart-full .ux-chart-buttons{flex-basis:100%}.ux-axis-controls .ux-chart-button{min-height:44px}.ux-chart-full{padding:12px}.ux-chart-full .ux-chart-viewport{min-height:180px}}
