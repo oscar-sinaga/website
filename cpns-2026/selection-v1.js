@@ -14,25 +14,26 @@ const agencies=[
           "tests": [
             [
               "CAT BKN",
-              null,
+              50,
               ""
             ],
             [
-              "Praktik dan sikap kerja berwawasan moderasi beragama",
-              null,
+              "Praktik dan sikap kerja moderasi beragama",
+              40,
               ""
             ],
             [
               "Wawancara moderasi beragama",
-              null,
+              10,
               ""
             ]
           ]
         }
       ],
-      "source": "https://lampung.kemenag.go.id/berita/kemenag-buka-seleksi-5840-formasi-cpns-dosen-ptkn-pendaftaran-sampai-21-desember-2026",
-      "ref": "Kemenag, informasi resmi seleksi 2026",
-      "note": "Bobot per subtes dan kriteria gugur belum dirangkum; lihat pengumuman lengkap."
+      "source": "https://www.uinsalatiga.ac.id/pengadaan-calon-pegawai-negeri-sipil-cpns-kementerian-agama-ri-tahun-anggaran-2026/",
+      "ref": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026, bagian VI",
+      "note": "",
+      "evidence": "Kanal resmi UIN Salatiga"
     }
   },
   {
@@ -67,15 +68,19 @@ const agencies=[
           "name": "Selain guru",
           "tests": [
             [
-              "SKB sesuai ketentuan Panselnas",
-              null,
-              ""
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
             ]
           ]
         }
       ],
       "source": "https://pusatinformasi.ult.kemendikdasmen.go.id/hc/id/articles/65201669652249-Proses-Seleksi-CPNS-Kemendikdasmen-2026",
-      "ref": "ULT Kemendikdasmen, 9 Desember 2026"
+      "ref": "ULT Kemendikdasmen, 9 Desember 2026",
+      "extraSource": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "extraLabel": "Ringkasan ketentuan selain guru",
+      "note": "Pengumuman menyebut SKB tambahan untuk guru. Untuk jabatan lainnya CAT saja merupakan kesimpulan dari cakupan pengumuman.",
+      "evidence": "Kanal/pengumuman instansi"
     }
   },
   {
@@ -117,7 +122,8 @@ const agencies=[
         }
       ],
       "source": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf#page=8",
-      "ref": "Pengumuman pengadaan CPNS 2026, halaman 8"
+      "ref": "Pengumuman pengadaan CPNS 2026, halaman 8",
+      "evidence": "Kanal/pengumuman instansi"
     }
   },
   {
@@ -125,35 +131,199 @@ const agencies=[
     "name": "Badan Intelijen Negara",
     "reference": "https://drive.google.com/file/d/1cLXQ5BXKmkObcw6d9I29ibv4wknbG_hw/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Seluruh jabatan dalam pengumuman",
+          "tests": [
+            [
+              "Psikologi",
+              70,
+              "Gugur jika nilai ≤ 54"
+            ],
+            [
+              "Kesehatan fisik dan jiwa",
+              25,
+              "Gugur jika Status Kesehatan 4"
+            ],
+            [
+              "Kesegaran jasmani (kesamaptaan)",
+              5,
+              "Gugur jika nilai ≤ 40; lari 12 menit, pull up, sit up, push up, shuttle run"
+            ],
+            [
+              "Pendalaman mental ideologi",
+              null,
+              "Penilaian MS/TMS"
+            ],
+            [
+              "Pemeriksaan bakat dan minat",
+              null,
+              "Tidak menggugurkan; bahan pertimbangan"
+            ],
+            [
+              "Sidang Pantukhir",
+              null,
+              "Penentuan hasil seleksi berdasarkan SKD dan SKB"
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/27-bin.pdf#page=5",
+      "ref": "Salinan PENG-01/PANSEL CPNS/XI/2026, hlm. 5–6",
+      "note": "SKD CAT BKN. SKB tanpa CAT dan terpusat di Jakarta; waktu dan urutan pelaksanaan rinci menunggu pengumuman instansi.",
+      "evidence": "Salinan pengumuman",
+      "extraSource": "https://www.bin.go.id/BeritaInformasi/Publikasi_Siaran",
+      "extraLabel": "Kanal resmi BIN",
+      "nonCat": true,
+      "location": "Jakarta (terpusat)"
+    }
   },
   {
     "code": "KEMENIMIPAS",
     "name": "Kementerian Imigrasi dan Pemasyarakatan",
     "reference": "https://drive.google.com/file/d/12t35YOoG6XH3XYQEzCcwk2mQF8cfMFUH/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Pemeriksa Keimigrasian Pemula dan Pengaman Pemasyarakatan Pemula",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Kesamaptaan",
+              30,
+              "Menggugurkan"
+            ],
+            [
+              "Kesehatan",
+              10,
+              "Menggugurkan"
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Pranata Komputer dan Widyaiswara",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Praktik kerja",
+              30,
+              ""
+            ],
+            [
+              "Kesehatan",
+              15,
+              "Menggugurkan"
+            ],
+            [
+              "Wawancara",
+              5,
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Jabatan lainnya",
+          "tests": [
+            [
+              "CAT BKN",
+              70,
+              ""
+            ],
+            [
+              "Kesehatan",
+              20,
+              "Menggugurkan"
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "ref": "Ringkasan SDM/SA.02.01/19/2026",
+      "note": "Pilih kelompok sesuai jabatan. Bobot bersumber dari ringkasan pengumuman, cek dokumen asli.",
+      "evidence": "Ringkasan sekunder",
+      "partial": true
+    }
   },
   {
     "code": "BPS",
     "name": "Badan Pusat Statistik",
     "reference": "https://drive.google.com/file/d/14regAIh_JtJoMI6lbYF9x1peIDBR2Xjj/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Semua jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/12-bps.pdf#page=8",
+      "ref": "Salinan B-2/02000/KP.100/2026, hlm. 8",
+      "note": "SKB menggunakan CAT BKN; bobot 60% nilai akhir. Tidak ada SKB tambahan yang tercantum.",
+      "evidence": "Salinan pengumuman",
+      "extraSource": "https://casn.bps.go.id/",
+      "extraLabel": "Portal resmi BPS"
+    }
   },
   {
     "code": "KEMENTAN",
     "name": "Kementerian Pertanian",
-    "reference": "https://casn.pertanian.go.id/2026/formasi?jalur=CPNS",
+    "reference": "https://casn.pertanian.go.id/2026/pengumuman",
     "referenceKind": "Kanal resmi instansi",
-    "detail": null
+    "detail": null,
+    "pendingNote": "Pengumuman B-3728/KP.110/A2/11/2026 menyebut SKB 60% nilai akhir tetapi rincian metode/subtes belum ditemukan. Jadwal umum memuat CAT dan non-CAT; bukan bukti keduanya wajib untuk semua pelamar."
   },
   {
     "code": "BKKBN",
     "name": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
     "reference": "https://drive.google.com/file/d/1hm67q6gnnbyCvqh9aRfCsbkR6Mlaa5IH/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Semua jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://docshare.wps.com/id/document/announcement-2026-cpns-recruitment-selection-for-kemendukbanggabkkbn/812036/",
+      "ref": "Salinan/ringkasan 7608/KP.02.02/B4/2026",
+      "note": "SKB berbasis CAT; tidak ada tambahan dalam ringkasan yang ditemukan.",
+      "evidence": "Ringkasan sekunder",
+      "extraSource": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "extraLabel": "Indeks pembanding",
+      "partial": true
+    }
   },
   {
     "code": "KEMENLU",
@@ -161,28 +331,64 @@ const agencies=[
     "reference": "https://e-casn.kemlu.go.id/welcome/beranda",
     "referenceKind": "Kanal resmi instansi",
     "detail": {
-      "partial": true,
       "groups": [
         {
-          "name": "Komponen yang terkonfirmasi dalam salinan pengumuman",
+          "name": "Diplomat, Penata Kanselerai, Pranata Informasi Diplomatik",
           "tests": [
             [
-              "Tes substansi jabatan (CAT BKN)",
+              "CAT BKN",
               50,
               ""
             ],
             [
-              "Pemeriksaan kesehatan fisik dan psikis",
+              "Kesehatan fisik dan psikis",
               null,
-              "Menggugurkan jika tidak memenuhi standar"
+              "Menggugurkan"
+            ],
+            [
+              "Bahasa asing",
+              40,
+              ""
+            ],
+            [
+              "Esai dan wawancara substansi",
+              10,
+              ""
             ]
-          ],
-          "note": "Komponen lain dan bobotnya belum dirangkum."
+          ]
+        },
+        {
+          "name": "Jabatan fungsional lain dan pelaksana",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Kesehatan fisik dan psikis",
+              null,
+              "Menggugurkan"
+            ],
+            [
+              "Tes esai",
+              40,
+              ""
+            ],
+            [
+              "Wawancara substansi",
+              10,
+              ""
+            ]
+          ]
         }
       ],
-      "source": "https://rekrutmencpns.id/dokumen/2026/kemlu-pengumuman-cpns-2026.pdf#page=15",
-      "ref": "Salinan pengumuman Kemenlu, halaman 15",
-      "note": "Rangkuman sebagian; cek pengumuman resmi Kemenlu."
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/20-kemlu.pdf#page=14",
+      "ref": "Salinan PENGUMUMAN/00006/KP/11/2026/03, hlm. 14–15",
+      "note": "",
+      "evidence": "Salinan + ringkasan",
+      "extraSource": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "extraLabel": "Ringkasan pembanding"
     }
   },
   {
@@ -190,21 +396,222 @@ const agencies=[
     "name": "Badan Gizi Nasional",
     "reference": "https://drive.google.com/file/d/11q2D4oxk7PRBmkZ_2sVYPCwnVFqOBdoZ/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Semua jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/15-bgn.pdf#page=17",
+      "ref": "Salinan 001/PANSELNAS.BGN/XI/2026, hlm. 17",
+      "note": "SKB CAT; jumlah soal sesuai materi jabatan.",
+      "evidence": "Salinan pengumuman"
+    }
   },
   {
     "code": "KKP",
     "name": "Kementerian Kelautan dan Perikanan",
     "reference": "https://drive.google.com/file/d/1IkgH9eo6xpeKUQV4qL6zRn-VqRF61era/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Awak kapal negara (kepelautan)",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Potensi dan kepribadian",
+              20,
+              ""
+            ],
+            [
+              "Pengamatan fisik dan kesamaptaan",
+              30,
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Selain awak kapal — S-2, S-1, D-IV, profesi",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Potensi dan kepribadian",
+              10,
+              ""
+            ],
+            [
+              "Situational Judgement Test (SJT)",
+              20,
+              ""
+            ],
+            [
+              "Tes IQ",
+              20,
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Selain awak kapal — D-III, SMA/SMK sederajat",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Potensi dan kepribadian",
+              20,
+              ""
+            ],
+            [
+              "Situational Judgement Test (SJT)",
+              30,
+              ""
+            ]
+          ]
+        }
+      ],
+      "source": "https://kartasn.com/skb/instansi/kkp",
+      "ref": "Ringkasan B.1389/SJ/KP.310/XI/2026, hlm. 7–10",
+      "note": "Ketentuan tes mengikuti kelompok jabatan dan jenjang; status gugur tidak disimpulkan jika tidak tercantum.",
+      "evidence": "Ringkasan sekunder",
+      "partial": true,
+      "extraSource": "https://seleksi.barlve.com/cpns/dokumen/skb-2026/kkp.pdf",
+      "extraLabel": "Salinan pengumuman"
+    }
   },
   {
     "code": "KEMENHUT",
     "name": "Kementerian Kehutanan",
     "reference": "https://drive.google.com/file/d/1HczIZT-NCKrZjSqbRWPvWxV_3MacqIj8/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Polisi Kehutanan Ahli Pertama",
+          "tests": [
+            [
+              "CAT BKN",
+              60,
+              ""
+            ],
+            [
+              "Kesamaptaan",
+              30,
+              ""
+            ],
+            [
+              "Sertifikat kompetensi",
+              10,
+              "Komponen nilai; bukan sesi tes"
+            ],
+            [
+              "Tes kesehatan",
+              null,
+              "MS/TMS"
+            ]
+          ]
+        },
+        {
+          "name": "Polisi Kehutanan Terampil / Pemula",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Kesamaptaan",
+              40,
+              ""
+            ],
+            [
+              "Sertifikat kompetensi",
+              10,
+              "Komponen nilai; bukan sesi tes"
+            ],
+            [
+              "Tes kesehatan",
+              null,
+              "MS/TMS"
+            ]
+          ]
+        },
+        {
+          "name": "Manggala Agni Terampil / Pemula",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Kesamaptaan",
+              40,
+              ""
+            ],
+            [
+              "Sertifikat kompetensi",
+              10,
+              "Komponen nilai; bukan sesi tes"
+            ],
+            [
+              "Kesehatan / surat sehat",
+              null,
+              "Tabel mencantumkan MS/TMS; uraian mewajibkan surat sehat"
+            ]
+          ]
+        },
+        {
+          "name": "Pengendali Ekosistem Hutan, Penyuluh Kehutanan, Pelatih/Perawat Satwa Liar",
+          "tests": [
+            [
+              "CAT BKN",
+              90,
+              ""
+            ],
+            [
+              "Sertifikat kompetensi",
+              10,
+              "Komponen nilai; bukan sesi tes"
+            ]
+          ]
+        },
+        {
+          "name": "Jabatan di luar bidang kehutanan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/01-kemenhut.pdf#page=17",
+      "ref": "Salinan PG.2/MENHUT-SETJEN/ROSDM/PEG.02/11/2026, tabel bobot",
+      "note": "Bobot sertifikat mengikuti tabel pengumuman; bagian persyaratan menyebut tambahan nilai. Cek penerapan pada jabatan yang dilamar.",
+      "evidence": "Salinan + ringkasan",
+      "extraSource": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/kemenhut",
+      "extraLabel": "Ringkasan per kelompok"
+    }
   },
   {
     "code": "KEMENHAM",
@@ -217,18 +624,29 @@ const agencies=[
           "name": "Seluruh kebutuhan jabatan",
           "tests": [
             [
-              "Tes praktik kerja",
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Praktik kerja",
               40,
-              "Komponen nilai SKB"
+              ""
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
             ]
-          ],
-          "note": "Jenis dan bobot komponen SKB lain perlu diperiksa pada pengumuman; tidak disimpulkan dari FAQ saja."
+          ]
         }
       ],
-      "source": "https://www.kemenham.go.id/faq-cpns-2026",
-      "ref": "FAQ resmi CPNS Kementerian HAM 2026",
-      "note": "Rangkuman parsial: FAQ mengonfirmasi praktik kerja, bukan seluruh susunan SKB.",
-      "partial": true
+      "source": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "ref": "Ringkasan SEK-1143.KP.02.01 Tahun 2026",
+      "note": "",
+      "evidence": "Ringkasan + salinan pengumuman",
+      "extraSource": "https://formasi-cpns.web.id/static/pdf/skb-2026/12-kemenham.pdf#page=5",
+      "extraLabel": "Salinan pengumuman, bagian VI"
     }
   },
   {
@@ -236,28 +654,178 @@ const agencies=[
     "name": "Mahkamah Agung RI",
     "reference": "https://drive.google.com/file/d/1viYReOP37yntNd3YTf4favKY-MEaTkNS/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Analis Perkara Peradilan / calon hakim",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Potensi akademik tertulis",
+              25,
+              ""
+            ],
+            [
+              "Psikotes",
+              15,
+              ""
+            ],
+            [
+              "Wawancara",
+              10,
+              "Calon hakim agama: wawancara dan baca kitab kuning"
+            ]
+          ]
+        },
+        {
+          "name": "Pengadministrasi Perkantoran / Petugas Pengamanan Persidangan",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Kesamaptaan",
+              30,
+              "Menggugurkan"
+            ],
+            [
+              "Psikotes",
+              10,
+              ""
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Jabatan lainnya",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Potensi akademik MA dan peradilan",
+              40,
+              ""
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/ma",
+      "ref": "Ringkasan 34/SEK/PENG.KP1.1.2/XI/2026",
+      "note": "Perbedaan tes berdasarkan jabatan. Cek rincian pengumuman sebelum memilih kelompok.",
+      "evidence": "Ringkasan + salinan pengumuman",
+      "extraSource": "https://formasi-cpns.web.id/static/pdf/skb-2026/06-ma.pdf#page=13",
+      "extraLabel": "Salinan pengumuman hlm. 13"
+    }
   },
   {
     "code": "KEMENKOP",
     "name": "Kementerian Koperasi",
     "reference": "https://drive.google.com/file/d/1-7RY6I9a1Ho9M3oTsLL8X3dvGZRw8EVe/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Semua jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/kemenkop",
+      "ref": "Ringkasan 12/Pum/SM.KOP/2026",
+      "note": "Pengumuman diringkas sebagai CAT saja; cek salinan dan pengumuman resmi.",
+      "evidence": "Ringkasan sekunder",
+      "extraSource": "https://seleksi.barlve.com/cpns/dokumen/skb-2026/kemenkop.pdf",
+      "extraLabel": "Salinan pengumuman",
+      "partial": true
+    }
   },
   {
     "code": "POLRI",
     "name": "Kepolisian Negara",
     "reference": "https://portal.divhumas.polri.go.id/id/explore/peluang-berkarier-di-polri-750-formasi-cpns-2026-resmi-dibuka-b4936d31",
     "referenceKind": "Kanal resmi instansi",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Seluruh jabatan dalam pengumuman",
+          "tests": [
+            [
+              "CAT BKN",
+              70,
+              ""
+            ],
+            [
+              "Psikologi Polri",
+              30,
+              ""
+            ],
+            [
+              "Pemeriksaan kesehatan",
+              null,
+              "MS/TMS; menggugurkan"
+            ],
+            [
+              "Penelusuran mental kepribadian (PMK)",
+              null,
+              "MS/TMS; ambang nilai 60, menggugurkan"
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/22-polri.pdf#page=8",
+      "ref": "Salinan PENG/33/XI/KEP/2026, hlm. 7–8",
+      "note": "",
+      "evidence": "Salinan pengumuman"
+    }
   },
   {
     "code": "KEMENKUM",
     "name": "Kementerian Hukum",
     "reference": "https://drive.google.com/file/d/1ikrOgkUGxFQ8g1OgapVFe2x-2DxG2DJY/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Semua jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
+        }
+      ],
+      "source": "https://casn.kemenkum.go.id/jadwal",
+      "ref": "Portal resmi Kemenkum, alur seleksi 2026",
+      "note": "Portal menyebut SKD CAT dan SKB CAT. Ringkasan pengumuman SEK.2-KP.02.01-326 juga tidak mencantumkan SKB tambahan.",
+      "evidence": "Kanal resmi + ringkasan",
+      "extraSource": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/kemenkum",
+      "extraLabel": "Ringkasan pengumuman"
+    }
   },
   {
     "code": "BPK",
@@ -270,7 +838,7 @@ const agencies=[
           "name": "Jabatan fungsional dan pelaksana",
           "tests": [
             [
-              "CAT (kemampuan umum dan khusus)",
+              "CAT BKN (kemampuan umum dan khusus)",
               50,
               ""
             ],
@@ -292,10 +860,12 @@ const agencies=[
           ]
         }
       ],
-      "source": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/bpk",
-      "ref": "Indeks publik yang merujuk pengumuman BPK 01/B/S.Peng/SETJEN/KPG.02.01/11/2026",
-      "partial": true,
-      "note": "Bobot dan ketentuan dirangkum dari rujukan pengumuman yang tersedia pada indeks publik; konfirmasi kembali ke dokumen resmi BPK."
+      "source": "https://rekrutmencpns.id/dokumen/2026/bpk-pengumuman-cpns-2026.pdf#page=6",
+      "ref": "Salinan 01/B/S.Peng/SETJEN/KPG.02.01/11/2026, hlm. 6",
+      "note": "",
+      "evidence": "Salinan pengumuman",
+      "extraSource": "https://rekrutmen-asn.bpk.go.id/",
+      "extraLabel": "Portal resmi BPK"
     }
   },
   {
@@ -303,7 +873,34 @@ const agencies=[
     "name": "Badan Pengawasan Keuangan dan Pembangunan",
     "reference": "https://drive.google.com/file/d/1DONfqPkAjARQTSPlxZIKBB7Mynud7FME/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Seluruh jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Psikotes",
+              40,
+              "Ambang minimal 61"
+            ],
+            [
+              "Wawancara",
+              10,
+              ""
+            ]
+          ]
+        }
+      ],
+      "source": "https://rekrutmencpns.id/dokumen/2026/bpkp-pengumuman-cpns-2026.pdf#page=4",
+      "ref": "Salinan KP.00.01/PENG-2/SU/02/2026, hlm. 4",
+      "note": "",
+      "evidence": "Salinan pengumuman"
+    }
   },
   {
     "code": "KEJAGUNG",
@@ -340,7 +937,8 @@ const agencies=[
         }
       ],
       "source": "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf#page=16",
-      "ref": "Pengumuman Kejaksaan RI 2026, halaman 16–19"
+      "ref": "Pengumuman Kejaksaan RI 2026, halaman 16–19",
+      "evidence": "Kanal/pengumuman instansi"
     }
   },
   {
@@ -372,7 +970,8 @@ const agencies=[
         }
       ],
       "source": "https://rekrutmen.kemenkeu.go.id/pengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
-      "ref": "PENG-1/PANREK/2026, bagian VII–VIII"
+      "ref": "PENG-1/PANREK/2026, bagian VII–VIII",
+      "evidence": "Kanal/pengumuman instansi"
     }
   },
   {
@@ -380,7 +979,39 @@ const agencies=[
     "name": "Badan Siber dan Sandi Negara",
     "reference": "https://drive.google.com/file/d/1kFAmL25D7UrKqyJL-9sg73e5Mlbp37R4/view?usp=drivesdk",
     "referenceKind": "PDF Drive",
-    "detail": null
+    "detail": {
+      "groups": [
+        {
+          "name": "Seluruh jabatan",
+          "tests": [
+            [
+              "CAT BKN",
+              50,
+              ""
+            ],
+            [
+              "Seleksi potensi",
+              50,
+              ""
+            ],
+            [
+              "Seleksi kesehatan",
+              null,
+              "Menggugurkan"
+            ],
+            [
+              "Penelitian personel (Litpers)",
+              null,
+              "Menggugurkan"
+            ]
+          ]
+        }
+      ],
+      "source": "https://formasi-cpns.web.id/static/pdf/skb-2026/16-bssn.pdf#page=8",
+      "ref": "Salinan PENG.102/BSSN/SU/KP.02.01/11/2026, hlm. 8",
+      "note": "",
+      "evidence": "Salinan pengumuman"
+    }
   },
   {
     "code": "KEMDIKTI",
@@ -453,11 +1084,24 @@ const agencies=[
               "Tidak menggugurkan tersendiri"
             ]
           ]
+        },
+        {
+          "name": "Jabatan kampus dan kementerian selain dosen, di luar SMA Unggul Garuda Baru",
+          "tests": [
+            [
+              "CAT BKN",
+              100,
+              "Tidak ada tes tambahan dalam pengumuman yang dirujuk."
+            ]
+          ]
         }
       ],
       "source": "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/jalur/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-f63a099f0098.pdf#page=20",
       "ref": "4471/DST/A3/KP.01.00/2026, 3 Desember 2026",
-      "note": "Ringkasan untuk kelompok jabatan yang disebutkan. Bobot dan syarat jabatan lain perlu dirujuk ke pengumuman lengkap."
+      "note": "Kelompok CAT saja disimpulkan dari pengumuman yang menyebut tes tambahan khusus dosen dan SMA Unggul Garuda Baru. Cek jabatan dan unit penempatan.",
+      "extraSource": "https://formasi-cpns.web.id/skb-cpns-2026",
+      "extraLabel": "Ringkasan kelompok lainnya",
+      "evidence": "Kanal/pengumuman instansi"
     }
   }
 ];
