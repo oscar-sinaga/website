@@ -1,0 +1,22 @@
+/* Per-chart controls are local to each panel and do not change the global filter. */
+.ux-chart-explorer,.ux-range-explorer{min-width:0;max-width:100%;margin:12px 0 4px}
+.ux-chart-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:8px 0 7px;min-width:0}
+.ux-chart-field{display:flex;flex:1 1 135px;flex-direction:column;gap:4px;min-width:0;max-width:245px;color:#355159;font-size:11px;font-weight:650}
+.ux-chart-field input,.ux-chart-field select{display:block;min-width:0;width:100%;min-height:38px;padding:7px 9px;border:1px solid #c8d9d6;border-radius:7px;color:#17383d;background:#fff;font:inherit;font-size:12px}
+.ux-chart-buttons{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.ux-chart-button{font:inherit;font-size:12px;line-height:1.25;color:#086354;background:#fff;border:1px solid #c8d9d6;border-radius:7px;min-width:38px;min-height:38px;padding:7px 10px;cursor:pointer}
+.ux-chart-button:hover:not(:disabled){background:#eaf6f2;border-color:#83b4a7}
+.ux-chart-button:disabled{opacity:.4;cursor:default}
+.ux-chart-status,.ux-chart-detail{font-size:11px;line-height:1.55;color:#526770;overflow-wrap:anywhere;margin:7px 0}
+.ux-chart-detail{min-height:2.2em;padding:8px 10px;border-left:2px solid #9bc6ba;background:#f5f9f7;color:#355159;border-radius:0 5px 5px 0}
+.ux-chart-viewport{position:relative;min-width:0;max-width:100%;max-height:560px;overflow:auto;overscroll-behavior-x:contain;scrollbar-gutter:stable;touch-action:pan-x pan-y}
+.ux-chart-viewport:focus-visible,.ux-range-mark:focus-visible,.ux-chart-viewport svg [tabindex]:focus-visible{outline:2px solid #168572;outline-offset:2px}
+.ux-chart-viewport>.ux-svg,.ux-chart-viewport>.comp-chart{display:block;height:auto;flex-shrink:0}
+.ux-chart-viewport.ux-chart-zoomed>.ux-svg,.ux-chart-viewport.ux-chart-zoomed>.comp-chart{margin-left:0;margin-right:0;max-width:none}
+.ux-chart-viewport .ai-bar[hidden],.ux-chart-viewport .ux-stack-row[hidden]{display:none!important}
+.ux-chart-dim{opacity:.14;transition:opacity .15s ease}
+.ux-range-viewport>.ux-range-svg{width:100%;min-width:650px;max-width:none;overflow:hidden;margin:0}
+.ux-range-mark{cursor:pointer}
+.ux-range-explorer .ux-legend{margin:8px 0}
+@media(max-width:600px){.ux-chart-field{flex:1 1 135px;max-width:none}.ux-chart-field input,.ux-chart-field select{font-size:16px;min-height:42px}.ux-chart-buttons{flex:1 1 100%}.ux-chart-button{min-height:42px}.ux-chart-viewport{max-height:480px}.ux-chart-status,.ux-chart-detail{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.ux-chart-dim{transition:none}}
