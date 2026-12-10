@@ -160,7 +160,30 @@ const agencies=[
     "name": "Kementerian Luar Negeri",
     "reference": "https://e-casn.kemlu.go.id/welcome/beranda",
     "referenceKind": "Kanal resmi instansi",
-    "detail": null
+    "detail": {
+      "partial": true,
+      "groups": [
+        {
+          "name": "Komponen yang terkonfirmasi dalam salinan pengumuman",
+          "tests": [
+            [
+              "Tes substansi jabatan (CAT BKN)",
+              50,
+              ""
+            ],
+            [
+              "Pemeriksaan kesehatan fisik dan psikis",
+              null,
+              "Menggugurkan jika tidak memenuhi standar"
+            ]
+          ],
+          "note": "Komponen lain dan bobotnya belum dirangkum."
+        }
+      ],
+      "source": "https://rekrutmencpns.id/dokumen/2026/kemlu-pengumuman-cpns-2026.pdf#page=15",
+      "ref": "Salinan pengumuman Kemenlu, halaman 15",
+      "note": "Rangkuman sebagian; cek pengumuman resmi Kemenlu."
+    }
   },
   {
     "code": "BGN",
@@ -269,8 +292,10 @@ const agencies=[
           ]
         }
       ],
-      "source": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf#page=6",
-      "ref": "Pengumuman pengadaan CPNS BPK 2026, halaman 6"
+      "source": "https://formasi-cpns.web.id/formasi-cpns-2026/instansi/bpk",
+      "ref": "Indeks publik yang merujuk pengumuman BPK 01/B/S.Peng/SETJEN/KPG.02.01/11/2026",
+      "partial": true,
+      "note": "Bobot dan ketentuan dirangkum dari rujukan pengumuman yang tersedia pada indeks publik; konfirmasi kembali ke dokumen resmi BPK."
     }
   },
   {
@@ -369,18 +394,18 @@ const agencies=[
           "tests": [
             [
               "CAT BKN",
-              null,
+              80,
               ""
             ],
             [
               "Wawancara",
-              null,
-              ""
+              10,
+              "Tidak menggugurkan tersendiri"
             ],
             [
               "Praktik mengajar (microteaching)",
-              null,
-              ""
+              10,
+              "Menggugurkan; ambang 12,5/25"
             ]
           ]
         },
@@ -389,23 +414,23 @@ const agencies=[
           "tests": [
             [
               "CAT BKN",
-              null,
+              50,
               ""
             ],
             [
               "Psikotes",
-              null,
-              ""
+              10,
+              "Menggugurkan jika tidak direkomendasikan"
             ],
             [
               "Microteaching",
-              null,
-              ""
+              30,
+              "Menggugurkan; ambang 80/100"
             ],
             [
               "Wawancara",
-              null,
-              ""
+              10,
+              "Tidak menggugurkan tersendiri"
             ]
           ]
         },
@@ -414,25 +439,25 @@ const agencies=[
           "tests": [
             [
               "CAT BKN",
-              null,
+              80,
               ""
             ],
             [
               "Psikotes",
-              null,
-              ""
+              10,
+              "Menggugurkan sesuai kriteria"
             ],
             [
               "Wawancara",
-              null,
-              ""
+              10,
+              "Tidak menggugurkan tersendiri"
             ]
           ]
         }
       ],
-      "source": "https://lldikti10.kemdiktisaintek.go.id/detail/seleksi-penerimaan-calon-pegawai-negeri-sipil-cpns-kementerian-pendidikan-tinggi-sains-dan-teknologi-tahun-anggaran-2026",
+      "source": "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/jalur/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-f63a099f0098.pdf#page=20",
       "ref": "4471/DST/A3/KP.01.00/2026, 3 Desember 2026",
-      "note": "Bobot per subtes dan ketentuan jabatan lain belum dirangkum; rujuk dokumen lengkap."
+      "note": "Ringkasan untuk kelompok jabatan yang disebutkan. Bobot dan syarat jabatan lain perlu dirujuk ke pengumuman lengkap."
     }
   }
 ];
@@ -470,7 +495,7 @@ function agencyDirectory(ctx){
  const matching=new Set((ctx.rows??[]).map(r=>norm(r.instansi))),scope=select([['filtered','Dalam filter utama'],['all','Semua instansi (23)']]),chosen=select([]),detail=el('div',null,'sel-agency-detail'),count=el('p',null,'ai-hint');
  count.setAttribute('role','status');const result=el('div',null,'sel-agency-summary');
  function renderDetail(){detail.replaceChildren();const agency=agencies.find(a=>a.code===chosen.value);if(!agency){detail.append(el('p','Tidak ada instansi yang cocok. Ubah cakupan atau filter utama.','ai-note'));return;}
- const d=agency.detail;detail.append(el('h4',agency.name,'sel-agency-name'),el('p',d?(d.partial?'Sebagian rincian terverifikasi':'Rincian tes ditemukan pada sumber 2026'):'Rincian SKB tambahan belum diverifikasi','sel-state'));
+ const d=agency.detail;detail.append(el('h4',agency.name,'sel-agency-name'),el('p',d?(d.partial?'Rincian parsial — cek dokumen resmi':'Rincian tes ditemukan pada sumber 2026'):'Rincian SKB tambahan belum diverifikasi','sel-state'));
  if(d){if(d.note)detail.append(el('p',d.note,'ai-hint'));for(const g of d.groups){const box=el('section',null,'sel-test-group');box.append(el('h5',g.name),simpleTable(['Komponen SKB','Bobot SKB','Ketentuan'],g.tests.map(([test,w,n])=>[test,w==null?'—':w+'%',n||'Lihat ketentuan sumber']),g.name+' — komponen SKB'));if(g.note)box.append(el('p',g.note,'ai-hint'));detail.append(box);}detail.append(sourceLinks([d.ref,d.source]));}
  else detail.append(el('p','Belum diketahui dari ringkasan ini apakah instansi hanya memakai CAT atau juga tes tambahan. Periksa pengumuman 2026; jangan menganggap tidak ada tes tambahan.','ai-note'));
  detail.append(sourceLinks([agency.referenceKind==='PDF Drive'?'Arsip dokumen instansi (Drive)':'Rujukan instansi',agency.reference],['SSCASN resmi',sources.sscasn]));
@@ -483,11 +508,11 @@ function render(ctx){
  const view=el('div',null,'ai-stack sel-view'),skdCards=el('div',null,'sel-skd-grid');
  for(const [short,name,n,max,pg,desc] of skd){skdCards.append(add(el('div',null,'sel-skd-card'),el('h4',short),el('p',name,'sel-text'),el('strong',n+' soal · '+max+' poin'),el('p','Ambang umum: '+pg,'sel-date'),el('p',desc,'ai-hint')));}
  const weights=add(el('div',null,'sel-weights'),el('div','SKD 40%','sel-weight-skd'),el('div','SKB 60%','sel-weight-skb'));weights.setAttribute('aria-label','Bobot akhir SKD 40 persen dan SKB 60 persen');
- view.append(section('Alur seleksi CPNS 2026','Jadwal rencana berdasarkan pengumuman instansi yang merujuk surat BKN 24 November 2026. Jadwal pribadi dan perubahan resmi tetap mengikuti SSCASN.',timeline(),sourceLinks(['Rujukan jadwal Kemenag',sources.schedule],['Jadwal Kemendikdasmen',sources.schedule2],['Portal SSCASN',sources.sscasn])),
+ view.append(section('Alur seleksi CPNS 2026','Jadwal rencana nasional berdasarkan pengumuman instansi. Jadwal pribadi dan perubahan resmi tetap mengikuti SSCASN.',timeline(),sourceLinks(['Rujukan jadwal Kemenag',sources.schedule],['Jadwal Kemendikdasmen',sources.schedule2],['Portal SSCASN',sources.sscasn])),
  section('SKD · Seleksi Kompetensi Dasar','110 soal, 100 menit, nilai maksimal 550. Durasi 130 menit untuk pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas.',skdCards,el('p','TWK dan TIU: benar 5, salah/kosong 0. TKP: pilihan bernilai 1–5, kosong 0.','sel-text'),fold('Ambang batas kebutuhan khusus & penggunaan nilai 2024',simpleTable(['Jenis kebutuhan','Ambang batas 2026'],thresholds,'Ambang batas SKD 2026'),el('p','Nilai SKD 2024 dapat digunakan dengan syarat NIK dan jenjang sama, memenuhi ambang 2026 serta lulus administrasi. Jika memilih tes 2026, nilai baru yang berlaku.','ai-hint')),el('p','Lolos ambang bukan jaminan lanjut SKB. Peserta SKB ditentukan menurut peringkat terbaik, pada umumnya paling banyak tiga kali kebutuhan jabatan, dengan ketentuan seri nilai sesuai aturan.','ai-note'),sourceLinks(['Kepmen PANRB 674/2026',sources.mechanism])),
  section('SKB · Seleksi Kompetensi Bidang','Materi mengikuti jabatan yang dilamar. CAT biasanya 90 menit; 120 menit untuk pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas. Terdapat 80 soal untuk materi dominan hitungan atau 100 soal lainnya; benar 5, salah/kosong 0.',weights,el('p','Bobot integrasi hasil akhir: SKD 40% dan SKB 60%. Bobot subtes dalam SKB bukan bobot langsung nilai akhir.','sel-text'),fold('Ketentuan tes tambahan',el('p','Instansi pusat dapat menambah maksimal tiga jenis tes dengan persetujuan Menteri. Total bobot tambahan maksimal 50% dari SKB; wawancara maksimal 10%. Tes tambahan dapat berupa psikotes, bahasa asing, kesehatan jiwa, kebugaran, praktik kerja atau jenis lain sesuai jabatan. Instansi daerah memiliki aturan tambahan tersendiri.','sel-text')),sourceLinks(['Permen PANRB 18/2026, Pasal 29–33 dan 40',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism])),
  section('Rincian tes per instansi','Pilih instansi untuk melihat ringkasan SKB tambahan dan tautan bukti. Bobot yang kosong berarti belum dirangkum, bukan nol. Ringkasan tidak menggantikan pengumuman dan tidak menetapkan kelulusan.',agencyDirectory(ctx)),
- section('Sumber dan cakupan','Diperiksa 10 Desember 2026. Aturan nasional berlaku terpisah dari filter formasi. Tidak ada prediksi kelulusan atau klaim seluruh pedoman teknis telah diperiksa.',sourceLinks(['Permen PANRB 18/2026',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism],['SSCASN',sources.sscasn])));
+ section('Sumber dan cakupan','Diperiksa 10 Desember 2026 berdasarkan pengumuman, kanal instansi, dan beberapa salinan/indeks publik yang merujuk pengumuman. Rincian parsial bukan verifikasi lengkap. Aturan nasional berlaku terpisah dari filter formasi.',sourceLinks(['Permen PANRB 18/2026',sources.rule],['Kepmen PANRB 674/2026',sources.mechanism],['SSCASN',sources.sscasn])));
  return view;
 }
 const api={render,agencies,phases,skd,thresholds,sources};
