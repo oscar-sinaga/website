@@ -20,3 +20,21 @@
 .ux-range-explorer .ux-legend{margin:8px 0}
 @media(max-width:600px){.ux-chart-field{flex:1 1 135px;max-width:none}.ux-chart-field input,.ux-chart-field select{font-size:16px;min-height:42px}.ux-chart-buttons{flex:1 1 100%}.ux-chart-button{min-height:42px}.ux-chart-viewport{max-height:480px}.ux-chart-status,.ux-chart-detail{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ux-chart-dim{transition:none}}
+
+/* Fullscreen preserves the actual chart controls, current filters and zoom. */
+.ux-chart-full-heading{display:none}
+.ux-chart-viewport.ux-chart-zoomed>.ux-svg,.ux-chart-viewport.ux-chart-zoomed>.comp-chart{min-height:0;min-width:0}
+.ux-chart-full,.ux-chart-explorer:fullscreen,.ux-range-explorer:fullscreen{box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:clamp(12px,2vw,26px);background:#fff;color:#18313a;display:flex;flex-direction:column;gap:4px;overflow:auto;overscroll-behavior:contain}
+.ux-chart-full-heading{font-size:clamp(17px,2.1vw,25px);line-height:1.3;color:#15333b;margin:0 0 7px}
+.ux-chart-full>.ux-chart-full-heading{display:block}
+.ux-chart-full>.ux-chart-toolbar,.ux-chart-full>.ux-chart-buttons,.ux-chart-full>.ux-legend,.ux-chart-full>.comp-legend,.ux-chart-full>.ux-chart-status,.ux-chart-full>.ux-chart-detail{flex:0 0 auto}
+.ux-chart-full>.ux-chart-viewport{flex:1 1 auto;min-height:100px;max-height:none;max-width:none;border:1px solid #dce8e4;border-radius:8px}
+.ux-chart-full>.ux-chart-viewport>.ux-svg,.ux-chart-full>.ux-chart-viewport>.comp-chart{max-width:none;margin-left:0;margin-right:0}
+.ux-chart-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;overflow:hidden}
+.ux-chart-dialog::backdrop{background:#17383d88}
+.ux-chart-dialog[open]{display:flex;flex-direction:column}
+.ux-chart-full .ux-chart-button:focus-visible,.ux-chart-full input:focus-visible,.ux-chart-full select:focus-visible,.ux-chart-full [tabindex]:focus-visible{outline:2px solid #168572;outline-offset:2px}
+.ux-chart-full .ux-chart-button[aria-pressed=true]{background:#eaf6f2;border-color:#83b4a7}
+.ux-chart-full .ux-chart-field{max-width:300px}
+.ux-chart-full .ux-chart-viewport>.ux-table-block{max-width:none}
+@media(max-width:600px){.ux-chart-full>.ux-chart-viewport{max-height:none;min-height:100px}.ux-chart-full .ux-chart-field{max-width:none}.ux-chart-full .ux-chart-buttons{flex-basis:auto}.ux-chart-full{padding:10px}}
