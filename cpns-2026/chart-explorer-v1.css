@@ -38,3 +38,8 @@
 .ux-chart-full .ux-chart-field{max-width:300px}
 .ux-chart-full .ux-chart-viewport>.ux-table-block{max-width:none}
 @media(max-width:600px){.ux-chart-full>.ux-chart-viewport{max-height:none;min-height:100px}.ux-chart-full .ux-chart-field{max-width:none}.ux-chart-full .ux-chart-buttons{flex-basis:auto}.ux-chart-full{padding:10px}}
+
+/* Fit range chart to compact viewports with agency labels above each group. */
+.ux-range-viewport.ux-range-compact>.ux-range-svg{width:100%;min-width:0;max-width:100%;min-height:0;margin:0}
+.ux-range-legend .ux-legend{margin:8px 0}
+.ux-chart-field select{text-overflow:ellipsis}
