@@ -6,7 +6,7 @@ const NS='http://www.w3.org/2000/svg',nf=new Intl.NumberFormat('id-ID'),df=new I
 const lower='#087968',upper='#4779a3',middle='#ae772c',combinedColor='#7952a3',norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('id-ID').trim(),matches=(s,q)=>norm(q).split(/\s+/).filter(Boolean).every(t=>norm(s).includes(t));
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n;};
 const svg=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!=null)n.textContent=String(text);return n;};
-function button(label,fn,aria){const b=el('button',label,'ux-chart-button');b.type='button';b.onclick=fn;if(aria)b.setAttribute('aria-label',aria);return b;}
+function button(label,fn,aria){const b=el('button',label,'ux-chart-button');b.type='button';b.onclick=fn;if(aria){b.setAttribute('aria-label',aria);b.title=aria;}return b;}
 function field(label,node){const l=el('label',null,'ux-chart-field');l.append(el('span',label),node);if(node.localName==='select')node.setAttribute('aria-label',label);return l;}
 function select(options,value){const s=el('select');for(const [v,label] of options){const o=el('option',label);o.value=String(v);s.append(o);}s.value=String(value);return s;}
 function search(label){const q=el('input');q.type='search';q.placeholder=label;q.setAttribute('aria-label',label);return q;}
@@ -41,10 +41,10 @@ function visualZoom(shell,viewport,stage,nav,{onFit=null,minWidth=0,extraWidth=0
  const percent=z=>z*100<.01?Number((z*100).toPrecision(3))+'%':df.format(z*100)+'%';
  const minus=button('−',()=>step(1/1.5),'Perkecil grafik'),plus=button('+',()=>step(1.5),'Perbesar grafik');
  const reset=button('Reset zoom (100%)',()=>set(1));
- const fit=button('Fit to screen',()=>{autoFit=true;onFit?.();layout(true);viewport.scrollTop=viewport.scrollLeft=0;},'Fit to screen — muat seluruh grafik');
+ const fit=button('Muat layar',()=>{autoFit=true;onFit?.();layout(true);viewport.scrollTop=viewport.scrollLeft=0;},'Muat layar (Fit to screen) — muat seluruh grafik');
  fit.setAttribute('aria-pressed','false');
  const panBy=(x,y)=>viewport.scrollBy({left:x*viewport.clientWidth*.55,top:y*viewport.clientHeight*.55,behavior:'auto'});
- nav.append(minus,plus,button('←',()=>panBy(-1,0),'Geser grafik ke kiri'),button('→',()=>panBy(1,0),'Geser grafik ke kanan'),button('↑',()=>panBy(0,-1),'Geser grafik ke atas'),button('↓',()=>panBy(0,1),'Geser grafik ke bawah'),reset,fit);
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','Ukuran dan tampilan grafik');minus.classList.add('ux-zoom-step');plus.classList.add('ux-zoom-step');fit.classList.add('ux-fit-button');reset.classList.add('ux-reset-zoom');const panDetails=el('details',null,'ux-pan-details'),panControls=el('div',null,'ux-pan-controls');panControls.append(button('←',()=>panBy(-1,0),'Geser grafik ke kiri'),button('→',()=>panBy(1,0),'Geser grafik ke kanan'),button('↑',()=>panBy(0,-1),'Geser grafik ke atas'),button('↓',()=>panBy(0,1),'Geser grafik ke bawah'));panDetails.append(el('summary','Geser'),panControls);nav.append(minus,plus,reset,fit,panDetails);
  function targetHeight(){
   if(shell.classList.contains('ux-chart-full')&&viewport.clientHeight>0)return viewport.clientHeight;
   const css=typeof getComputedStyle==='function'?parseFloat(getComputedStyle(viewport).maxHeight):NaN;
@@ -65,7 +65,7 @@ function visualZoom(shell,viewport,stage,nav,{onFit=null,minWidth=0,extraWidth=0
   stage.style.zoom=String(zoom);
   stage.dataset.zoom=String(zoom);
   viewport.classList.toggle('ux-chart-zoomed',zoom!==1);
-  viewport.classList.toggle('ux-chart-fit',autoFit);
+  viewport.classList.toggle('ux-chart-fit',autoFit);stage.style.marginInline=autoFit?'auto':'';
   minus.disabled=safeZoom(zoom,1/1.5)===zoom;plus.disabled=zoom>=4;
   reset.textContent='Reset zoom ('+percent(zoom)+')';
   fit.setAttribute('aria-pressed',String(autoFit));
@@ -117,10 +117,10 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
  axisNav.append(el('span','Skala sumbu X','ux-axis-label'),zoomOut,zoomIn,left,right,resetZoom);
  const searchField=field(paired?'Cari '+groupLabel:'Filter kategori',q),scope=select([['','Semua kolom']],'');toolbar.append(searchField);if(includeCombined){if(simpleControls)advancedFields.append(field('Kolom filter bersama',scope));else toolbar.append(field('Kolom filter bersama',scope));}
  if(paired){toolbar.append(field('Tampilkan',count),field('Urutkan',sort),field('Distribusi',series));}
- toolbar.append(nav,axisNav);
- shell.append(toolbar);if(simpleControls){advancedFields.append(field('Distribusi lanjutan',advancedSeries),field('Urutan lanjutan',advancedSort));shell.append(advanced);}
+ toolbar.append(nav);
+ shell.append(toolbar);if(simpleControls){advancedFields.append(field('Distribusi lanjutan',advancedSeries),field('Urutan lanjutan',advancedSort),axisNav);shell.append(advanced);}else{const axes=el('details',null,'ux-axis-details');axes.append(el('summary','Skala sumbu X (lanjutan)'),axisNav);shell.append(axes);}
  if(paired)shell.append(legendBox);const tailKey=el('div',null,'ux-chart-tail-key');if(fullRange){tailKey.append(el('span','┄ Min–Max (garis putus-putus)'),el('span','○ Di luar P10–P90 (belum tentu pencilan)'),el('span','● Pencilan IQR kiri / kanan','ux-iqr-key'));shell.append(tailKey);}
- if(includeCombined)shell.append(el('p','Filter utama menentukan cakupan data. Pencarian, kolom filter, dan urutan di grafik dan tabel berlaku bersama. Tampilkan membatasi jumlah plot, bukan hasil tabel. Fit to screen hanya mengubah ukuran tampilan; data tidak berubah.','ux-chart-status'));
+ if(includeCombined)shell.append(el('p','Pencarian dan urutan sinkron dengan tabel. “Tampilkan” hanya membatasi grafik; tidak mengubah data.','ux-chart-status'));
  shell.append(status,viewport,detail);
  function changeZoom(factor){const [a,b]=domain(baseMax,zoom,center);center=(a+b)/2;zoom=Math.min(16,safeZoom(zoom,factor,baseMax));draw();}
  function pan(dir){const [a,b]=domain(baseMax,zoom,center);center=(a+b)/2+dir*(b-a)*.35;draw();}
@@ -141,7 +141,7 @@ function ranges(items,{name='Rentang penghasilan',currency=true,paired=false,lim
   const [min,max]=domain(baseMax,zoom,center);center=(min+max)/2;
   zoomOut.disabled=safeZoom(zoom,1/1.6,baseMax)===zoom;zoomIn.disabled=zoom>=15.999;left.disabled=min<=baseMax*1e-8;right.disabled=max>=baseMax*(1-1e-8);resetZoom.textContent='Reset sumbu ('+df.format(zoom*100)+'%)';
   status.textContent=nf.format(shown.length)+' dari '+nf.format(total)+' '+(paired?groupLabel:'kategori')+' cocok · '+nf.format(valid.length)+' memiliki data terukur'+(valid.length<items.length?' · '+nf.format(items.length-valid.length)+' tanpa distribusi terukur':'')+' · Sumbu '+unit(min)+' – '+unit(max)+(tableView?' · Filter & urutan sama dengan tabel'+(tableView.sort>=0?' · '+tableView.sortLabel+' '+(tableView.dir===1?'↑':'↓'):'')+(tableView.column!==''?' · Kolom filter: '+tableView.columnLabel:''):'');
-  detail.textContent=(fullRange&&!tailKey.hidden?'Min–Max mencakup kedua ekor. Titik kosong = di luar P10–P90; merah = pencilan menurut Q1−1,5×IQR atau Q3+1,5×IQR. ':'')+(mode==='envelope'?'Envelope: P10/P25 batas bawah, P50 titik tengah, P75/P90 batas atas; pencilan memakai IQR distribusi gabungan asli. ':mode==='combined'||mode==='full'||mode==='all4'||(includeCombined&&mode==='medians')?'Gabungan memuat kedua ujung rentang, bukan distribusi gaji aktual. ':'')+'Arahkan kursor, klik, atau fokus pada penanda untuk melihat nilai. Penanda dapat terpotong saat sumbu diperbesar.';
+  detail.textContent=(fullRange&&!tailKey.hidden?'Min–Max mencakup kedua ekor. Titik kosong = di luar P10–P90; merah = pencilan menurut Q1−1,5×IQR atau Q3+1,5×IQR. ':'')+(mode==='envelope'?'Envelope: P10/P25 batas bawah, P50 titik tengah, P75/P90 batas atas; pencilan memakai IQR distribusi gabungan asli. ':mode==='combined'||mode==='full'||mode==='all4'||(includeCombined&&mode==='medians')?'Gabungan memuat kedua ujung rentang, bukan distribusi gaji aktual. ':'')+'Klik, sentuh, atau fokuskan penanda untuk melihat nilai. Zoom sumbu dapat menyembunyikan sebagian rentang.';
   if(!shown.length){stage.replaceChildren(el('p','Tidak ada hasil yang cocok dengan filter grafik.','ai-hint'));visual.refresh();return;}
   const n=paired?Math.max(1,active.length):1,step=25,labelH=compact?36:0,w=compact?Math.max(280,actualWidth):900,L=compact?18:280,R=w-(compact?18:30),T=43,rowH=Math.max(46,n*step+14)+labelH,B=T+rowH*shown.length,h=B+35;
   const s=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':name,class:'ux-svg ux-range-svg'});s.append(svg('title',{},name));
@@ -231,7 +231,7 @@ function exploreChart(chart){
   else if(isSvg){const all=marks();let n=0;for(const m of all){const match=matches(m.label,q.value);m.node.classList.toggle('ux-chart-dim',!match);if(match)n++;}status.textContent=nf.format(n)+' dari '+nf.format(all.length)+' penanda disorot. Sumbu, total dan garis agregat tetap mengikuti data awal.';}
   else {const all=rows();let n=0;for(const row of all){const match=matches(row.textContent,q.value);row.hidden=!match;if(match)n++;}status.textContent=nf.format(n)+' dari '+nf.format(all.length)+' item yang diplot · tabel dapat mencakup lebih banyak data.';}
  }
- detail.textContent='Arahkan kursor atau fokus pada penanda untuk melihat nilai.';viewport.addEventListener('pointerover',inspectRow);viewport.addEventListener('focusin',inspectRow);function inspectRow(e){if(isSvg)return;const row=e.target.closest?.('.ai-bar,.ux-stack-row');if(row&&viewport.contains(row)){const segment=e.target.closest?.('.ux-stack-track>span');detail.textContent=(row.querySelector('.ai-bar-label')?.textContent||row.textContent)+(segment?.title?' · '+segment.title:'');}}if(isSvg){chart.setAttribute('role','group');for(const m of marks()){m.node.setAttribute('role','img');m.node.setAttribute('tabindex','0');m.node.setAttribute('aria-label',m.label);const show=()=>{detail.textContent=m.label;};m.node.addEventListener('pointerenter',show);m.node.addEventListener('focus',show);m.node.addEventListener('click',show);}}
+ detail.textContent='Klik, sentuh, atau fokuskan penanda untuk melihat nilai.';viewport.addEventListener('pointerover',inspectRow);viewport.addEventListener('focusin',inspectRow);function inspectRow(e){if(isSvg)return;const row=e.target.closest?.('.ai-bar,.ux-stack-row');if(row&&viewport.contains(row)){const segment=e.target.closest?.('.ux-stack-track>span');detail.textContent=(row.querySelector('.ai-bar-label')?.textContent||row.textContent)+(segment?.title?' · '+segment.title:'');}}if(isSvg){chart.setAttribute('role','group');for(const m of marks()){m.node.setAttribute('role','img');m.node.setAttribute('tabindex','0');m.node.setAttribute('aria-label',m.label);const show=()=>{detail.textContent=m.label;};m.node.addEventListener('pointerenter',show);m.node.addEventListener('focus',show);m.node.addEventListener('click',show);}}
  q.oninput=()=>{viewport.scrollTop=0;filter();visual.refresh();};if(count)count.onchange=()=>{viewport.scrollTop=0;filter();visual.refresh();};filter();visual.refresh();
 }
 function exploreHeatmap(block){

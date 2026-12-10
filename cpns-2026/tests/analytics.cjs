@@ -44,3 +44,11 @@ for(const metric of ['quota','rows']){
  const actual=A.salaryStats(rows,metric);for(const d of Object.values(actual.distributions)){if(d.weight){assert(d.min<=d.q[0]&&d.max>=d.q[4]);assert(d.outLow+d.outHigh<=d.weight);assert(d.tailLow+d.tailHigh<=d.weight);}}
 }
 const zero=A.salaryStats([{gaji_min:1,gaji_max:20,kuota:0}],'quota').distributions.combined;assert.equal(zero.min,null);assert.equal(zero.max,null);assert.deepEqual(zero.marks,[]);
+
+// Selection references: partial summaries are not required to sum to 100%.
+const Sel=require('../selection-v1.js');
+assert.equal(Sel.agencies.length,23);
+assert.equal(new Set(Sel.agencies.map(a=>a.code)).size,23);
+assert.equal(Sel.skd.reduce((n,r)=>n+r[2],0),110);
+assert.equal(Sel.skd.reduce((n,r)=>n+r[3],0),550);
+for(const a of Sel.agencies){if(!a.detail)continue;assert(a.detail.source.startsWith('https://'));for(const g of a.detail.groups){const ws=g.tests.map(t=>t[1]);assert(ws.every(w=>w==null||(Number.isFinite(w)&&w>=0&&w<=100)));const sum=ws.reduce((n,w)=>n+(w??0),0);assert(sum<=100);if(!a.detail.partial&&ws.every(w=>w!=null))assert.equal(sum,100);}}
