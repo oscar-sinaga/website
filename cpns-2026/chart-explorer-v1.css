@@ -43,3 +43,19 @@
 .ux-range-viewport.ux-range-compact>.ux-range-svg{width:100%;min-width:0;max-width:100%;min-height:0;margin:0}
 .ux-range-legend .ux-legend{margin:8px 0}
 .ux-chart-field select{text-overflow:ellipsis}
+
+/* A single scaled stage contains all chart text, marks and rows. */
+.ux-chart-stage{display:flow-root;box-sizing:border-box;max-width:none;min-width:0;transform-origin:top left}
+.ux-chart-stage>.ux-svg,.ux-chart-stage>.comp-chart{display:block;width:100%;max-width:none;min-width:0;height:auto;min-height:0;margin:0;flex-shrink:0}
+.ux-range-viewport .ux-chart-stage>.ux-range-svg{width:100%;min-width:0;max-width:none;height:auto;min-height:0;margin:0;overflow:hidden}
+.ux-chart-stage>.ai-bars,.ux-chart-stage>.ux-stacked{max-width:none;width:100%}
+.ux-chart-stage>.ux-table-block{max-width:none;width:100%;min-width:0}
+.ux-heatmap-viewport .ux-table-block .ai-table-wrap,.ux-heatmap-viewport .ux-table-block .table-scroll{max-height:none;overflow:visible}
+.ux-heatmap-viewport .ux-table-block table{max-width:none}
+.ux-chart-viewport.ux-chart-fit{overflow:auto}
+.ux-chart-full>.ux-chart-viewport{flex:1 1 0;min-height:100px}
+.ux-chart-full>.ux-range-legend{flex:0 0 auto}
+.ux-axis-controls{flex-basis:100%;border-top:1px solid #e0e9e6;padding-top:7px}
+.ux-axis-label{font-size:11px;font-weight:650;color:#526770;margin-right:3px}
+.ux-chart-button[aria-pressed=true]{background:#eaf6f2;border-color:#83b4a7}
+@media(max-width:600px){.ux-axis-controls .ux-chart-button{min-height:38px}.ux-axis-label{flex-basis:100%}.ux-chart-full>.ux-chart-viewport{flex:1 1 0;min-height:100px}}
