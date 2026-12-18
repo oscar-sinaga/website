@@ -1,0 +1,42 @@
+name: Prepare CPNS KPI detail update
+on:
+  push:
+    branches: ['feat/cpns-kpi-details-20261218']
+    paths:
+      - 'cpns-2026/scripts/apply-kpi-update.cjs'
+      - '.github/workflows/cpns-prepare-kpi-update.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feat/cpns-kpi-details-20261218
+      - name: Apply reviewed integration without changing the vacancy snapshot
+        run: node cpns-2026/scripts/apply-kpi-update.cjs
+      - name: Validate data and regression checks
+        run: |
+          node --check cpns-2026/app-v5.js
+          node --check cpns-2026/kpi-drilldown-v1.js
+          node cpns-2026/tests/kpi-drilldown.cjs
+          node cpns-2026/tests/competition.cjs
+          node cpns-2026/tests/core.cjs
+          cmp cpns-2026/index.html cpns-2026/index-v5.html
+      - name: Commit integrated source to feature branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cpns-2026/index.html cpns-2026/index-v5.html cpns-2026/app-v5.js cpns-2026/competition-sources.json cpns-2026/competition-v1.js cpns-2026/tests/competition.cjs cpns-2026/tests/competition-browser.cjs cpns-2026/COMPETITION.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Integrate filter-preserving KPI drilldowns and validated 17 December statistics'
+            git push origin HEAD:feat/cpns-kpi-details-20261218
+          fi
+      - name: Preserve integrated source for verification
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpns-kpi-integrated-source
+          path: cpns-2026/
+          retention-days: 7

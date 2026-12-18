@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17T08:00:00+07:00",
+  "publishedTotal": 1967538,
+  "publishedSubmit": 1121008,
+  "sourceUrls": [
+    "https://www.medcom.id/pendidikan/jobseeker/Rb1yBrlb-sisa-4-hari-lagi-846-ribu-pelamar-cpns-2026-belum-submit-ini-data-lengkap-per-instansi",
+    "https://www.cnbcindonesia.com/news/20261217141118-4-795104/sisa-4-hari-jelang-penutupan-pelamar-cpns-2026-tembus-196-juta",
+    "https://www.detik.com/edu/detikpedia/d-8802457/pelamar-cpns-2026-hampir-2-juta-orang-baru-setengah-yang-submit"
+  ],
+  "note": "Rekap 23 instansi atas publikasi BKN per 17 Desember 2026 pukul 08.00 WIB, diperiksa 18 Desember 2026. Bukan API pelamar live, bukan jumlah pelamar per jurusan/jabatan/ID formasi, dan bukan hasil seleksi. Basis kuota tetap snapshot API 9 Desember 2026; belum disinkronkan ulang. Tidak mengisi tanggal rilis yang belum dihimpun.",
+  "rows": [["KEMENHUT",306991,180039],["KEMENIMIPAS",259588,151922],["KEMENKUM",182335,114332],["BPS",174023,105358],["KEMENHAM",135432,83930],["KEMENTAN",115583,68979],["KEMENDIKDASMEN",91762,44622],["BPKP",81315,48897],["MA",78826,32145],["KEMDIKTI",78294,40852],["BGN",77209,39976],["KEMENKOP",60536,36636],["KKP",57396,34260],["BPK",50203,26405],["KEMENKES",49290,28023],["KEMENKEU",44535,26137],["KEMENAG",34670,22020],["BKKBN",24424,13421],["BSSN",22424,5439],["POLRI",17778,8020],["KEJAGUNG",10361,4491],["KEMENLU",7852,3322],["BIN",6711,1782]]
+}
