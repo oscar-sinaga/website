@@ -10,6 +10,7 @@ on:
       - 'cpns-2026/core-v4.js'
       - 'cpns-2026/app-v5.js'
       - 'cpns-2026/index.html'
+      - 'cpns-2026/index-v5.html'
       - 'cpns-2026/styles-v5.css'
       - 'cpns-2026/analytics-v2.js'
       - 'cpns-2026/analytics-v2.css'
@@ -19,12 +20,14 @@ on:
       - 'cpns-2026/analysis-ui-v6.js'
       - 'cpns-2026/analysis-ui-v6.css'
       - 'cpns-2026/requirements-v1.js'
+      - 'cpns-2026/kpi-drilldown-v1.js'
+      - 'cpns-2026/kpi-drilldown-v1.css'
       - 'cpns-2026/scripts/build-analysis-index.cjs'
       - 'cpns-2026/tests/**'
 permissions:
   contents: read
 concurrency:
-  group: cpns-browser-checks
+  group: cpns-browser-checks-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   checks:
@@ -34,12 +37,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
           sparse-checkout: cpns-2026
       - name: JavaScript syntax and complete-record regression
         run: |
           node --check cpns-2026/core-v4.js
           node --check cpns-2026/app-v5.js
+          node --check cpns-2026/kpi-drilldown-v1.js
+          node cpns-2026/tests/kpi-drilldown.cjs
           node --check cpns-2026/analytics-v2.js
           node cpns-2026/tests/analytics.cjs
           node --check cpns-2026/competition-v1.js
@@ -54,11 +59,12 @@ jobs:
         run: |
           npm install --prefix /tmp/cpns-browser --no-package-lock --no-save playwright@1.65.2 axe-core@4.14.1
           /tmp/cpns-browser/node_modules/.bin/playwright install chromium
-      - name: Exercise desktop, mobile, accessibility and live GitHub Pages
+      - name: Exercise desktop, mobile, accessibility and main-only live GitHub Pages
         env:
           NODE_PATH: /tmp/cpns-browser/node_modules
-          LIVE_URL: https://oscar-sinaga.github.io/website/cpns-2026/
+          LIVE_URL: ${{ github.ref == 'refs/heads/main' && 'https://oscar-sinaga.github.io/website/cpns-2026/' || '' }}
         run: |
+          node cpns-2026/tests/kpi-drilldown-browser.cjs
           node cpns-2026/tests/analytics-browser.cjs
           node cpns-2026/tests/competition-browser.cjs
           node cpns-2026/tests/analysis-v6-browser.cjs
